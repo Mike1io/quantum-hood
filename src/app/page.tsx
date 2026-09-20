@@ -161,12 +161,12 @@ export default function HomePage() {
 
           {/* Hero Actions */}
           <div className="flex flex-wrap items-center gap-3.5 mb-16">
-            <Link href="/deploy" className="btn-zec-primary">
-              {t('home_btn_deploy')}
+            <Link href="/mint" className="btn-zec-primary">
+              {t('home_btn_mint')}
             </Link>
 
-            <Link href="/mint" className="btn-zec-secondary">
-              {t('home_btn_mint')}
+            <Link href="/deploy" className="btn-zec-secondary">
+              {t('home_btn_deploy')}
             </Link>
 
             <a
