@@ -34,8 +34,8 @@ const translations = {
 
     // Hero section
     home_eyebrow: 'LIVE ON ZCASH MAINNET · POWERED BY NOIR WALLET',
-    home_hero_title_1: 'The native inscription',
-    home_hero_title_2: 'layer for Zcash.',
+    home_hero_title_1: 'The First Inscription',
+    home_hero_title_2: 'Platform on Zcash.',
     home_hero_lede: 'Zcash Inscriptions is a launchpad and marketplace for Zcash-native ZEC-20 inscriptions. Deploy a token. Mint your supply. Powered exclusively by Noir Wallet.',
     home_btn_mint: 'Mint Inscriptions →',
     home_btn_deploy: 'Deploy a token',
@@ -376,8 +376,8 @@ const translations = {
 
     // 首页英雄榜
     home_eyebrow: 'ZCASH 主网已上线 · 由 NOIR WALLET 提供支持',
-    home_hero_title_1: 'Zcash 原生',
-    home_hero_title_2: '铭文协议层。',
+    home_hero_title_1: '首个 Zcash 原生',
+    home_hero_title_2: '铭文发行平台。',
     home_hero_lede: 'Zcash Inscriptions 是 Zcash 原生 ZEC-20 铭文的发射台与市场。部署代币、铸造供应量，专由 Noir Wallet 提供支持。',
     home_btn_mint: '铸造铭文 →',
     home_btn_deploy: '部署代币',
