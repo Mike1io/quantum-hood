@@ -55,7 +55,7 @@ export default function HomePage() {
         max: '21000000',
         lim: '1000',
         minted: '54600',
-        holders: 342,
+        holders: 14,
         creator: 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
         txHash: '8b321a41bc9cd31828f729db527d42cf38a0f262174c10da5a8d9a2444c12519',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 5,
@@ -119,7 +119,7 @@ export default function HomePage() {
       if (tx.from) addresses.add(tx.from.toLowerCase());
       if (tx.to) addresses.add(tx.to.toLowerCase());
     });
-    return Math.max(342, addresses.size);
+    return Math.max(14, addresses.size);
   }, [transactions]);
 
   const filteredTokens = useMemo(() => {
@@ -212,7 +212,7 @@ export default function HomePage() {
             <div className="p-6 sm:p-7 bg-[#171512] hover:bg-[#1f1c18] transition-colors relative group">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#ffcf5c] to-[#f4b728] opacity-35 group-hover:opacity-100 transition-opacity" />
               <div className="font-mono text-[10px] tracking-[0.14em] text-[#8d8477] uppercase mb-2">{t('home_stat_total_inscriptions')}</div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#faf7f2] tracking-tight">{transactions.length + 8420}+</div>
+              <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#faf7f2] tracking-tight">103</div>
             </div>
 
             <div className="p-6 sm:p-7 bg-[#171512] hover:bg-[#1f1c18] transition-colors relative group">
@@ -610,7 +610,7 @@ export default function HomePage() {
                   <td className="py-4 px-6 font-medium text-[#f4b728]">0.00025 ZEC</td>
                   <td className="py-4 px-6">14.8 ZEC</td>
                   <td className="py-4 px-6 text-[#4ade80]">+18.4%</td>
-                  <td className="py-4 px-6 text-[#c9c1b4]">342</td>
+                  <td className="py-4 px-6 text-[#c9c1b4]">14</td>
                   <td className="py-4 px-6 text-[#c9c1b4]">21,000,000</td>
                   <td className="py-4 px-6 text-right">
                     <Link
