@@ -63,7 +63,7 @@ export default function HomePage() {
       {
         tick: 'NOIR',
         max: '10000000',
-        lim: '500',
+        lim: '1000',
         minted: '77000',
         holders: 219,
         creator: 'u1upuel0ly4scj6n83m2z8su88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',

@@ -289,7 +289,7 @@ function MarketContent() {
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-bold text-gray-300">#8405 ($NOIR)</td>
-                    <td className="py-3 px-4 text-gray-300 font-bold">500 NOIR</td>
+                    <td className="py-3 px-4 text-gray-300 font-bold">1,000 NOIR</td>
                     <td className="py-3 px-4 font-bold text-gray-300">0.12 ZEC</td>
                     <td className="py-3 px-4 text-gray-500 text-[11px]">u1rnzg...f3j2</td>
                     <td className="py-3 px-4 text-right">
