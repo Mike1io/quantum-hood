@@ -65,7 +65,7 @@ export default function HomePage() {
         max: '10000000',
         lim: '1000',
         minted: '77000',
-        holders: 219,
+        holders: 7,
         creator: 'u1upuel0ly4scj6n83m2z8su88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
         txHash: '9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b5a8d9a2444c12519cf38a0f2',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 3,
@@ -632,7 +632,7 @@ export default function HomePage() {
                   <td className="py-4 px-6 font-medium text-[#f4b728]">0.00018 ZEC</td>
                   <td className="py-4 px-6">8.2 ZEC</td>
                   <td className="py-4 px-6 text-[#4ade80]">+9.2%</td>
-                  <td className="py-4 px-6 text-[#c9c1b4]">219</td>
+                  <td className="py-4 px-6 text-[#c9c1b4]">7</td>
                   <td className="py-4 px-6 text-[#c9c1b4]">10,000,000</td>
                   <td className="py-4 px-6 text-right">
                     <Link
