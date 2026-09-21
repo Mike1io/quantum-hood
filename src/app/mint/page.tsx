@@ -333,7 +333,7 @@ function MintPageContent() {
                 </div>
 
                 <div className="flex items-center gap-1.5 flex-1 overflow-x-auto">
-                  {[1, 5, 10, 25, 50, 100].map((preset) => (
+                  {[1, 5, 10, 25, 50, 100, 250, 500].map((preset) => (
                     <button
                       key={preset}
                       type="button"
