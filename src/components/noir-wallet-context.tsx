@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { getNoirWallet, isNoirWalletInstalled, detectProvider, ZcashAPI } from '@noir-wallet/sdk';
 
 export const ZCASH_MINT_TREASURY = 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2';
-export const ZCASH_MINT_PRICE_PER_UNIT = '0.00002';
+export const ZCASH_MINT_PRICE_PER_UNIT = '0.0007';
 
 export interface NoirWalletContextType {
   isConnected: boolean;

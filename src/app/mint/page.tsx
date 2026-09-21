@@ -130,7 +130,7 @@ function MintPageContent() {
     });
   };
 
-  const totalPriceZec = (0.00002 * quantity).toFixed(5);
+  const totalPriceZec = (Number(ZCASH_MINT_PRICE_PER_UNIT) * quantity).toFixed(4);
 
   const handleMint = async (e: React.FormEvent) => {
     e.preventDefault();
