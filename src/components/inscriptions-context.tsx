@@ -47,7 +47,7 @@ const INITIAL_TOKENS: Ink20Token[] = [
     tick: 'ZEC',
     max: '21000000',
     lim: '1000',
-    minted: '161700', // 0.77% of 21,000,000
+    minted: '1236900', // 5.89% of 21,000,000
     holders: 14,
     creator: 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
     txHash: '8b321a41bc9cd31828f729db527d42cf38a0f262174c10da5a8d9a2444c12519',
@@ -57,7 +57,7 @@ const INITIAL_TOKENS: Ink20Token[] = [
     tick: 'NOIR',
     max: '10000000',
     lim: '1000',
-    minted: '77000', // 0.77% of 10,000,000
+    minted: '589000', // 5.89% of 10,000,000
     holders: 7,
     creator: 'u1upuel0ly4scj6n83m2z8su88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
     txHash: '9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b5a8d9a2444c12519cf38a0f2',
@@ -170,8 +170,8 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     transactionsRef.current = rawTransactions;
   }, [rawTransactions]);
 
-  const STORAGE_KEY_TOKENS = 'zec20_tokens_v112';
-  const STORAGE_KEY_TXS = 'zec20_transactions_v112';
+  const STORAGE_KEY_TOKENS = 'zec20_tokens_v115';
+  const STORAGE_KEY_TXS = 'zec20_transactions_v115';
   const STORAGE_KEY_USER_PERMANENT = 'zec20_user_inscriptions_vault_v1';
 
   const saveUserPermanentTx = (tx: InscriptionTx) => {
@@ -311,15 +311,17 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
       try {
         const allKeys = Object.keys(localStorage);
         
-        // Clean out old EVM-based cache keys
+        // Clean out old cache keys
         allKeys.forEach((key) => {
           if (
-            key.startsWith('zec20_tokens_v102') ||
-            key.startsWith('zec20_transactions_v102') ||
+            key.startsWith('zec20_tokens_v1') ||
+            key.startsWith('zec20_transactions_v1') ||
             key.startsWith('pons20_') ||
             key.startsWith('rhc_')
           ) {
-            localStorage.removeItem(key);
+            if (key !== STORAGE_KEY_TOKENS && key !== STORAGE_KEY_TXS && key !== STORAGE_KEY_USER_PERMANENT) {
+              localStorage.removeItem(key);
+            }
           }
         });
 
