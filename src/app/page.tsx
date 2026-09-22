@@ -54,7 +54,7 @@ export default function HomePage() {
         tick: 'ZEC',
         max: '21000000',
         lim: '1000',
-        minted: '18339300',
+        minted: '18719400',
         holders: 189,
         creator: 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
         txHash: '8b321a41bc9cd31828f729db527d42cf38a0f262174c10da5a8d9a2444c12519',
@@ -94,7 +94,7 @@ export default function HomePage() {
   }, [tokens]);
 
   const zecToken = useMemo(() => displayTokens.find((t) => t.tick.toUpperCase() === 'ZEC') || displayTokens[0], [displayTokens]);
-  const zecMinted = zecToken ? Number(zecToken.minted) : 18339300;
+  const zecMinted = zecToken ? Number(zecToken.minted) : 18719400;
   const zecMax = zecToken ? Number(zecToken.max) : 21000000;
   const zecPct = ((zecMinted / zecMax) * 100).toFixed(2);
 
