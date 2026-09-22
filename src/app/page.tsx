@@ -54,7 +54,7 @@ export default function HomePage() {
         tick: 'ZEC',
         max: '21000000',
         lim: '1000',
-        minted: '1236900',
+        minted: '1978200',
         holders: 52,
         creator: 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
         txHash: '8b321a41bc9cd31828f729db527d42cf38a0f262174c10da5a8d9a2444c12519',
@@ -64,7 +64,7 @@ export default function HomePage() {
         tick: 'NOIR',
         max: '10000000',
         lim: '1000',
-        minted: '589000',
+        minted: '942000',
         holders: 7,
         creator: 'u1upuel0ly4scj6n83m2z8su88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
         txHash: '9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b5a8d9a2444c12519cf38a0f2',
@@ -94,7 +94,7 @@ export default function HomePage() {
   }, [tokens]);
 
   const zecToken = useMemo(() => displayTokens.find((t) => t.tick.toUpperCase() === 'ZEC') || displayTokens[0], [displayTokens]);
-  const zecMinted = zecToken ? Number(zecToken.minted) : 1236900;
+  const zecMinted = zecToken ? Number(zecToken.minted) : 1978200;
   const zecMax = zecToken ? Number(zecToken.max) : 21000000;
   const zecPct = ((zecMinted / zecMax) * 100).toFixed(2);
 
