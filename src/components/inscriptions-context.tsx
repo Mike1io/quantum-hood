@@ -47,7 +47,7 @@ const INITIAL_TOKENS: Ink20Token[] = [
     tick: 'ZEC',
     max: '21000000',
     lim: '1000',
-    minted: '20487600', // 97.56% of 21,000,000
+    minted: '20502300', // 97.63% of 21,000,000
     holders: 231,
     creator: 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
     txHash: '8b321a41bc9cd31828f729db527d42cf38a0f262174c10da5a8d9a2444c12519',
@@ -170,8 +170,8 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     transactionsRef.current = rawTransactions;
   }, [rawTransactions]);
 
-  const STORAGE_KEY_TOKENS = 'zec20_tokens_v193';
-  const STORAGE_KEY_TXS = 'zec20_transactions_v193';
+  const STORAGE_KEY_TOKENS = 'zec20_tokens_v194';
+  const STORAGE_KEY_TXS = 'zec20_transactions_v194';
   const STORAGE_KEY_USER_PERMANENT = 'zec20_user_inscriptions_vault_v1';
 
   const saveUserPermanentTx = (tx: InscriptionTx) => {
