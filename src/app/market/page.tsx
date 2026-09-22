@@ -41,7 +41,7 @@ function MarketContent() {
     max: '21000000',
     lim: '1000',
     minted: '11636100',
-    holders: 52,
+    holders: 137,
   };
 
   const mintedBig = BigInt(zecToken.minted || '11636100');
