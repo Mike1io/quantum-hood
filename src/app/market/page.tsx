@@ -40,13 +40,13 @@ function MarketContent() {
     tick: 'ZEC',
     max: '21000000',
     lim: '1000',
-    minted: '18282600',
+    minted: '18366600',
     holders: 231,
   };
 
-  const mintedBig = BigInt(zecToken.minted || '18282600');
+  const mintedBig = BigInt(zecToken.minted || '18366600');
   const maxBig = BigInt(zecToken.max || '21000000');
-  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 87.06;
+  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 87.46;
   const remainingSupply = maxBig > mintedBig ? (maxBig - mintedBig).toLocaleString() : '0';
 
   // Sneak peek tabs
@@ -147,7 +147,7 @@ function MarketContent() {
         {/* Big Progress Bar */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-gray-400">Current Minted: <strong className="text-white font-bold">{Number(zecToken.minted || '18282600').toLocaleString()} ZEC</strong></span>
+            <span className="text-gray-400">Current Minted: <strong className="text-white font-bold">{Number(zecToken.minted || '18366600').toLocaleString()} ZEC</strong></span>
             <span className="text-[#f4b728] font-bold text-base">{mintProgressPct.toFixed(2)}%</span>
             <span className="text-gray-400">Total Supply: <strong className="text-white font-bold">{Number(zecToken.max || '21000000').toLocaleString()} ZEC</strong></span>
           </div>
