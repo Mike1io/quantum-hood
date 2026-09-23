@@ -248,7 +248,7 @@ function MarketContent() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 rounded-2xl bg-black/70 border border-[#2b2621] space-y-2">
                 <span className="text-gray-400 text-[10px] uppercase font-bold">{t('market_stat_floor')}</span>
-                <div className="text-xl font-bold text-[#f4b728]">0.00025 ZEC</div>
+                <div className="text-xl font-bold text-[#f4b728]">0.002 ZEC</div>
                 <span className="text-[10px] text-gray-500">Unlocks at 100% Mint</span>
               </div>
               <div className="p-4 rounded-2xl bg-black/70 border border-[#2b2621] space-y-2">

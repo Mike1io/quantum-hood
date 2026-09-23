@@ -607,7 +607,7 @@ export default function HomePage() {
                     <span>ZEC</span>
                     <span className="text-[10px] text-[#f4b728] px-1.5 py-0.2 border border-[rgba(244,183,40,0.3)] rounded-[2px]">{t('sec_04_genesis_tag')}</span>
                   </td>
-                  <td className="py-4 px-6 font-medium text-[#f4b728]">0.00025 ZEC</td>
+                  <td className="py-4 px-6 font-medium text-[#f4b728]">0.002 ZEC</td>
                   <td className="py-4 px-6">14.8 ZEC</td>
                   <td className="py-4 px-6 text-[#4ade80]">+18.4%</td>
                   <td className="py-4 px-6 text-[#c9c1b4]">14</td>
