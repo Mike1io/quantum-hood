@@ -82,7 +82,7 @@ export default function HomePage() {
         tick: 'FOMO',
         max: '21000000',
         lim: '1000',
-        minted: '14739900', // 70.19%
+        minted: '15561000', // 74.10%
         holders: 184,
         creator: 'FomoGenesis11111111111111111111111111111111',
         txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c',
@@ -132,7 +132,7 @@ export default function HomePage() {
   }, [tokens]);
 
   const fomoToken = useMemo(() => displayTokens.find((t) => t.tick.toUpperCase() === 'FOMO') || displayTokens[0], [displayTokens]);
-  const fomoMinted = fomoToken ? Number(fomoToken.minted) : 14739900;
+  const fomoMinted = fomoToken ? Number(fomoToken.minted) : 15561000;
   const fomoMax = fomoToken ? Number(fomoToken.max) : 21000000;
   const fomoPct = ((fomoMinted / fomoMax) * 100).toFixed(2);
   const fomoRemaining = fomoMax - fomoMinted;
