@@ -221,14 +221,21 @@ export default function HomePage() {
                 {t('home_hero_lede')}
               </p>
 
-              {/* Hero Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <Link href="/mint" className="btn-sol-primary flex items-center gap-2 text-sm">
-                  <Zap className="w-4 h-4 text-black fill-current" />
+              {/* Primary Action Buttons (Tier 1) */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link 
+                  href="/mint" 
+                  className="btn-sol-primary flex items-center gap-2.5 !py-3.5 !px-6 text-sm font-mono font-bold tracking-wide shadow-[0_0_25px_rgba(20,241,149,0.35)] hover:shadow-[0_0_35px_rgba(20,241,149,0.5)] transition-all group"
+                >
+                  <Zap className="w-4 h-4 text-black fill-current group-hover:scale-110 transition-transform" />
                   <span>{t('home_btn_mint')}</span>
+                  <span className="font-sans ml-0.5 group-hover:translate-x-1 transition-transform">→</span>
                 </Link>
 
-                <Link href="/deploy" className="btn-sol-secondary flex items-center gap-2 text-sm">
+                <Link 
+                  href="/deploy" 
+                  className="btn-sol-secondary flex items-center gap-2 !py-3.5 !px-5 text-sm font-mono font-medium hover:border-[#14F195]/80 hover:text-white transition-all shadow-sm"
+                >
                   <FileCode2 className="w-4 h-4 text-[#14F195]" />
                   <span>{t('home_btn_deploy')}</span>
                 </Link>
@@ -236,22 +243,31 @@ export default function HomePage() {
                 <button
                   onClick={openInstallModal}
                   type="button"
-                  className="btn-sol-secondary flex items-center gap-2 hover:border-[#14F195] cursor-pointer text-sm"
+                  className={`btn-sol-secondary flex items-center gap-2.5 !py-3.5 !px-5 text-sm font-mono cursor-pointer transition-all ${
+                    isConnected 
+                      ? 'border-[#14F195]/40 text-[#14F195] bg-[#14F195]/5' 
+                      : 'hover:border-[#9945FF]/80 text-[#f3f7fa]'
+                  }`}
                 >
                   <img src="/phantom-logo.svg" alt="Solana Wallets" className="w-4 h-4 object-contain rounded-md" />
                   <span>{isConnected ? 'Wallet Connected' : 'Connect Wallet'}</span>
+                  {isConnected && <span className="w-2 h-2 rounded-full bg-[#14F195] animate-ping ml-1" />}
                 </button>
+              </div>
 
+              {/* Ecosystem & Social Toolbar (Tier 2) */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href="https://x.com/fomo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-sol-secondary flex items-center gap-2 hover:border-[#14F195] text-[#14F195] hover:text-[#14F195] cursor-pointer text-sm font-semibold"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#111722]/80 border border-[#14F195]/30 hover:border-[#14F195] hover:bg-[#14F195]/10 text-xs font-mono text-[#f3f7fa] transition-all group shadow-sm"
                   title="Powered by FOMO on X (https://x.com/fomo)"
                 >
-                  <Flame className="w-4 h-4 text-[#14F195]" />
-                  <span>Powered by FOMO</span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current" fill="currentColor">
+                  <Flame className="w-3.5 h-3.5 text-[#14F195] group-hover:scale-110 transition-transform" />
+                  <span className="text-[#8ba3c7] group-hover:text-gray-200">Powered by</span>
+                  <span className="font-bold text-[#14F195]">FOMO</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3 h-3 fill-current text-gray-400 group-hover:text-[#14F195] transition-colors ml-0.5" fill="currentColor">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                 </a>
@@ -260,23 +276,23 @@ export default function HomePage() {
                   href="https://x.com/FomoScription"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-sol-secondary flex items-center gap-2 hover:border-[#14F195] hover:text-[#14F195] cursor-pointer text-sm"
-                  title="Follow @FomoScription on X (Twitter)"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#111722]/80 border border-[#1c2738] hover:border-[#9945FF]/60 hover:bg-[#9945FF]/10 text-xs font-mono text-[#b5c4d6] hover:text-white transition-all group shadow-sm"
+                  title="Follow @FomoScription on X"
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current" fill="currentColor">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current text-[#9945FF] group-hover:scale-110 transition-transform" fill="currentColor">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
-                  <span>@FomoScription</span>
+                  <span className="font-semibold">@FomoScription</span>
                 </a>
 
-                <a
+                <Link
                   href="/docs"
-                  className="btn-sol-secondary flex items-center gap-2 text-gray-400 hover:text-white text-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111722]/80 border border-[#1c2738] hover:border-gray-500 hover:bg-[#182232] text-xs font-mono text-[#6e84a3] hover:text-white transition-all shadow-sm"
                   title="View Technical Documentation"
                 >
-                  <Code2 className="w-4 h-4 text-[#6e84a3]" />
+                  <Code2 className="w-3.5 h-3.5 text-[#6e84a3]" />
                   <span>API Specs</span>
-                </a>
+                </Link>
               </div>
 
               {/* Verified Trust Badges */}
