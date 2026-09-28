@@ -146,16 +146,6 @@ export default function HomePage() {
 
   const transferPayload = `{\n  "p": "spl-20",\n  "op": "transfer",\n  "tick": "${transferSimTick.toUpperCase()}",\n  "amt": "${transferSimAmt}"\n}`;
 
-  // Active holders calculation
-  const activeAddresses = useMemo(() => {
-    const addresses = new Set<string>();
-    transactions.forEach((tx) => {
-      if (tx.from) addresses.add(tx.from.toLowerCase());
-      if (tx.to) addresses.add(tx.to.toLowerCase());
-    });
-    return Math.max(5420, addresses.size);
-  }, [transactions]);
-
   const filteredTokens = useMemo(() => {
     if (mintFilter === 'hot') {
       return displayTokens.filter((t) => t.tick.toUpperCase() === 'FOMO');
@@ -369,34 +359,6 @@ export default function HomePage() {
             </div>
 
           </div>
-
-          {/* Stats Bento Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-[1px] mt-16 max-w-[1200px] bg-[#1c2738] border border-[#1c2738] rounded-[20px] overflow-hidden shadow-2xl">
-            <div className="p-6 sm:p-7 bg-[#111722] hover:bg-[#182232] transition-colors relative group">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#9945FF] to-[#14F195] opacity-50 group-hover:opacity-100 transition-opacity" />
-              <div className="font-mono text-[10px] tracking-[0.14em] text-[#6e84a3] uppercase mb-2">{t('home_stat_total_inscriptions')}</div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#f3f7fa] tracking-tight">1,842,930+</div>
-            </div>
-
-            <div className="p-6 sm:p-7 bg-[#111722] hover:bg-[#182232] transition-colors relative group">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#9945FF] to-[#14F195] opacity-50 group-hover:opacity-100 transition-opacity" />
-              <div className="font-mono text-[10px] tracking-[0.14em] text-[#6e84a3] uppercase mb-2">Genesis ($FOMO) Progress</div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#14F195] tracking-tight">{fomoPct}% Minted</div>
-            </div>
-
-            <div className="p-6 sm:p-7 bg-[#111722] hover:bg-[#182232] transition-colors relative group">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#9945FF] to-[#14F195] opacity-50 group-hover:opacity-100 transition-opacity" />
-              <div className="font-mono text-[10px] tracking-[0.14em] text-[#6e84a3] uppercase mb-2">Network Finality & TPS</div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#f3f7fa] tracking-tight">400ms / 65k TPS</div>
-            </div>
-
-            <div className="p-6 sm:p-7 bg-[#111722] hover:bg-[#182232] transition-colors relative group">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#9945FF] to-[#14F195] opacity-50 group-hover:opacity-100 transition-opacity" />
-              <div className="font-mono text-[10px] tracking-[0.14em] text-[#6e84a3] uppercase mb-2">{t('home_stat_active_holders')}</div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#14F195] tracking-tight">{activeAddresses} {t('home_stat_wallets')}</div>
-            </div>
-          </div>
-
         </div>
       </section>
 
