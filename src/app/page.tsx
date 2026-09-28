@@ -232,14 +232,6 @@ export default function HomePage() {
                   <span className="font-sans ml-0.5 group-hover:translate-x-1 transition-transform">→</span>
                 </Link>
 
-                <Link 
-                  href="/deploy" 
-                  className="btn-sol-secondary flex items-center gap-2 !py-3.5 !px-5 text-sm font-mono font-medium hover:border-[#14F195]/80 hover:text-white transition-all shadow-sm"
-                >
-                  <FileCode2 className="w-4 h-4 text-[#14F195]" />
-                  <span>{t('home_btn_deploy')}</span>
-                </Link>
-
                 <button
                   onClick={openInstallModal}
                   type="button"
