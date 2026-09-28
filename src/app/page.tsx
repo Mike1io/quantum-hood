@@ -52,9 +52,18 @@ export default function HomePage() {
   const explorerUrl = 'https://solscan.io';
   const SOLANA_ORG_URL = 'https://solana.com/';
 
+  const FOMO_CA = '6k1zDFcuNZyYGfanzHcG16gNEV4u2pc5BDmJY5kApump';
+  const [heroCaCopied, setHeroCaCopied] = useState(false);
+
   // Interactive Playground state
   const [studioTab, setStudioTab] = useState<'deploy' | 'mint' | 'transfer'>('deploy');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+
+  const copyHeroCA = () => {
+    navigator.clipboard.writeText(FOMO_CA);
+    setHeroCaCopied(true);
+    setTimeout(() => setHeroCaCopied(false), 2000);
+  };
 
   // Deploy simulator state
   const [deployTick, setDeployTick] = useState('FOMO');
@@ -192,6 +201,21 @@ export default function HomePage() {
               </span>
             </a>
 
+            {/* CA Copy Telemetry Pill */}
+            <button
+              type="button"
+              onClick={copyHeroCA}
+              className="hud-pill border-[#14F195]/40 hover:border-[#14F195] bg-[#111722]/90 text-[#f3f7fa] transition-all group cursor-pointer shadow-lg flex items-center gap-2"
+              title="Click to copy FOMO Contract Address (CA)"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#14F195] animate-pulse" />
+              <span className="text-[#14F195] font-bold">CA:</span>
+              <span className="text-gray-300 group-hover:text-white font-mono">{`${FOMO_CA.slice(0, 6)}...${FOMO_CA.slice(-6)}`}</span>
+              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#14F195]/20 text-[#14F195] group-hover:bg-[#14F195] group-hover:text-black transition-all">
+                {heroCaCopied ? 'COPIED!' : 'COPY'}
+              </span>
+            </button>
+
             <div className="hud-pill">
               <span className="w-2 h-2 rounded-full bg-[#14F195] animate-ping" />
               <span>{t('home_telemetry_mainnet')}</span>
@@ -249,6 +273,30 @@ export default function HomePage() {
 
               {/* Ecosystem & Social Toolbar (Tier 2) */}
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                {/* CA Direct Action Button */}
+                <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#111722]/90 border border-[#14F195]/35 shadow-sm">
+                  <button
+                    type="button"
+                    onClick={copyHeroCA}
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#06080A] hover:bg-[#14F195]/10 text-xs font-mono text-gray-300 hover:text-white transition-all cursor-pointer"
+                    title={`Copy Contract Address: ${FOMO_CA}`}
+                  >
+                    <span className="font-bold text-[#14F195]">CA:</span>
+                    <span className="text-gray-300 select-all">{`${FOMO_CA.slice(0, 8)}...${FOMO_CA.slice(-8)}`}</span>
+                    {heroCaCopied ? <Check className="w-3.5 h-3.5 text-[#14F195]" /> : <Copy className="w-3.5 h-3.5 text-gray-400" />}
+                  </button>
+                  <a
+                    href={`https://pump.fun/coin/${FOMO_CA}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#9945FF]/20 hover:bg-[#9945FF]/35 text-[#d8b4fe] hover:text-white text-xs font-mono font-bold transition-all flex items-center gap-1"
+                    title="Trade on Pump.fun"
+                  >
+                    <span>Pump.fun</span>
+                    <ExternalLink className="w-3 h-3 opacity-80" />
+                  </a>
+                </div>
+
                 <a
                   href="https://x.com/fomo"
                   target="_blank"

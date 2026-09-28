@@ -25,11 +25,14 @@ import { useLanguage } from './language-context';
 import { LanguageSwitcher } from './language-switcher';
 import { useSolanaWallet } from './noir-wallet-context';
 
+export const FOMO_CA = '6k1zDFcuNZyYGfanzHcG16gNEV4u2pc5BDmJY5kApump';
+
 export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [caCopied, setCaCopied] = useState(false);
   const { t } = useLanguage();
   const { isConnected, isConnecting, displayAddress, address, balanceSol, connect, disconnect, openInstallModal } = useSolanaWallet();
   
@@ -54,8 +57,81 @@ export function Navbar() {
     }
   };
 
+  const copyCA = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    navigator.clipboard.writeText(FOMO_CA);
+    setCaCopied(true);
+    setTimeout(() => setCaCopied(false), 2000);
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#06080a]/85 backdrop-blur-xl border-b border-[#1c2738]">
+    <header className="sticky top-0 z-50 w-full bg-[#06080a]/90 backdrop-blur-xl border-b border-[#1c2738]">
+      {/* ── TOP CONTRACT ADDRESS (CA) BANNER ── */}
+      <div className="w-full bg-gradient-to-r from-[#9945FF]/20 via-[#14F195]/15 to-[#9945FF]/20 border-b border-[#14F195]/20 py-1.5 px-3 sm:px-6">
+        <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-2 sm:gap-4 text-xs font-mono">
+          
+          {/* Left: CA label & clickable copy pill */}
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap sm:flex-nowrap min-w-0">
+            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#14F195]/15 border border-[#14F195]/40 text-[#14F195] font-bold text-[10px] sm:text-[11px] uppercase tracking-wider shrink-0 shadow-[0_0_10px_rgba(20,241,149,0.2)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#14F195] animate-pulse" />
+              <span>CA:</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={copyCA}
+              title="Click to copy $FOMO Contract Address"
+              className="group flex items-center gap-2 bg-[#06080A]/90 hover:bg-[#111722] border border-[#1c2738] hover:border-[#14F195]/60 rounded-lg px-2.5 py-1 transition-all cursor-pointer shadow-sm"
+            >
+              <span className="text-gray-300 group-hover:text-white font-mono text-[11px] sm:text-xs select-all">
+                <span className="hidden md:inline">{FOMO_CA}</span>
+                <span className="inline md:hidden">{`${FOMO_CA.slice(0, 6)}...${FOMO_CA.slice(-6)}`}</span>
+              </span>
+
+              <span className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#14F195]/15 text-[#14F195] group-hover:bg-[#14F195] group-hover:text-black transition-all">
+                {caCopied ? (
+                  <>
+                    <Check className="w-3 h-3 text-[#14F195] group-hover:text-black" />
+                    <span>COPIED!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" />
+                    <span>COPY</span>
+                  </>
+                )}
+              </span>
+            </button>
+          </div>
+
+          {/* Right: Direct Quick Links */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a
+              href={`https://pump.fun/coin/${FOMO_CA}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#9945FF]/20 border border-[#9945FF]/50 text-[#d8b4fe] hover:text-white hover:bg-[#9945FF]/35 text-[10px] sm:text-[11px] font-bold transition-all shadow-[0_0_10px_rgba(153,69,255,0.2)]"
+              title="Trade FOMO on Pump.fun"
+            >
+              <span>Pump.fun</span>
+              <ExternalLink className="w-2.5 h-2.5 opacity-75" />
+            </a>
+
+            <a
+              href={`https://solscan.io/token/${FOMO_CA}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#111722] border border-[#1c2738] hover:border-[#14F195]/50 text-gray-400 hover:text-[#14F195] text-[10px] sm:text-[11px] transition-all"
+              title="View on Solscan"
+            >
+              <span>Solscan</span>
+              <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+            </a>
+          </div>
+
+        </div>
+      </div>
+
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
         
         {/* Brand */}
@@ -305,6 +381,34 @@ export function Navbar() {
                 <Wallet className="w-4 h-4" />
                 <span>{t('nav_portfolio_link')}</span>
               </Link>
+
+              {/* Mobile CA Card */}
+              <div className="p-3 rounded-xl bg-[#111722] border border-[#14F195]/30 space-y-2 mt-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-[#14F195] uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#14F195] animate-pulse" />
+                    $FOMO CONTRACT (CA)
+                  </span>
+                  <a
+                    href={`https://pump.fun/coin/${FOMO_CA}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[10px] font-bold text-[#c084fc] hover:underline flex items-center gap-0.5"
+                  >
+                    Pump.fun <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                </div>
+                <div className="flex items-center justify-between gap-2 bg-[#06080A] p-2 rounded-lg border border-[#1c2738]">
+                  <span className="text-[11px] text-gray-300 font-mono truncate">{FOMO_CA}</span>
+                  <button
+                    type="button"
+                    onClick={copyCA}
+                    className="px-2.5 py-1 rounded text-[10px] font-bold bg-[#14F195]/20 text-[#14F195] hover:bg-[#14F195] hover:text-black transition-all shrink-0 cursor-pointer"
+                  >
+                    {caCopied ? 'COPIED!' : 'COPY'}
+                  </button>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}

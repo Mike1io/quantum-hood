@@ -10,17 +10,27 @@ import {
   Shield, 
   Download,
   ExternalLink,
-  Flame
+  Flame,
+  Copy,
+  Check
 } from 'lucide-react';
 import { useLanguage } from './language-context';
 
 export function Footer() {
+  const [caCopied, setCaCopied] = React.useState(false);
+  const FOMO_CA = '6k1zDFcuNZyYGfanzHcG16gNEV4u2pc5BDmJY5kApump';
   const TWITTER_URL = 'https://x.com/FomoScription';
   const explorerUrl = 'https://solscan.io';
   const SOLANA_ORG_URL = 'https://solana.com/';
   const PHANTOM_URL = 'https://phantom.app/';
   const SOLFLARE_URL = 'https://solflare.com/';
   const { t } = useLanguage();
+
+  const copyCA = () => {
+    navigator.clipboard.writeText(FOMO_CA);
+    setCaCopied(true);
+    setTimeout(() => setCaCopied(false), 2000);
+  };
 
   return (
     <footer className="border-t border-[#1c2738] bg-[#06080a] font-mono text-xs">
@@ -50,6 +60,30 @@ export function Footer() {
           <Link href="/docs" className="hover:text-[#14F195] transition-colors">{t('nav_docs')}</Link>
           <Link href="/faq" className="hover:text-[#14F195] transition-colors">{t('nav_faq')}</Link>
           
+          {/* FOMO CA Copy Badge */}
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#111722] border border-[#14F195]/30">
+            <button
+              type="button"
+              onClick={copyCA}
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#06080A] hover:bg-[#14F195]/10 text-xs font-mono text-gray-300 hover:text-white transition-all cursor-pointer"
+              title="Copy Contract Address"
+            >
+              <span className="font-bold text-[#14F195]">CA:</span>
+              <span className="text-gray-300">6k1z...Apump</span>
+              {caCopied ? <Check className="w-3.5 h-3.5 text-[#14F195]" /> : <Copy className="w-3.5 h-3.5 text-gray-400" />}
+            </button>
+            <a
+              href={`https://pump.fun/coin/${FOMO_CA}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2 py-1 rounded-lg bg-[#9945FF]/20 hover:bg-[#9945FF]/35 text-[#d8b4fe] hover:text-white text-xs font-mono font-bold transition-all flex items-center gap-1"
+              title="Trade FOMO on Pump.fun"
+            >
+              <span>Pump.fun</span>
+              <ExternalLink className="w-3 h-3 opacity-70" />
+            </a>
+          </div>
+
           <a
             href="https://x.com/fomo"
             target="_blank"
