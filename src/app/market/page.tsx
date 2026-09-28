@@ -40,13 +40,13 @@ function MarketContent() {
     tick: 'FOMO',
     max: '21000000',
     lim: '1000',
-    minted: '19448100',
+    minted: '18946200',
     holders: 184,
   };
 
-  const mintedBig = BigInt(fomoToken.minted || '19448100');
+  const mintedBig = BigInt(fomoToken.minted || '18946200');
   const maxBig = BigInt(fomoToken.max || '21000000');
-  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 92.61;
+  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 90.22;
   const remainingSupply = maxBig > mintedBig ? (maxBig - mintedBig).toLocaleString() : '0';
 
   // Sneak peek tabs
@@ -143,7 +143,7 @@ function MarketContent() {
         {/* Big Progress Bar */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-gray-400">Current Minted: <strong className="text-white font-bold">{Number(fomoToken.minted || '19448100').toLocaleString()} FOMO</strong></span>
+            <span className="text-gray-400">Current Minted: <strong className="text-white font-bold">{Number(fomoToken.minted || '18946200').toLocaleString()} FOMO</strong></span>
             <span className="text-[#14F195] font-bold text-base">{mintProgressPct.toFixed(2)}%</span>
             <span className="text-gray-400">Total Supply: <strong className="text-white font-bold">{Number(fomoToken.max || '21000000').toLocaleString()} FOMO</strong></span>
           </div>
