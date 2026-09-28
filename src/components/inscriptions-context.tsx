@@ -59,7 +59,7 @@ const INITIAL_TOKENS: Ink20Token[] = [
     tick: 'FOMO',
     max: '21000000', // 21M Total Max Supply
     lim: '1000',
-    minted: '2469600', // 11.76% of 21,000,000 ($FOMO Genesis)
+    minted: '3651900', // 17.39% of 21,000,000 ($FOMO Genesis)
     holders: 184,
     creator: 'FomoGenesis11111111111111111111111111111111',
     txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c',
@@ -199,8 +199,8 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     transactionsRef.current = rawTransactions;
   }, [rawTransactions]);
 
-  const STORAGE_KEY_TOKENS = 'fomo_spl20_tokens_v11';
-  const STORAGE_KEY_TXS = 'fomo_spl20_transactions_v11';
+  const STORAGE_KEY_TOKENS = 'fomo_spl20_tokens_v12';
+  const STORAGE_KEY_TXS = 'fomo_spl20_transactions_v12';
   const STORAGE_KEY_USER_PERMANENT = 'fomo_spl20_user_permanent_v1';
 
   const saveUserPermanentTx = (tx: InscriptionTx) => {
@@ -321,6 +321,8 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
         'fomo_spl20_transactions_v9',
         'fomo_spl20_tokens_v10',
         'fomo_spl20_transactions_v10',
+        'fomo_spl20_tokens_v11',
+        'fomo_spl20_transactions_v11',
         'nrc20_tokens_v1',
         'nrc20_tokens_v2',
         'nrc20_tokens_v3',
