@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="nearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FFA3" />
+      <stop offset="50%" stop-color="#00EC97" />
+      <stop offset="100%" stop-color="#00C1DE" />
+    </linearGradient>
+    <radialGradient id="nearBgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0b1713" />
+      <stop offset="100%" stop-color="#040608" />
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Background badge -->
+  <rect width="200" height="200" rx="44" fill="url(#nearBgGrad)" stroke="url(#nearGrad)" stroke-width="3" stroke-opacity="0.6"/>
+  <circle cx="100" cy="100" r="82" stroke="#00EC97" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 4" />
+  
+  <!-- NEAR Iconic 'N' shape -->
+  <g filter="url(#glow)">
+    <path d="M68 142 L68 76 C68 62 82 52 95 59 L132 82 C138 86 142 92 142 100 L142 142" stroke="url(#nearGrad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132 58 L132 124 C132 138 118 148 105 141 L68 118 C62 114 58 108 58 100 L58 58" stroke="url(#nearGrad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

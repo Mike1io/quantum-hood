@@ -1,0 +1,32 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="solGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9945FF" />
+      <stop offset="50%" stop-color="#14F195" />
+      <stop offset="100%" stop-color="#00FFA3" />
+    </linearGradient>
+    <linearGradient id="bar1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9945FF" />
+      <stop offset="100%" stop-color="#14F195" />
+    </linearGradient>
+    <linearGradient id="bar2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14F195" />
+      <stop offset="100%" stop-color="#00FFA3" />
+    </linearGradient>
+    <linearGradient id="bar3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9945FF" />
+      <stop offset="100%" stop-color="#14F195" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#0A0B10" />
+  <rect width="128" height="128" rx="28" stroke="url(#solGrad)" stroke-width="2" stroke-opacity="0.4" />
+  
+  <g transform="translate(24, 30)">
+    <!-- Top Bar -->
+    <path d="M12.5 0h67.5l-12.5 18H0L12.5 0z" fill="url(#bar1)" />
+    <!-- Middle Bar -->
+    <path d="M0 25h67.5l12.5 18H12.5L0 25z" fill="url(#bar2)" />
+    <!-- Bottom Bar -->
+    <path d="M12.5 50h67.5l-12.5 18H0L12.5 50z" fill="url(#bar3)" />
+  </g>
+</svg>

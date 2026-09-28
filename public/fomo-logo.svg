@@ -1,0 +1,29 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fomoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF007A" />
+      <stop offset="35%" stop-color="#9945FF" />
+      <stop offset="70%" stop-color="#14F195" />
+      <stop offset="100%" stop-color="#00FFA3" />
+    </linearGradient>
+    <linearGradient id="fomoFlame" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E93" />
+      <stop offset="50%" stop-color="#9945FF" />
+      <stop offset="100%" stop-color="#14F195" />
+    </linearGradient>
+    <radialGradient id="fomoGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9945FF" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#14F195" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#07090E" />
+  <circle cx="64" cy="64" r="50" fill="url(#fomoGlow)" />
+  <rect width="124" height="124" x="2" y="2" rx="26" stroke="url(#fomoGrad)" stroke-width="2" stroke-opacity="0.7" />
+  
+  <!-- Flame & Inscription Symbol -->
+  <g transform="translate(34, 26)">
+    <path d="M30 0C30 0 38 12 38 24C38 38 26 46 26 56C26 68 36 76 30 76C24 76 16 68 16 54C16 42 24 32 20 22C18 17 12 12 12 12C12 12 14 20 12 26C10 32 4 40 4 52C4 70 18 80 30 80C46 80 58 66 58 48C58 26 44 14 30 0Z" fill="url(#fomoFlame)" />
+    <!-- Lightning bolt inside -->
+    <path d="M32 26L22 46H32L26 66L44 42H32L36 26H32Z" fill="#FFFFFF" />
+  </g>
+</svg>

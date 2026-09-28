@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="nearIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FFA3" />
+      <stop offset="60%" stop-color="#00EC97" />
+      <stop offset="100%" stop-color="#00C1DE" />
+    </linearGradient>
+  </defs>
+  <path d="M34 71 L34 38 C34 31 41 26 47 30 L66 41 C69 43 71 46 71 50 L71 71" stroke="url(#nearIconGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 29 L66 62 C66 69 59 74 53 70 L34 59 C31 57 29 54 29 50 L29 29" stroke="url(#nearIconGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

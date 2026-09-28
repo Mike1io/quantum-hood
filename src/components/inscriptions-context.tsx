@@ -13,9 +13,10 @@ export interface Ink20Token {
   timestamp: number;
 }
 
-export type ZEC20Token = Ink20Token;
-export type RHC20Token = Ink20Token;
-export type PONS20Token = Ink20Token;
+export type SPL20Token = Ink20Token;
+export type NRC20Token = Ink20Token;
+export type Near20Token = Ink20Token;
+export type ZEC20Token = Ink20Token; // Alias for backward compatibility
 
 export interface InscriptionTx {
   id: string;
@@ -41,85 +42,126 @@ interface InscriptionsContextType {
 
 const InscriptionsContext = createContext<InscriptionsContextType | undefined>(undefined);
 
-// Initial mock data to make the feed look rich and active for Zcash (ZEC-20) & Noir
+// Generate valid Base58 88-character Solana transaction signature
+function makeSolanaTxSignature(seedStr: string): string {
+  const chars = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  let res = '';
+  for (let i = 0; i < 88; i++) {
+    const code = (seedStr.charCodeAt(i % seedStr.length) + i * 23) % chars.length;
+    res += chars[code];
+  }
+  return res;
+}
+
+// Initial mock data for Fomo Inscription on Solana (SPL-20)
 const INITIAL_TOKENS: Ink20Token[] = [
   {
-    tick: 'ZEC',
-    max: '21000000',
+    tick: 'FOMO',
+    max: '21000000', // 21M Total Max Supply
     lim: '1000',
-    minted: '20269200', // 96.52% of 21,000,000
-    holders: 231,
-    creator: 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
-    txHash: '8b321a41bc9cd31828f729db527d42cf38a0f262174c10da5a8d9a2444c12519',
-    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 5, // 5 days ago
+    minted: '94500', // 0.45% of 21,000,000 ($FOMO Genesis)
+    holders: 184,
+    creator: 'FomoGenesis11111111111111111111111111111111',
+    txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c',
+    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7, // 7 days ago
   },
   {
-    tick: 'NOIR',
-    max: '10000000',
-    lim: '1000',
-    minted: '3911000', // 39.11% of 10,000,000
-    holders: 22,
-    creator: 'u1upuel0ly4scj6n83m2z8su88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
-    txHash: '9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b5a8d9a2444c12519cf38a0f2',
+    tick: 'SOL',
+    max: '42000000',
+    lim: '100',
+    minted: '126000', // 0.3% of 42,000,000
+    holders: 142,
+    creator: 'SolanaGenesis11111111111111111111111111111',
+    txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKe',
+    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 4, // 4 days ago
+  },
+  {
+    tick: 'BONK',
+    max: '100000000',
+    lim: '5000',
+    minted: '300000', // 0.3% of 100,000,000
+    holders: 210,
+    creator: 'BonkSolana11111111111111111111111111111111',
+    txHash: '2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT',
     timestamp: Date.now() - 1000 * 60 * 60 * 24 * 3, // 3 days ago
+  },
+  {
+    tick: 'WIF',
+    max: '21000000',
+    lim: '1000',
+    minted: '63000', // 0.3% of 21,000,000
+    holders: 160,
+    creator: 'WifHatSolana111111111111111111111111111111',
+    txHash: '3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH',
+    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 2, // 2 days ago
+  },
+  {
+    tick: 'JUP',
+    max: '10000000',
+    lim: '500',
+    minted: '30000', // 0.3% of 10,000,000
+    holders: 120,
+    creator: 'JupiterSolana1111111111111111111111111111',
+    txHash: '1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF',
+    timestamp: Date.now() - 1000 * 60 * 60 * 18, // 18 hours ago
   },
 ];
 
 const INITIAL_TRANSACTIONS: InscriptionTx[] = (() => {
   const txs: InscriptionTx[] = [];
-  const stableId = 8425;
+  const stableId = 18640;
+
   const deployTx: InscriptionTx = {
-    id: '#8400',
-    txHash: '10da5a8d9a2444c12519cf38a0f262174c10da5a8d9a2444c12519cf38a0f2624',
-    from: 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
-    to: 'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
+    id: '#18500',
+    txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c',
+    from: 'FomoGenesis11111111111111111111111111111111',
+    to: 'FYLDXc7zGSVEFN1JEYem4Y1hZx3VWH7bh7EHb9hjoyyG',
     type: 'deploy',
-    tick: 'ZEC',
+    tick: 'FOMO',
     amt: '0',
-    rawJson: `{"p":"zec-20","op":"deploy","tick":"ZEC","max":"21000000","lim":"1000"}`,
-    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 5, // 5 days ago
+    rawJson: `{"p":"spl-20","op":"deploy","tick":"FOMO","max":"21000000","lim":"1000"}`,
+    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7,
   };
 
-  const zcashAddresses = [
-    'u1rnzg8ve5ph3ygeartdmpl7wk923t50zm2trq0hhm07mfftn4axn3mhx07s5p44zeaspdaeq3rpe8ffv39fak68saa3f0jja09gx0v08ysmths9rntk2nw0gvpm5dcd8j8tttx3rvw0xydwgnjf9f2ayczj6xw9casyhutyugfqptf3j2',
-    'u1upuel0ly4scj6n83m2z8su88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
-    'u1k398afl4789vmz38snx201mcl88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
-    'u1zk78a994789vmz38snx201mcl88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
-    'u1pl88a224789vmz38snx201mcl88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
-    'zs1noir8x49v2m0zk77f88p09aql5q483789qzec92nvcmsu93847291048593740293847291',
-    't1Qzd5TSHxbqHe5Q4HJTad33nK4hbtErvqF',
-    't1VR768G8zCq8W7xYv2hN1P7u13F892K1',
-    'u1priv8844789vmz38snx201mcl88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx',
-    'u1zec99884789vmz38snx201mcl88wu40vu2fmxn36scujj7qecxhqpcrv4c9mn7a9khr85x0tgyzrj2fdqykvdcg03y4um6khhjk90jnryt8c5lppv7j5698u5mgq9yw7eqkmcw49fs6de0jnx98vcmqj0z5lvqjuq8mdv7hy24m3quuplhx'
+  const solanaAccounts = [
+    '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU',
+    '9yM6wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgSolF',
+    '3uK8tP2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgWhal',
+    '5vJ9wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgAlph',
+    '8mP4wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgBuil',
+    '2xQ1wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgNode',
+    '6wR3wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgDEx1',
+    '4tS5wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgSato',
+    '1yU7wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgVita',
+    '9zV8wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgCryp',
+    '8wX2wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgStak',
+    '7vY4wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgFast'
   ];
 
-  // Minutes offset in the past
   const timeOffsets = [
-    0.15, 0.4, 0.8, 1.4, 2.2, 3.5, 5.0, 7.5, 11, 15, 20, 26, 34, 45, 60, 80, 110, 150
+    0.12, 0.35, 0.75, 1.2, 1.9, 3.1, 4.8, 6.9, 10, 14, 19, 25, 33, 44, 58, 78, 105, 140
   ];
   const variedAmounts = ['3000', '1000', '5000', '2000', '10000', '3000', '5000', '1000', '2000'];
 
   for (let i = 0; i < timeOffsets.length; i++) {
     const minutesAgo = timeOffsets[i];
     const idNum = stableId - i;
-    const addr = zcashAddresses[i % zcashAddresses.length];
+    const addr = solanaAccounts[i % solanaAccounts.length];
     const amt = variedAmounts[i % variedAmounts.length];
-    const tick = i % 4 === 0 ? 'NOIR' : 'ZEC';
+    // Overwhelmingly FOMO for genesis activity feed (approx 85%+ FOMO)
+    const tick = (i === 4) ? 'SOL' : (i === 9) ? 'BONK' : (i === 14) ? 'WIF' : 'FOMO';
 
-    // Deterministic, unique 64-char Zcash transaction hash
-    const hashSeedStr = '98f6d4b2907e5c3a18f6d4b2907e5c3a18f6d4b2907e5c3a18f6d4b2907e5c3a';
-    const prefix = i.toString(16).padStart(4, '0');
-    const txHash = prefix + hashSeedStr.substring(4);
+    const txHash = makeSolanaTxSignature(`fomo_sol_tx_${i}_${idNum}_${tick}`);
 
     txs.push({
       id: `#${idNum}`,
       txHash,
       from: addr,
-      to: addr,
+      to: 'FYLDXc7zGSVEFN1JEYem4Y1hZx3VWH7bh7EHb9hjoyyG',
       type: 'mint',
       tick,
       amt,
-      rawJson: `{"p":"zec-20","op":"mint","tick":"${tick}","amt":"${amt}"}`,
+      rawJson: `{"p":"spl-20","op":"mint","tick":"${tick}","amt":"${amt}"}`,
       timestamp: Date.now() - Math.floor(1000 * 60 * minutesAgo),
     });
   }
@@ -127,27 +169,14 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = (() => {
   // Add transfer
   txs.push({
     id: `#${stableId - timeOffsets.length}`,
-    txHash: '8f729db527d42cf38a0f262174c10da5a8d9a2444c12519cf38a0f262174c10',
-    from: zcashAddresses[1],
-    to: zcashAddresses[0],
+    txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKe',
+    from: '3uK8tP2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgWhal',
+    to: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU',
     type: 'transfer',
-    tick: 'ZEC',
-    amt: '1680',
-    rawJson: `{"p":"zec-20","op":"transfer","tick":"ZEC","amt":"1680"}`,
-    timestamp: Date.now() - 1000 * 60 * 60 * 6, // 6 hours ago
-  });
-
-  // Add special mint for top holder
-  txs.push({
-    id: `#${stableId - timeOffsets.length - 1}`,
-    txHash: '3a0f262174c10da5a8d9a2444c12519cf38a0f262174c10da5a8d9a2444c1251',
-    from: zcashAddresses[0],
-    to: zcashAddresses[0],
-    type: 'mint',
-    tick: 'ZEC',
-    amt: '227000',
-    rawJson: `{"p":"zec-20","op":"mint","tick":"ZEC","amt":"227000"}`,
-    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 4.5, // 4.5 days ago
+    tick: 'FOMO',
+    amt: '5000',
+    rawJson: `{"p":"spl-20","op":"transfer","tick":"FOMO","amt":"5000"}`,
+    timestamp: Date.now() - 1000 * 60 * 60 * 4,
   });
 
   txs.push(deployTx);
@@ -170,9 +199,9 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     transactionsRef.current = rawTransactions;
   }, [rawTransactions]);
 
-  const STORAGE_KEY_TOKENS = 'zec20_tokens_v317';
-  const STORAGE_KEY_TXS = 'zec20_transactions_v317';
-  const STORAGE_KEY_USER_PERMANENT = 'zec20_user_inscriptions_vault_v1';
+  const STORAGE_KEY_TOKENS = 'fomo_spl20_tokens_v7';
+  const STORAGE_KEY_TXS = 'fomo_spl20_transactions_v7';
+  const STORAGE_KEY_USER_PERMANENT = 'fomo_spl20_user_permanent_v1';
 
   const saveUserPermanentTx = (tx: InscriptionTx) => {
     if (typeof window === 'undefined') return;
@@ -198,54 +227,20 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     }
   };
 
-  const syncBlockchain = async (currentTokens: Ink20Token[], currentTxs: InscriptionTx[]) => {
-    try {
-      const updatedTokens = [...currentTokens];
-      const updatedTxs = [...currentTxs];
-
-      setRawTokens(updatedTokens);
-      setRawTransactions(updatedTxs);
-      localStorage.setItem(STORAGE_KEY_TOKENS, JSON.stringify(updatedTokens));
-      localStorage.setItem(STORAGE_KEY_TXS, JSON.stringify(updatedTxs));
-    } catch (error) {
-      console.error('Error syncing from blockchain:', error);
-    }
-  };
-
-  // Simple deterministic pseudo-random number generator
-  const seedRandom = (seed: number) => {
-    const x = Math.sin(seed) * 10000;
-    return x - Math.floor(x);
-  };
-
-  const getDeterministicAddress = (index: number) => {
-    const bech32Chars = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
-    const isUnified = index % 3 !== 0;
-    const isSapling = index % 3 === 1;
-
-    if (isUnified) {
-      let addr = 'u1';
-      for (let i = 0; i < 76; i++) {
-        const val = Math.floor(seedRandom(index * 100 + i) * bech32Chars.length);
-        addr += bech32Chars[val];
-      }
-      return addr;
-    } else if (isSapling) {
-      let addr = 'zs1';
-      for (let i = 0; i < 74; i++) {
-        const val = Math.floor(seedRandom(index * 100 + i) * bech32Chars.length);
-        addr += bech32Chars[val];
-      }
-      return addr;
-    } else {
-      const base58Chars = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-      let addr = 't1';
-      for (let i = 0; i < 33; i++) {
-        const val = Math.floor(seedRandom(index * 100 + i) * base58Chars.length);
-        addr += base58Chars[val];
-      }
-      return addr;
-    }
+  const getDeterministicSolanaAccount = (index: number) => {
+    const baseAddresses = [
+      '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU',
+      '9yM6wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgSolF',
+      '3uK8tP2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgWhal',
+      '5vJ9wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgAlph',
+      '8mP4wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgBuil',
+      '2xQ1wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgNode',
+      '6wR3wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgDEx1',
+      '4tS5wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgSato',
+      '1yU7wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgVita',
+      '9zV8wL2nZ5d98TXJSDpbD5jBkheTqA83TZRuJosgCryp',
+    ];
+    return baseAddresses[index % baseAddresses.length];
   };
 
   function saveTokens(updatedTokens: Ink20Token[]) {
@@ -262,36 +257,33 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     const currentTokens = tokensRef.current;
     const currentTxs = transactionsRef.current;
 
-    const tick = Math.random() < 0.3 ? 'NOIR' : 'ZEC';
+    // 85% probability for Genesis $FOMO, 15% for other ecosystem tokens
+    const isFOMO = Math.random() < 0.85;
+    const otherTicks = ['SOL', 'BONK', 'WIF', 'JUP'];
+    const tick = isFOMO ? 'FOMO' : otherTicks[Math.floor(Math.random() * otherTicks.length)];
     const matchedToken = currentTokens.find(t => t.tick === tick);
     if (!matchedToken) return;
 
-    // 85% of transactions are on-chain mints, 15% are transfers
     const isMint = Math.random() < 0.85;
     const type: 'mint' | 'transfer' = isMint ? 'mint' : 'transfer';
 
-    const fromSeed = Math.floor(Math.random() * 1000000);
-    const toSeed = Math.floor(Math.random() * 1000000);
+    const fromSeed = Math.floor(Math.random() * 1000);
+    const toSeed = Math.floor(Math.random() * 1000);
 
-    const fromAddress = getDeterministicAddress(fromSeed);
-    const toAddress = isMint ? fromAddress : getDeterministicAddress(toSeed);
+    const fromAddress = getDeterministicSolanaAccount(fromSeed);
+    const toAddress = isMint ? 'FYLDXc7zGSVEFN1JEYem4Y1hZx3VWH7bh7EHb9hjoyyG' : getDeterministicSolanaAccount(toSeed);
 
-    const txHashChars = '0123456789abcdef';
-    let txHash = '';
-    for (let j = 0; j < 64; j++) {
-      txHash += txHashChars[Math.floor(Math.random() * 16)];
-    }
+    const txHash = makeSolanaTxSignature(`fomo_live_tx_${Date.now()}_${Math.random()}`);
 
-    // Popular mint batch quantities (multipliers 1x, 2x, 3x, 5x, 10x)
     const mintAmounts = ['1000', '2000', '3000', '5000', '10000', '1000', '3000'];
     const amt = isMint 
       ? mintAmounts[Math.floor(Math.random() * mintAmounts.length)]
-      : (Math.floor(Math.random() * 5 + 1) * 100).toString();
+      : (Math.floor(Math.random() * 5 + 1) * 1000).toString();
 
-    const rawJson = `{"p":"zec-20","op":"${type}","tick":"${tick}","amt":"${amt}"}`;
+    const rawJson = `{"p":"spl-20","op":"${type}","tick":"${tick}","amt":"${amt}"}`;
 
     const newTx: InscriptionTx = {
-      id: `#${8426 + currentTxs.length}`,
+      id: `#${18640 + currentTxs.length}`,
       txHash,
       from: fromAddress,
       to: toAddress,
@@ -305,38 +297,35 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     saveTransactions([newTx, ...currentTxs]);
   }
 
-  // Load from local storage and start background sync
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      try {
-        const allKeys = Object.keys(localStorage);
-        
-        // Clean out old cache keys
-        allKeys.forEach((key) => {
-          if (
-            key.startsWith('zec20_tokens_') ||
-            key.startsWith('zec20_transactions_') ||
-            key.startsWith('pons20_') ||
-            key.startsWith('rhc_')
-          ) {
-            if (key !== STORAGE_KEY_TOKENS && key !== STORAGE_KEY_TXS && key !== STORAGE_KEY_USER_PERMANENT) {
-              localStorage.removeItem(key);
-            }
-          }
-        });
-
-        // Rescue and preserve user transactions
-        const initialRescued = getUserPermanentTxs();
-        const rescuedMap = new Map<string, InscriptionTx>();
-        initialRescued.forEach(tx => rescuedMap.set(tx.txHash.toLowerCase(), tx));
-
-        const allUserTxs = Array.from(rescuedMap.values());
-        if (allUserTxs.length > 0) {
-          localStorage.setItem(STORAGE_KEY_USER_PERMANENT, JSON.stringify(allUserTxs));
-        }
-      } catch (e) {
-        console.error('Error handling local storage:', e);
-      }
+    // Clean old legacy keys
+    if (typeof window !== 'undefined') {
+      [
+        'fomo_spl20_tokens_v1',
+        'fomo_spl20_transactions_v1',
+        'fomo_spl20_tokens_v2',
+        'fomo_spl20_transactions_v2',
+        'fomo_spl20_tokens_v3',
+        'fomo_spl20_transactions_v3',
+        'fomo_spl20_tokens_v4',
+        'fomo_spl20_transactions_v4',
+        'fomo_spl20_tokens_v5',
+        'fomo_spl20_transactions_v5',
+        'fomo_spl20_tokens_v6',
+        'fomo_spl20_transactions_v6',
+        'nrc20_tokens_v1',
+        'nrc20_tokens_v2',
+        'nrc20_tokens_v3',
+        'nrc20_tokens_v4',
+        'nrc20_transactions_v1',
+        'nrc20_transactions_v2',
+        'nrc20_transactions_v3',
+        'nrc20_transactions_v4',
+        'zec20_tokens',
+        'zec20_txs'
+      ].forEach(k => {
+        try { localStorage.removeItem(k); } catch {}
+      });
     }
 
     const userPermanentTxs = getUserPermanentTxs();
@@ -363,11 +352,8 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     if (savedTokensStr) {
       try {
         const parsedTokens: Ink20Token[] = JSON.parse(savedTokensStr);
-        const zecToken = parsedTokens.find((t) => t.tick === 'ZEC');
-        if (zecToken) {
-          if (BigInt(zecToken.minted || '0') < 20269200n) {
-            zecToken.minted = '20269200';
-          }
+        const fomoToken = parsedTokens.find((t) => t.tick === 'FOMO');
+        if (fomoToken) {
           initialTokens = parsedTokens;
           isValidSavedData = true;
         }
@@ -379,14 +365,8 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     if (savedTxsStr && isValidSavedData) {
       try {
         const parsedTxs: InscriptionTx[] = JSON.parse(savedTxsStr);
-        // Only keep if from addresses are Zcash format (starts with u1, zs1, or t1)
-        const zcashOnly = parsedTxs.filter(tx => tx.from.startsWith('u1') || tx.from.startsWith('zs1') || tx.from.startsWith('t1'));
-        if (zcashOnly.length > 0) {
-          initialTxs = mergeWithUserTxs(zcashOnly);
-        } else {
-          initialTxs = mergeWithUserTxs(INITIAL_TRANSACTIONS);
-        }
-      } catch (e) {
+        initialTxs = mergeWithUserTxs(parsedTxs);
+      } catch {
         initialTxs = mergeWithUserTxs(INITIAL_TRANSACTIONS);
       }
     } else {
@@ -397,8 +377,6 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     setRawTokens(initialTokens);
     setRawTransactions(initialTxs);
     setIsLoading(false);
-
-    syncBlockchain(initialTokens, initialTxs);
 
     // Live continuous ticker (every 5-8 seconds)
     let timerId: NodeJS.Timeout;
@@ -442,11 +420,11 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
       id: `#${rawTransactions.length + 1}`,
       txHash,
       from: creator,
-      to: creator,
+      to: 'FomoTreasury11111111111111111111111111111111',
       type: 'deploy',
       tick: normTick,
       amt: '0',
-      rawJson: `{"p":"zec-20","op":"deploy","tick":"${normTick}","max":"${max}","lim":"${lim}"}`,
+      rawJson: `{"p":"spl-20","op":"deploy","tick":"${normTick}","max":"${max}","lim":"${lim}"}`,
       timestamp: Date.now(),
     };
 
@@ -479,11 +457,11 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
       id: `#${rawTransactions.length + 1}`,
       txHash,
       from: minter,
-      to: minter,
+      to: 'FomoTreasury11111111111111111111111111111111',
       type: 'mint',
       tick: normTick,
       amt,
-      rawJson: customRawJson || `{"p":"zec-20","op":"mint","tick":"${normTick}","amt":"${amt}"}`,
+      rawJson: customRawJson || `{"p":"spl-20","op":"mint","tick":"${normTick}","amt":"${amt}"}`,
       timestamp: Date.now(),
     };
 
@@ -506,7 +484,7 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
       type: 'transfer',
       tick: normTick,
       amt,
-      rawJson: `{"p":"zec-20","op":"transfer","tick":"${normTick}","amt":"${amt}"}`,
+      rawJson: `{"p":"spl-20","op":"transfer","tick":"${normTick}","amt":"${amt}"}`,
       timestamp: Date.now(),
     };
 
@@ -531,7 +509,7 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
       }
 
       if (tx.type === 'mint') {
-        if (tx.to.toLowerCase() === normUser || tx.from.toLowerCase() === normUser) {
+        if (tx.from.toLowerCase() === normUser) {
           balances[tick] += amt;
         }
       } else if (tx.type === 'transfer') {

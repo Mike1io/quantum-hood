@@ -1,0 +1,12 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="solflareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FC7227" />
+      <stop offset="50%" stop-color="#FC4C37" />
+      <stop offset="100%" stop-color="#D92546" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#181318" />
+  <circle cx="64" cy="64" r="42" fill="url(#solflareGrad)" />
+  <path d="M64 34L44 74H58L54 94L84 54H70L76 34H64Z" fill="#FFFFFF" />
+</svg>

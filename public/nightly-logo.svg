@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="nightlyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E5CFF" />
+      <stop offset="100%" stop-color="#5B16FF" />
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#140A26" stroke="url(#nightlyGrad)" stroke-width="2"/>
+  <path d="M50 24 C35.6 24 24 35.6 24 50 C24 64.4 35.6 76 50 76 C55.3 76 60.2 74.4 64.4 71.6 C55 70 48 61.8 48 52 C48 42.2 55 34 64.4 32.4 C60.2 29.6 55.3 24 50 24 Z" fill="url(#nightlyGrad)"/>
+  <circle cx="68" cy="40" r="4" fill="#00FFA3" />
+</svg>

@@ -13,25 +13,28 @@ import {
   Menu, 
   X, 
   Zap,
-  Shield,
   ShieldCheck,
   LogOut,
   ChevronDown,
   Download,
-  ExternalLink
+  ExternalLink,
+  Copy,
+  Check
 } from 'lucide-react';
 import { useLanguage } from './language-context';
 import { LanguageSwitcher } from './language-switcher';
-import { useNoirWallet } from './noir-wallet-context';
+import { useSolanaWallet } from './noir-wallet-context';
 
 export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const { t } = useLanguage();
-  const { isConnected, isConnecting, displayAddress, balanceZec, connect, disconnect } = useNoirWallet();
-  const PROJECT_X_URL = 'https://x.com/zecscription';
-  const NOIR_CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/noir-wallet/mfoghjbpfanobmnoemoepenjjcmfpmdn';
+  const { isConnected, isConnecting, displayAddress, address, balanceSol, connect, disconnect, openInstallModal } = useSolanaWallet();
+  
+  const SOLANA_ORG_URL = 'https://solana.com/';
+  const SOLSCAN_URL = 'https://solscan.io';
 
   const navLinks = [
     { name: t('nav_deploy'), href: '/deploy' },
@@ -39,34 +42,53 @@ export function Navbar() {
     { name: t('nav_market'), href: '/market' },
     { name: t('nav_transfer'), href: '/transfer' },
     { name: t('nav_docs'), href: '/docs' },
-    { name: t('nav_faq'), href: '/faq' },
   ];
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
+  const copyAddress = () => {
+    if (address) {
+      navigator.clipboard.writeText(address);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#0a0908]/85 backdrop-blur-xl border-b border-[#2b2621]">
+    <header className="sticky top-0 z-50 w-full bg-[#06080a]/85 backdrop-blur-xl border-b border-[#1c2738]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
         
         {/* Brand */}
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-black border border-[#f4b728]/40 group-hover:border-[#f4b728] shadow-[0_0_15px_rgba(244,183,40,0.3)] transition-all">
+            <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-black border border-[#14F195]/40 group-hover:border-[#14F195] shadow-[0_0_15px_rgba(20,241,149,0.3)] transition-all">
               <img
-                src="/logo.png"
-                alt="Zec Inscription"
+                src="/fomo-logo.png"
+                alt="Fomo Inscription"
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="font-mono font-bold tracking-wider text-[14px] text-[#faf7f2] group-hover:text-[#f4b728] transition-colors">
-              Zec Inscription
-            </span>
+            <div className="flex flex-col">
+              <span className="font-mono font-bold tracking-wider text-[14px] text-[#f3f7fa] group-hover:text-[#14F195] transition-colors flex items-center gap-1.5">
+                Fomo Inscription
+                <Flame className="w-3.5 h-3.5 text-[#FF007A]" />
+              </span>
+              <span className="text-[9px] font-mono text-[#14F195] tracking-widest uppercase">
+                SPL-20 SOLANA TERMINAL
+              </span>
+            </div>
           </Link>
 
-          <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[rgba(244,183,40,0.08)] border border-[rgba(244,183,40,0.25)] text-[#f4b728] text-[10px] font-mono font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00E599] animate-pulse" />
-            {t('nav_powered_by_noir')}
-          </span>
+          <a
+            href={SOLANA_ORG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[rgba(20,241,149,0.08)] border border-[rgba(20,241,149,0.25)] text-[#14F195] text-[10px] font-mono font-medium hover:bg-[rgba(20,241,149,0.15)] transition-all"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#14F195] animate-pulse" />
+            <span>{t('nav_powered_by_noir')}</span>
+            <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+          </a>
         </div>
 
         {/* Desktop Nav Links */}
@@ -77,173 +99,200 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`font-mono text-[13px] tracking-wide transition-colors ${
-                  isActive ? 'text-[#f4b728] font-semibold' : 'text-[#c9c1b4] hover:text-[#faf7f2]'
+                className={`font-mono text-[13px] tracking-wide transition-all relative py-1 ${
+                  isActive
+                    ? 'text-[#14F195] font-semibold'
+                    : 'text-[#b5c4d6] hover:text-white'
                 }`}
               >
                 {link.name}
+                {isActive && (
+                  <motion.div
+                    layoutId="navbar-indicator"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#9945FF] via-[#14F195] to-[#00FFA3] rounded-full"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right CTA / Wallet Buttons */}
-        <div className="flex items-center gap-3">
-          {/* Official Project X link */}
+        {/* Right Section: Language switcher, Twitter & Wallet Connection */}
+        <div className="flex items-center gap-2.5">
           <a
-            href={PROJECT_X_URL}
+            href="https://x.com/FomoScription"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-[9px] bg-[#171512] border border-[#2b2621] hover:border-[#f4b728] text-[#c9c1b4] hover:text-[#f4b728] transition-all flex items-center justify-center"
-            title="Follow @zecscription on X"
+            className="flex items-center justify-center w-8 h-8 rounded-xl bg-[#111722] border border-[#1c2738] text-gray-300 hover:text-[#14F195] hover:border-[#14F195]/50 transition-all shadow-[0_0_10px_rgba(20,241,149,0.1)]"
+            title="Follow @FomoScription on X"
           >
-            <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current" fill="currentColor">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
           </a>
 
           <LanguageSwitcher />
 
-          <Link
-            href="/my-inscriptions"
-            className={`hidden sm:inline-block font-mono text-[13px] tracking-wide transition-colors px-2 py-1 ${
-              pathname === '/my-inscriptions' ? 'text-[#f4b728] font-semibold' : 'text-[#c9c1b4] hover:text-[#faf7f2]'
-            }`}
-          >
-            {t('nav_wallet')}
-          </Link>
-
-          {!isConnected ? (
-            <div className="flex items-center gap-2">
-              <a
-                href={NOIR_CHROME_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-[9px] bg-[#171512] border border-[#453e36] text-[#faf7f2] hover:border-[#f4b728] hover:text-[#f4b728] font-mono text-[12px] font-medium transition-all"
-                title="Download Noir Wallet Chrome Extension"
-              >
-                <img src="/noir-logo.svg" alt="Noir" className="w-3.5 h-3.5 object-contain" />
-                <span>{t('nav_get_noir')}</span>
-              </a>
-
+          {/* Wallet Connection */}
+          <div className="relative">
+            {!isConnected ? (
               <button
-                onClick={connect}
-                disabled={isConnecting}
                 type="button"
-                className="btn-zec-primary"
+                onClick={() => openInstallModal()}
+                disabled={isConnecting}
+                title="Choose Solana Wallet (Phantom, Solflare, etc.)"
+                className="btn-sol-primary text-xs font-mono !py-2 !px-3.5 cursor-pointer shadow-[0_0_20px_rgba(20,241,149,0.25)]"
               >
-                <img src="/noir-logo.svg" alt="Noir" className="w-3.5 h-3.5 object-contain" />
+                <img src="/phantom-logo.svg" alt="Solana Wallet" className="w-4 h-4 rounded-md object-contain" />
                 <span>{isConnecting ? t('nav_connecting') : t('nav_connect_wallet')}</span>
               </button>
-            </div>
-          ) : (
-            <div className="relative">
-              <button
-                onClick={() => setIsAccountDropdownOpen(!isAccountDropdownOpen)}
-                type="button"
-                className="btn-zec-secondary flex items-center gap-2 !py-2 !px-3.5 text-xs font-mono"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#00E599]" />
-                <span>{displayAddress}</span>
-                <span className="text-[#f4b728] font-semibold">({balanceZec} ZEC)</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#8d8477]" />
-              </button>
+            ) : (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setIsAccountDropdownOpen(!isAccountDropdownOpen)}
+                  className="btn-sol-secondary flex items-center gap-2 !py-2 !px-3.5 text-xs font-mono cursor-pointer border-[#14F195]/40"
+                >
+                  <div className="w-2 h-2 rounded-full bg-[#14F195] animate-pulse" />
+                  <span className="font-bold text-white">{displayAddress}</span>
+                  <span className="text-[#14F195] font-bold">({balanceSol} SOL)</span>
+                  <ChevronDown className={`w-3.5 h-3.5 text-gray-400 transition-transform ${isAccountDropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
 
-              <AnimatePresence>
-                {isAccountDropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    className="absolute right-0 top-full mt-2 w-64 p-3 rounded-[12px] bg-[#171512] border border-[#2b2621] shadow-2xl space-y-2 z-50 font-mono text-xs"
-                  >
-                    <div className="p-2.5 rounded-[8px] bg-[#121110] border border-[#2b2621] space-y-1">
-                      <span className="text-[10px] text-[#8d8477] uppercase block font-medium">{t('nav_shielded_address')}</span>
-                      <span className="text-[#faf7f2] text-[11px] break-all block">{displayAddress}</span>
-                    </div>
+                {/* Account Dropdown */}
+                <AnimatePresence>
+                  {isAccountDropdownOpen && (
+                    <>
+                      <div 
+                        className="fixed inset-0 z-40" 
+                        onClick={() => setIsAccountDropdownOpen(false)} 
+                      />
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#0d1117] border border-[#14F195]/30 shadow-[0_15px_50px_rgba(0,0,0,0.8)] p-4 z-50 space-y-3 font-mono text-xs backdrop-blur-xl"
+                      >
+                        <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
+                          <span className="text-gray-400 text-[10px] uppercase tracking-wider">{t('nav_shielded_address')}</span>
+                          <span className="inline-flex items-center gap-1 text-[#14F195] text-[10px] font-bold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#14F195]" />
+                            MAINNET
+                          </span>
+                        </div>
 
-                    <Link
-                      href="/my-inscriptions"
-                      onClick={() => setIsAccountDropdownOpen(false)}
-                      className="w-full p-2 rounded-[8px] hover:bg-[#1f1c18] text-[#c9c1b4] hover:text-[#f4b728] flex items-center gap-2 font-medium transition-colors"
-                    >
-                      <Wallet className="w-3.5 h-3.5" />
-                      <span>{t('nav_portfolio_link')}</span>
-                    </Link>
+                        {/* Full Solana Public Key */}
+                        <div className="p-2.5 rounded-xl bg-[#06080A] border border-[#1c2738] flex items-center justify-between gap-2">
+                          <span className="text-[11px] text-gray-300 font-mono truncate select-all">{address}</span>
+                          <button
+                            type="button"
+                            onClick={copyAddress}
+                            className="p-1 rounded bg-[#111722] hover:bg-[#1c2738] text-gray-400 hover:text-white transition-colors shrink-0 cursor-pointer"
+                            title="Copy Solana Address"
+                          >
+                            {copied ? <Check className="w-3.5 h-3.5 text-[#14F195]" /> : <Copy className="w-3.5 h-3.5" />}
+                          </button>
+                        </div>
 
-                    <button
-                      onClick={() => {
-                        disconnect();
-                        setIsAccountDropdownOpen(false);
-                      }}
-                      type="button"
-                      className="w-full p-2 rounded-[8px] hover:bg-red-500/10 text-[#f87171] flex items-center gap-2 font-medium transition-colors"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>{t('nav_disconnect')}</span>
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          )}
+                        {/* Balance */}
+                        <div className="flex items-center justify-between px-1 text-xs">
+                          <span className="text-gray-400">Balance:</span>
+                          <span className="font-bold text-[#14F195]">{balanceSol} SOL</span>
+                        </div>
 
-          {/* Mobile hamburger */}
+                        {/* Links */}
+                        <div className="space-y-1 pt-1 border-t border-[#1c2738]">
+                          <Link
+                            href="/my-inscriptions"
+                            onClick={() => setIsAccountDropdownOpen(false)}
+                            className="flex items-center gap-2 p-2 rounded-lg text-gray-300 hover:text-[#14F195] hover:bg-[#111722] transition-colors"
+                          >
+                            <Wallet className="w-3.5 h-3.5" />
+                            <span>{t('nav_portfolio_link')}</span>
+                          </Link>
+
+                          {address && (
+                            <a
+                              href={`${SOLSCAN_URL}/account/${address}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between p-2 rounded-lg text-gray-300 hover:text-[#14F195] hover:bg-[#111722] transition-colors"
+                            >
+                              <div className="flex items-center gap-2">
+                                <ExternalLink className="w-3.5 h-3.5" />
+                                <span>View on Solscan</span>
+                              </div>
+                              <ExternalLink className="w-3 h-3 opacity-60" />
+                            </a>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              disconnect();
+                              setIsAccountDropdownOpen(false);
+                            }}
+                            className="w-full flex items-center gap-2 p-2 rounded-lg text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors cursor-pointer"
+                          >
+                            <LogOut className="w-3.5 h-3.5" />
+                            <span>{t('nav_disconnect')}</span>
+                          </button>
+                        </div>
+                      </motion.div>
+                    </>
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
+          </div>
+
+          {/* Mobile menu button */}
           <button
             onClick={toggleMenu}
-            type="button"
-            className="p-2 rounded-[8px] border border-[#2b2621] bg-[#121110] text-[#faf7f2] md:hidden"
-            aria-label="Menu"
+            className="md:hidden p-2 rounded-lg bg-[#111722] border border-[#1c2738] text-gray-300 hover:text-white"
+            aria-label="Toggle menu"
           >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-
       </div>
 
-      {/* Mobile nav */}
+      {/* Mobile Nav Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-[#2b2621] bg-[#0a0908] px-4 py-4 space-y-3 font-mono text-sm"
+            className="md:hidden border-t border-[#1c2738] bg-[#06080A]/95 px-4 py-4 space-y-3 font-mono backdrop-blur-xl"
           >
-            <div className="flex flex-col gap-1">
-              {navLinks.map((link) => (
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`px-3 py-2 rounded-[8px] ${
-                    pathname === link.href ? 'text-[#f4b728] bg-[#171512] font-semibold' : 'text-[#c9c1b4]'
+                  className={`block py-2 text-sm tracking-wide ${
+                    isActive ? 'text-[#14F195] font-bold' : 'text-gray-300 hover:text-white'
                   }`}
                 >
                   {link.name}
                 </Link>
-              ))}
+              );
+            })}
+
+            <div className="pt-3 border-t border-[#1c2738] flex flex-col gap-2">
               <Link
                 href="/my-inscriptions"
                 onClick={() => setIsOpen(false)}
-                className={`px-3 py-2 rounded-[8px] ${
-                  pathname === '/my-inscriptions' ? 'text-[#f4b728] bg-[#171512] font-semibold' : 'text-[#c9c1b4]'
-                }`}
+                className="flex items-center gap-2 py-2 text-xs text-[#14F195]"
               >
-                {t('nav_wallet')} ({t('nav_portfolio_link')})
+                <Wallet className="w-4 h-4" />
+                <span>{t('nav_portfolio_link')}</span>
               </Link>
-            </div>
-
-            <div className="pt-3 border-t border-[#2b2621] flex flex-col gap-2">
-              <a
-                href={NOIR_CHROME_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full text-center py-2.5 rounded-[8px] bg-[#171512] border border-[#453e36] text-[#faf7f2] font-mono text-xs flex items-center justify-center gap-2"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>{t('nav_get_noir_ext')}</span>
-              </a>
             </div>
           </motion.div>
         )}

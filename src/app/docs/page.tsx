@@ -12,7 +12,8 @@ import {
   Terminal, 
   ShieldCheck, 
   Code,
-  Shield
+  Shield,
+  Flame
 } from 'lucide-react';
 import { useLanguage } from '@/components/language-context';
 
@@ -23,14 +24,14 @@ export default function DocsPage() {
   return (
     <div className="relative min-h-[calc(100vh-80px)] py-12 md:py-20 flex flex-col items-center">
       {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#F4B728]/[0.08] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#9945FF]/[0.08] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full z-10 space-y-10">
         
         {/* Section Header */}
         <div className="text-center space-y-4 max-w-2xl mx-auto">
           <div className="hud-pill">
-            <BookOpen className="h-3.5 w-3.5 text-[#F4B728]" />
+            <BookOpen className="h-3.5 w-3.5 text-[#14F195]" />
             <span>{t('docs_badge')}</span>
           </div>
           <h1 className="font-display text-4xl font-extrabold uppercase tracking-wider text-white">
@@ -61,12 +62,12 @@ export default function DocsPage() {
                   type="button"
                   className={`text-left p-4.5 rounded-2xl border transition-all duration-300 flex items-center gap-4 group cursor-pointer ${
                     isDocActive
-                      ? 'bg-[#F4B728]/20 border-[#F4B728] text-[#F4B728] shadow-[0_0_25px_rgba(244,183,40,0.3)] scale-[1.02]'
-                      : 'bg-black/60 border-[#F4B728]/15 hover:border-[#F4B728]/40 text-gray-400 hover:text-white'
+                      ? 'bg-[#14F195]/15 border-[#14F195] text-[#14F195] shadow-[0_0_25px_rgba(20,241,149,0.25)] scale-[1.02]'
+                      : 'bg-[#111722] border-[#1c2738] hover:border-[#14F195]/40 text-gray-400 hover:text-white'
                   }`}
                 >
                   <div className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${
-                    isDocActive ? 'bg-[#F4B728]/30 border-[#F4B728]/60 text-black font-black' : 'bg-black border-[#F4B728]/20 text-gray-400 group-hover:text-gray-200'
+                    isDocActive ? 'bg-[#14F195]/30 border-[#14F195]/60 text-black font-black' : 'bg-[#06080A] border-[#1c2738] text-gray-400 group-hover:text-gray-200'
                   }`}>
                     <IconComponent className="h-5 w-5" />
                   </div>
@@ -80,12 +81,7 @@ export default function DocsPage() {
           </div>
 
           {/* Documentation Content Panel */}
-          <div className="lg:col-span-8 cyber-bento-highlight p-6 md:p-8 flex flex-col justify-between relative overflow-hidden border border-[#F4B728]/30 shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
-            <div className="hud-corner-tl" />
-            <div className="hud-corner-tr" />
-            <div className="hud-corner-bl" />
-            <div className="hud-corner-br" />
-
+          <div className="lg:col-span-8 cyber-bento-highlight p-6 md:p-8 flex flex-col justify-between relative overflow-hidden border border-[#1c2738] shadow-[0_20px_60px_rgba(0,0,0,0.9)] bg-[#111722] rounded-[18px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={docTab}
@@ -97,7 +93,7 @@ export default function DocsPage() {
               >
                 {docTab === 'overview' && (
                   <div className="space-y-6">
-                    <div className="border-b border-[#F4B728]/20 pb-4">
+                    <div className="border-b border-[#1c2738] pb-4">
                       <span className="text-gray-400 text-[9px] font-mono block uppercase">{t('docs_sec_01_num')}</span>
                       <h2 className="font-display text-2xl font-black text-white mt-1">{t('docs_sec_01_title')}</h2>
                     </div>
@@ -107,64 +103,64 @@ export default function DocsPage() {
                     <p className="text-gray-300 text-xs sm:text-sm font-sans leading-relaxed">
                       {t('docs_sec_01_p2')}
                     </p>
-                    <div className="p-4 rounded-2xl bg-black/60 border border-[#F4B728]/25 font-mono text-xs text-[#F4B728] space-y-1">
+                    <div className="p-4 rounded-2xl bg-[#06080A] border border-[#1c2738] font-mono text-xs text-[#00FFA3] space-y-1">
                       <div className="font-bold text-white">{t('docs_example_calldata')}</div>
-                      <div>{`data:,{"p":"zec-20","op":"mint","tick":"ZEC","amt":"1000"}`}</div>
+                      <div>{`data:,{"p":"spl-20","op":"mint","tick":"FOMO","amt":"1000"}`}</div>
                     </div>
                   </div>
                 )}
 
                 {docTab === 'deploy' && (
                   <div className="space-y-6">
-                    <div className="border-b border-[#F4B728]/20 pb-4">
+                    <div className="border-b border-[#1c2738] pb-4">
                       <span className="text-gray-400 text-[9px] font-mono block uppercase">{t('docs_sec_02_num')}</span>
                       <h2 className="font-display text-2xl font-black text-white mt-1">{t('docs_sec_02_title')}</h2>
                     </div>
                     <p className="text-gray-300 text-xs sm:text-sm font-sans leading-relaxed">
                       {t('docs_sec_02_p1')}
                     </p>
-                    <div className="p-4 rounded-2xl bg-black/60 border border-[#F4B728]/25 font-mono text-xs text-[#F4B728] space-y-1">
+                    <div className="p-4 rounded-2xl bg-[#06080A] border border-[#1c2738] font-mono text-xs text-[#00FFA3] space-y-1">
                       <div className="font-bold text-white">{t('docs_deploy_schema')}</div>
-                      <div>{`data:,{"p":"zec-20","op":"deploy","tick":"ZEC","max":"21000000","lim":"1000"}`}</div>
+                      <div>{`data:,{"p":"spl-20","op":"deploy","tick":"FOMO","max":"21000000","lim":"1000"}`}</div>
                     </div>
                   </div>
                 )}
 
                 {docTab === 'mint' && (
                   <div className="space-y-6">
-                    <div className="border-b border-[#F4B728]/20 pb-4">
+                    <div className="border-b border-[#1c2738] pb-4">
                       <span className="text-gray-400 text-[9px] font-mono block uppercase">{t('docs_sec_03_num')}</span>
                       <h2 className="font-display text-2xl font-black text-white mt-1">{t('docs_sec_03_title')}</h2>
                     </div>
                     <p className="text-gray-300 text-xs sm:text-sm font-sans leading-relaxed">
                       {t('docs_sec_03_p1')}
                     </p>
-                    <div className="p-4 rounded-2xl bg-black/60 border border-[#F4B728]/25 font-mono text-xs text-[#F4B728] space-y-1">
+                    <div className="p-4 rounded-2xl bg-[#06080A] border border-[#1c2738] font-mono text-xs text-[#00FFA3] space-y-1">
                       <div className="font-bold text-white">{t('docs_batch_schema')}</div>
-                      <div>{`data:,[{"p":"zec-20","op":"mint","tick":"ZEC","amt":"1000"},{"p":"zec-20","op":"mint","tick":"ZEC","amt":"1000"},{"p":"zec-20","op":"mint","tick":"ZEC","amt":"1000"}]`}</div>
+                      <div>{`data:,[{"p":"spl-20","op":"mint","tick":"FOMO","amt":"1000"},{"p":"spl-20","op":"mint","tick":"FOMO","amt":"1000"},{"p":"spl-20","op":"mint","tick":"FOMO","amt":"1000"}]`}</div>
                     </div>
                   </div>
                 )}
 
                 {docTab === 'transfer' && (
                   <div className="space-y-6">
-                    <div className="border-b border-[#F4B728]/20 pb-4">
+                    <div className="border-b border-[#1c2738] pb-4">
                       <span className="text-gray-400 text-[9px] font-mono block uppercase">{t('docs_sec_04_num')}</span>
                       <h2 className="font-display text-2xl font-black text-white mt-1">{t('docs_sec_04_title')}</h2>
                     </div>
                     <p className="text-gray-300 text-xs sm:text-sm font-sans leading-relaxed">
                       {t('docs_sec_04_p1')}
                     </p>
-                    <div className="p-4 rounded-2xl bg-black/60 border border-[#F4B728]/25 font-mono text-xs text-[#F4B728] space-y-1">
+                    <div className="p-4 rounded-2xl bg-[#06080A] border border-[#1c2738] font-mono text-xs text-[#00FFA3] space-y-1">
                       <div className="font-bold text-white">{t('docs_transfer_schema')}</div>
-                      <div>{`data:,{"p":"zec-20","op":"transfer","tick":"ZEC","amt":"1000"}`}</div>
+                      <div>{`data:,{"p":"spl-20","op":"transfer","tick":"FOMO","amt":"1000"}`}</div>
                     </div>
                   </div>
                 )}
 
                 {docTab === 'indexing' && (
                   <div className="space-y-6">
-                    <div className="border-b border-[#F4B728]/20 pb-4">
+                    <div className="border-b border-[#1c2738] pb-4">
                       <span className="text-gray-400 text-[9px] font-mono block uppercase">{t('docs_sec_05_num')}</span>
                       <h2 className="font-display text-2xl font-black text-white mt-1">{t('docs_sec_05_title')}</h2>
                     </div>

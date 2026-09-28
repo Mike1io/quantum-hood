@@ -1,0 +1,21 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="solBar1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9945FF" />
+      <stop offset="100%" stop-color="#14F195" />
+    </linearGradient>
+    <linearGradient id="solBar2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14F195" />
+      <stop offset="100%" stop-color="#00FFA3" />
+    </linearGradient>
+    <linearGradient id="solBar3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9945FF" />
+      <stop offset="100%" stop-color="#14F195" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(8, 12)">
+    <path d="M7.5 0h40.5l-7.5 10.8H0L7.5 0z" fill="url(#solBar1)" />
+    <path d="M0 15h40.5l7.5 10.8H7.5L0 15z" fill="url(#solBar2)" />
+    <path d="M7.5 30h40.5l-7.5 10.8H0L7.5 30z" fill="url(#solBar3)" />
+  </g>
+</svg>
