@@ -286,6 +286,17 @@ export default function HomePage() {
                     {heroCaCopied ? <Check className="w-3.5 h-3.5 text-[#14F195]" /> : <Copy className="w-3.5 h-3.5 text-gray-400" />}
                   </button>
                   <a
+                    href={`https://fomo.family/tokens/solana/${FOMO_CA}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#FF007A]/20 hover:bg-[#FF007A]/35 text-[#ff77b4] hover:text-white text-xs font-mono font-bold transition-all flex items-center gap-1"
+                    title="View on FOMO Family"
+                  >
+                    <Flame className="w-3 h-3 text-[#FF007A]" />
+                    <span>fomo.family</span>
+                    <ExternalLink className="w-3 h-3 opacity-80" />
+                  </a>
+                  <a
                     href={`https://pump.fun/coin/${FOMO_CA}`}
                     target="_blank"
                     rel="noopener noreferrer"

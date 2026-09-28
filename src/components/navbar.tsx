@@ -107,6 +107,18 @@ export function Navbar() {
           {/* Right: Direct Quick Links */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
+              href={`https://fomo.family/tokens/solana/${FOMO_CA}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#FF007A]/20 border border-[#FF007A]/50 text-[#ff77b4] hover:text-white hover:bg-[#FF007A]/35 text-[10px] sm:text-[11px] font-bold transition-all shadow-[0_0_10px_rgba(255,0,122,0.2)]"
+              title="View on FOMO Family"
+            >
+              <Flame className="w-2.5 h-2.5 text-[#FF007A]" />
+              <span>fomo.family</span>
+              <ExternalLink className="w-2.5 h-2.5 opacity-75" />
+            </a>
+
+            <a
               href={`https://pump.fun/coin/${FOMO_CA}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -121,7 +133,7 @@ export function Navbar() {
               href={`https://solscan.io/token/${FOMO_CA}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#111722] border border-[#1c2738] hover:border-[#14F195]/50 text-gray-400 hover:text-[#14F195] text-[10px] sm:text-[11px] transition-all"
+              className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#111722] border border-[#1c2738] hover:border-[#14F195]/50 text-gray-400 hover:text-[#14F195] text-[10px] sm:text-[11px] transition-all"
               title="View on Solscan"
             >
               <span>Solscan</span>
@@ -389,14 +401,25 @@ export function Navbar() {
                     <span className="w-1.5 h-1.5 rounded-full bg-[#14F195] animate-pulse" />
                     $FOMO CONTRACT (CA)
                   </span>
-                  <a
-                    href={`https://pump.fun/coin/${FOMO_CA}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[10px] font-bold text-[#c084fc] hover:underline flex items-center gap-0.5"
-                  >
-                    Pump.fun <ExternalLink className="w-2.5 h-2.5" />
-                  </a>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={`https://fomo.family/tokens/solana/${FOMO_CA}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] font-bold text-[#ff77b4] hover:underline flex items-center gap-0.5"
+                    >
+                      fomo.family <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                    <span className="text-gray-600">·</span>
+                    <a
+                      href={`https://pump.fun/coin/${FOMO_CA}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] font-bold text-[#c084fc] hover:underline flex items-center gap-0.5"
+                    >
+                      Pump.fun <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  </div>
                 </div>
                 <div className="flex items-center justify-between gap-2 bg-[#06080A] p-2 rounded-lg border border-[#1c2738]">
                   <span className="text-[11px] text-gray-300 font-mono truncate">{FOMO_CA}</span>
