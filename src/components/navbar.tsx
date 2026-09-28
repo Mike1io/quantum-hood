@@ -121,6 +121,18 @@ export function Navbar() {
         {/* Right Section: Language switcher, Twitter & Wallet Connection */}
         <div className="flex items-center gap-2.5">
           <a
+            href="https://x.com/fomo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111722] border border-[#14F195]/30 hover:border-[#14F195] text-[#14F195] text-xs font-mono font-bold hover:bg-[#182232] transition-all shadow-[0_0_12px_rgba(20,241,149,0.12)]"
+            title="Powered by FOMO on X (https://x.com/fomo)"
+          >
+            <Flame className="w-3.5 h-3.5 text-[#14F195]" />
+            <span className="text-[#8ba3c7]">Powered by</span>
+            <span className="text-white font-bold">FOMO</span>
+          </a>
+
+          <a
             href="https://x.com/FomoScription"
             target="_blank"
             rel="noopener noreferrer"

@@ -51,6 +51,20 @@ export function Footer() {
           <Link href="/faq" className="hover:text-[#14F195] transition-colors">{t('nav_faq')}</Link>
           
           <a
+            href="https://x.com/fomo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#14F195] transition-colors flex items-center gap-1.5 text-[#14F195] bg-[#111722] hover:bg-[#182232] border border-[#14F195]/30 hover:border-[#14F195] px-3 py-1.5 rounded-xl font-bold shadow-[0_0_15px_rgba(20,241,149,0.15)]"
+            title="Powered by FOMO on X (https://x.com/fomo)"
+          >
+            <Flame className="w-3.5 h-3.5 text-[#14F195]" />
+            <span>Powered by FOMO</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3 h-3 fill-current ml-0.5" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+
+          <a
             href={TWITTER_URL}
             target="_blank"
             rel="noopener noreferrer"

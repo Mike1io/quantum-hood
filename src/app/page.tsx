@@ -175,6 +175,23 @@ export default function HomePage() {
           
           {/* Top Live Network Telemetry Strip */}
           <div className="flex flex-wrap items-center gap-3 mb-8">
+            <a
+              href="https://x.com/fomo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hud-pill border-[#14F195]/40 hover:border-[#14F195] bg-[#111722]/90 text-[#f3f7fa] hover:text-[#14F195] transition-all group cursor-pointer shadow-lg"
+              title="Powered by FOMO (https://x.com/fomo)"
+            >
+              <Flame className="w-3.5 h-3.5 text-[#14F195] group-hover:scale-110 transition-transform" />
+              <span className="text-[#8ba3c7] group-hover:text-gray-200">Powered by</span>
+              <span className="font-bold text-[#14F195] flex items-center gap-1">
+                FOMO
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3 h-3 fill-current ml-0.5" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </span>
+            </a>
+
             <div className="hud-pill">
               <span className="w-2 h-2 rounded-full bg-[#14F195] animate-ping" />
               <span>MAINNET-BETA OPERATIONAL</span>
@@ -224,6 +241,20 @@ export default function HomePage() {
                   <img src="/phantom-logo.svg" alt="Solana Wallets" className="w-4 h-4 object-contain rounded-md" />
                   <span>{isConnected ? 'Wallet Connected' : 'Connect Wallet'}</span>
                 </button>
+
+                <a
+                  href="https://x.com/fomo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-sol-secondary flex items-center gap-2 hover:border-[#14F195] text-[#14F195] hover:text-[#14F195] cursor-pointer text-sm font-semibold"
+                  title="Powered by FOMO on X (https://x.com/fomo)"
+                >
+                  <Flame className="w-4 h-4 text-[#14F195]" />
+                  <span>Powered by FOMO</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
 
                 <a
                   href="https://x.com/FomoScription"
@@ -1115,6 +1146,20 @@ export default function HomePage() {
               <img src="/phantom-logo.svg" alt="Solana" className="w-4 h-4 object-contain rounded-md" />
               <span>Connect Wallet</span>
             </button>
+
+            <a
+              href="https://x.com/fomo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-sol-secondary flex items-center gap-2 text-sm hover:border-[#14F195] text-[#14F195] font-semibold"
+              title="Powered by FOMO on X (https://x.com/fomo)"
+            >
+              <Flame className="w-4 h-4 text-[#14F195]" />
+              <span>Powered by FOMO</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
 
             <a
               href="https://x.com/FomoScription"
