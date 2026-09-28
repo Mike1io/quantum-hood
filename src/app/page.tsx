@@ -194,16 +194,16 @@ export default function HomePage() {
 
             <div className="hud-pill">
               <span className="w-2 h-2 rounded-full bg-[#14F195] animate-ping" />
-              <span>MAINNET-BETA OPERATIONAL</span>
+              <span>{t('home_telemetry_mainnet')}</span>
             </div>
             <div className="hud-pill border-[#9945FF]/40 text-[#b5c4d6]">
-              <span className="text-[#9945FF] font-bold">SPL-20</span> PROTOCOL SPEC
+              <span className="text-[#9945FF] font-bold">SPL-20</span> {t('home_telemetry_spec')}
             </div>
             <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-gray-400 bg-[#111722]/80 px-3 py-1 rounded-full border border-[#1c2738]">
               <Activity className="w-3.5 h-3.5 text-[#14F195]" />
-              <span>Block Time: <strong className="text-white">~400ms</strong></span>
+              <span>{t('home_telemetry_block_time')} <strong className="text-white">~400ms</strong></span>
               <span className="text-gray-600">•</span>
-              <span>Gas: <strong className="text-[#14F195]">&lt; $0.0005</strong></span>
+              <span>{t('home_telemetry_gas')} <strong className="text-[#14F195]">&lt; $0.0005</strong></span>
             </div>
           </div>
 
@@ -212,9 +212,9 @@ export default function HomePage() {
             {/* Left Column: Hero Typography & Actions (7 Cols) */}
             <div className="lg:col-span-7 space-y-8">
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white leading-[1.05]">
-                THE FUTURE OF<br />
-                <span className="gradient-text-base neon-text-glow">SOLANA INSCRIPTIONS</span><br />
-                <span className="text-white">IS UNLEASHED</span>
+                {t('home_hero_title_1')}<br />
+                <span className="gradient-text-base neon-text-glow">{t('home_hero_title_accent')}</span><br />
+                <span className="text-white">{t('home_hero_title_2')}</span>
               </h1>
 
               <p className="text-[18px] sm:text-[20px] leading-[1.65] text-[#b5c4d6] max-w-[660px] font-sans">
@@ -242,7 +242,7 @@ export default function HomePage() {
                   }`}
                 >
                   <img src="/phantom-logo.svg" alt="Solana Wallets" className="w-4 h-4 object-contain rounded-md" />
-                  <span>{isConnected ? 'Wallet Connected' : 'Connect Wallet'}</span>
+                  <span>{isConnected ? (t('nav_wallet') + ' Connected') : t('nav_connect_wallet')}</span>
                   {isConnected && <span className="w-2 h-2 rounded-full bg-[#14F195] animate-ping ml-1" />}
                 </button>
               </div>
@@ -283,7 +283,7 @@ export default function HomePage() {
                   title="View Technical Documentation"
                 >
                   <Code2 className="w-3.5 h-3.5 text-[#6e84a3]" />
-                  <span>API Specs</span>
+                  <span>{t('nav_docs')}</span>
                 </Link>
               </div>
 
@@ -291,15 +291,15 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-6 pt-4 font-mono text-xs text-gray-400">
                 <div className="flex items-center gap-1.5 text-gray-300">
                   <ShieldCheck className="w-4 h-4 text-[#14F195]" />
-                  <span>100% On-Chain Memo Calldata</span>
+                  <span>{t('home_trust_calldata')}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-gray-300">
                   <Cpu className="w-4 h-4 text-[#9945FF]" />
-                  <span>65,000+ Peak TPS Throughput</span>
+                  <span>{t('home_trust_tps')}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-gray-300">
                   <Lock className="w-4 h-4 text-[#00FFA3]" />
-                  <span>Zero Smart Contract Exploits</span>
+                  <span>{t('home_trust_safe')}</span>
                 </div>
               </div>
             </div>
@@ -322,16 +322,16 @@ export default function HomePage() {
                       <div className="flex items-center gap-2">
                         <span className="font-display font-black text-xl text-white tracking-tight">$FOMO</span>
                         <span className="hud-pill py-0.5 px-2 text-[9px] font-bold bg-[#14F195]/10 border-[#14F195]/30 text-[#14F195]">
-                          GENESIS PROTOCOL
+                          {t('hero_card_genesis_badge')}
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] text-gray-400">Solana SPL-20 Standard</span>
+                      <span className="font-mono text-[11px] text-gray-400">{t('hero_card_standard')}</span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-[#14F195] text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-[#14F195]/10 border border-[#14F195]/30">
                     <Radio className="w-3.5 h-3.5 animate-pulse" />
-                    <span>MINTING</span>
+                    <span>{t('hero_card_minting')}</span>
                   </div>
                 </div>
 
@@ -340,7 +340,7 @@ export default function HomePage() {
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                       <Activity className="w-3.5 h-3.5 text-[#14F195]" />
-                      Circulating Mint Progress
+                      {t('hero_card_circulating_progress')}
                     </span>
                     <span className="text-[#14F195] font-black text-lg">{fomoPct}%</span>
                   </div>
@@ -356,15 +356,15 @@ export default function HomePage() {
                   {/* 3 Metrics Mini Bento */}
                   <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[10px]">
                     <div className="p-2 rounded-xl bg-[#111722] border border-[#1c2738]/80">
-                      <span className="block text-gray-500 uppercase">Minted</span>
+                      <span className="block text-gray-500 uppercase">{t('hero_card_minted')}</span>
                       <strong className="text-white font-bold text-xs">{fomoMinted.toLocaleString()}</strong>
                     </div>
                     <div className="p-2 rounded-xl bg-[#111722] border border-[#1c2738]/80">
-                      <span className="block text-gray-500 uppercase">Remaining</span>
+                      <span className="block text-gray-500 uppercase">{t('hero_card_remaining')}</span>
                       <strong className="text-[#00FFA3] font-bold text-xs">{fomoRemaining.toLocaleString()}</strong>
                     </div>
                     <div className="p-2 rounded-xl bg-[#111722] border border-[#1c2738]/80">
-                      <span className="block text-gray-500 uppercase">Max Cap</span>
+                      <span className="block text-gray-500 uppercase">{t('hero_card_max_cap')}</span>
                       <strong className="text-white font-bold text-xs">{fomoMax.toLocaleString()}</strong>
                     </div>
                   </div>
@@ -373,16 +373,16 @@ export default function HomePage() {
                 {/* Token Spec Summary */}
                 <div className="space-y-2 font-mono text-xs text-gray-400">
                   <div className="flex justify-between py-1 border-b border-[#1c2738]/60">
-                    <span>Limit per Op:</span>
+                    <span>{t('hero_card_lim_per_op')}</span>
                     <strong className="text-white">1,000 $FOMO</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#1c2738]/60">
-                    <span>Unique Holders:</span>
+                    <span>{t('hero_card_unique_holders')}</span>
                     <strong className="text-[#14F195]">{fomoToken.holders} wallets</strong>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span>Fair Launch Allocation:</span>
-                    <strong className="text-[#00FFA3]">100% Public (Zero Premine)</strong>
+                    <span>{t('hero_card_fair_launch')}</span>
+                    <strong className="text-[#00FFA3]">{t('hero_card_fair_launch_val')}</strong>
                   </div>
                 </div>
 
@@ -392,7 +392,7 @@ export default function HomePage() {
                   className="btn-sol-primary w-full py-3.5 text-center flex items-center justify-center gap-2 text-xs font-mono font-black uppercase tracking-wider"
                 >
                   <Flame className="w-4 h-4 text-black fill-current" />
-                  <span>Inscribe $FOMO Now →</span>
+                  <span>{t('hero_card_btn_inscribe')}</span>
                 </Link>
               </div>
             </div>
@@ -406,10 +406,10 @@ export default function HomePage() {
          ═══════════════════════════════════════════════════════ */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-8 py-24 sm:py-28" id="about">
         <div className="mb-14 max-w-[800px]">
-          <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">01 / ARCHITECTURE & SPECIFICATION</div>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">How Fomo Inscriptions Work on Solana</h2>
+          <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">{t('sec_01_num')}</div>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">{t('sec_01_heading')}</h2>
           <p className="text-lg text-[#b5c4d6] mt-3">
-            Pure on-chain calldata committed directly into Solana transaction memos. Provably immutable, non-custodial, and verifiable by any Solana RPC node.
+            {t('sec_01_desc')}
           </p>
         </div>
 
@@ -419,9 +419,9 @@ export default function HomePage() {
             <div className="w-12 h-12 rounded-xl bg-[#14F195]/10 border border-[#14F195]/30 flex items-center justify-center text-[#14F195]">
               <Database className="w-6 h-6" />
             </div>
-            <h3 className="font-semibold text-lg text-white">Pure Calldata Storage</h3>
+            <h3 className="font-semibold text-lg text-white">{t('sec_01_card1_title')}</h3>
             <p className="text-sm text-[#b5c4d6] leading-relaxed">
-              Inscriptions use standard UTF-8 JSON payloads stored permanently in the Solana ledger. No IPFS pinning, no centralized servers, 100% censorship-resistant.
+              {t('sec_01_card1_desc')}
             </p>
           </div>
 
@@ -429,9 +429,9 @@ export default function HomePage() {
             <div className="w-12 h-12 rounded-xl bg-[#9945FF]/10 border border-[#9945FF]/30 flex items-center justify-center text-[#9945FF]">
               <Zap className="w-6 h-6" />
             </div>
-            <h3 className="font-semibold text-lg text-white">Sub-Second Finality</h3>
+            <h3 className="font-semibold text-lg text-white">{t('sec_01_card2_title')}</h3>
             <p className="text-sm text-[#b5c4d6] leading-relaxed">
-              Powered by Solana’s Proof of History (PoH) and Sealevel parallel processing runtime. Inscribe and trade with sub-400ms confirmation times.
+              {t('sec_01_card2_desc')}
             </p>
           </div>
 
@@ -439,9 +439,9 @@ export default function HomePage() {
             <div className="w-12 h-12 rounded-xl bg-[#00FFA3]/10 border border-[#00FFA3]/30 flex items-center justify-center text-[#00FFA3]">
               <Gauge className="w-6 h-6" />
             </div>
-            <h3 className="font-semibold text-lg text-white">Near-Zero Gas Costs</h3>
+            <h3 className="font-semibold text-lg text-white">{t('sec_01_card3_title')}</h3>
             <p className="text-sm text-[#b5c4d6] leading-relaxed">
-              Each mint or transfer costs less than 0.000005 SOL (&lt; $0.0005). Execute large batch operations without worrying about network congestion or gas spikes.
+              {t('sec_01_card3_desc')}
             </p>
           </div>
 
@@ -449,9 +449,9 @@ export default function HomePage() {
             <div className="w-12 h-12 rounded-xl bg-[#FF007A]/10 border border-[#FF007A]/30 flex items-center justify-center text-[#FF007A]">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="font-semibold text-lg text-white">Zero Smart Contract Risk</h3>
+            <h3 className="font-semibold text-lg text-white">{t('sec_01_card4_title')}</h3>
             <p className="text-sm text-[#b5c4d6] leading-relaxed">
-              No arbitrary approvals, no reentrancy vulnerabilities, no honeypots. Transactions sign directly on Solana L1 with mathematical cryptographic safety.
+              {t('sec_01_card4_desc')}
             </p>
           </div>
         </div>
@@ -460,11 +460,11 @@ export default function HomePage() {
         <div className="p-8 bg-[#0c121c] border border-[#1c2738] rounded-3xl space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="font-display text-xl font-bold text-white uppercase tracking-tight">Inscription Standards Comparison</h3>
-              <p className="text-sm text-gray-400">Comparing Solana SPL-20 against legacy Bitcoin BRC-20 and Ethereum ERC-20 Inscriptions</p>
+              <h3 className="font-display text-xl font-bold text-white uppercase tracking-tight">{t('matrix_title')}</h3>
+              <p className="text-sm text-gray-400">{t('matrix_sub')}</p>
             </div>
             <span className="hud-pill py-1 px-3 text-xs font-mono font-bold text-[#14F195] border-[#14F195]/40 bg-[#14F195]/10">
-              SOLANA SUPREMACY
+              {t('matrix_badge')}
             </span>
           </div>
 
@@ -472,42 +472,42 @@ export default function HomePage() {
             <table className="w-full text-left font-mono text-xs">
               <thead className="bg-[#111722] text-gray-400 uppercase text-[11px] border-b border-[#1c2738]">
                 <tr>
-                  <th className="py-3.5 px-5">Metric / Feature</th>
-                  <th className="py-3.5 px-5 text-[#14F195] font-bold">Solana SPL-20 (Fomo)</th>
-                  <th className="py-3.5 px-5 text-gray-400">Bitcoin BRC-20 (Ordinals)</th>
-                  <th className="py-3.5 px-5 text-gray-400">Ethereum Ethscriptions</th>
+                  <th className="py-3.5 px-5">{t('matrix_th_metric')}</th>
+                  <th className="py-3.5 px-5 text-[#14F195] font-bold">{t('matrix_th_solana')}</th>
+                  <th className="py-3.5 px-5 text-gray-400">{t('matrix_th_btc')}</th>
+                  <th className="py-3.5 px-5 text-gray-400">{t('matrix_th_eth')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#1c2738]/60 text-gray-300">
                 <tr className="hover:bg-[#182232]/50">
-                  <td className="py-3.5 px-5 font-bold text-white">Confirmation Speed</td>
-                  <td className="py-3.5 px-5 text-[#14F195] font-bold">~400 Milliseconds</td>
-                  <td className="py-3.5 px-5 text-gray-400">10 – 60 Minutes</td>
-                  <td className="py-3.5 px-5 text-gray-400">12 – 15 Seconds</td>
+                  <td className="py-3.5 px-5 font-bold text-white">{t('matrix_row1_lbl')}</td>
+                  <td className="py-3.5 px-5 text-[#14F195] font-bold">{t('matrix_row1_sol')}</td>
+                  <td className="py-3.5 px-5 text-gray-400">{t('matrix_row1_btc')}</td>
+                  <td className="py-3.5 px-5 text-gray-400">{t('matrix_row1_eth')}</td>
                 </tr>
                 <tr className="hover:bg-[#182232]/50">
-                  <td className="py-3.5 px-5 font-bold text-white">Average Gas Fee</td>
-                  <td className="py-3.5 px-5 text-[#14F195] font-bold">&lt; $0.0005 per Op</td>
+                  <td className="py-3.5 px-5 font-bold text-white">{t('matrix_row2_lbl')}</td>
+                  <td className="py-3.5 px-5 text-[#14F195] font-bold">{t('matrix_row2_sol')}</td>
                   <td className="py-3.5 px-5 text-gray-400">$10.00 – $75.00</td>
                   <td className="py-3.5 px-5 text-gray-400">$3.00 – $25.00</td>
                 </tr>
                 <tr className="hover:bg-[#182232]/50">
-                  <td className="py-3.5 px-5 font-bold text-white">Batch Engine</td>
-                  <td className="py-3.5 px-5 text-[#14F195] font-bold">Up to 100x in 1 Tx</td>
-                  <td className="py-3.5 px-5 text-gray-400">Single Operation only</td>
-                  <td className="py-3.5 px-5 text-gray-400">High Gas Multiplier</td>
+                  <td className="py-3.5 px-5 font-bold text-white">{t('matrix_row3_lbl')}</td>
+                  <td className="py-3.5 px-5 text-[#14F195] font-bold">{t('matrix_row3_sol')}</td>
+                  <td className="py-3.5 px-5 text-gray-400">{t('matrix_row3_btc')}</td>
+                  <td className="py-3.5 px-5 text-gray-400">{t('matrix_row3_eth')}</td>
                 </tr>
                 <tr className="hover:bg-[#182232]/50">
-                  <td className="py-3.5 px-5 font-bold text-white">Throughput (TPS)</td>
-                  <td className="py-3.5 px-5 text-[#14F195] font-bold">65,000+ Peak TPS</td>
+                  <td className="py-3.5 px-5 font-bold text-white">{t('matrix_row4_lbl')}</td>
+                  <td className="py-3.5 px-5 text-[#14F195] font-bold">{t('matrix_row4_sol')}</td>
                   <td className="py-3.5 px-5 text-gray-400">~7 TPS</td>
                   <td className="py-3.5 px-5 text-gray-400">~15 – 30 TPS</td>
                 </tr>
                 <tr className="hover:bg-[#182232]/50">
-                  <td className="py-3.5 px-5 font-bold text-white">Storage Method</td>
-                  <td className="py-3.5 px-5 text-[#14F195] font-bold">Solana Memo Calldata</td>
-                  <td className="py-3.5 px-5 text-gray-400">Witness Taproot Data</td>
-                  <td className="py-3.5 px-5 text-gray-400">Transaction Calldata</td>
+                  <td className="py-3.5 px-5 font-bold text-white">{t('matrix_row5_lbl')}</td>
+                  <td className="py-3.5 px-5 text-[#14F195] font-bold">{t('matrix_row5_sol')}</td>
+                  <td className="py-3.5 px-5 text-gray-400">{t('matrix_row5_btc')}</td>
+                  <td className="py-3.5 px-5 text-gray-400">{t('matrix_row5_eth')}</td>
                 </tr>
               </tbody>
             </table>
@@ -523,10 +523,10 @@ export default function HomePage() {
           
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-12">
             <div className="max-w-[800px]">
-              <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">02 / INTERACTIVE STUDIO</div>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">SPL-20 Inscription Playground</h2>
+              <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">{t('studio_badge')}</div>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">{t('studio_title')}</h2>
               <p className="text-lg text-[#b5c4d6] mt-3">
-                Simulate payload formatting, test turbo batching, and verify raw calldata JSON structure in real-time.
+                {t('studio_sub')}
               </p>
             </div>
 
@@ -538,7 +538,7 @@ export default function HomePage() {
                   studioTab === 'deploy' ? 'bg-[#14F195] text-black shadow-[0_0_10px_rgba(20,241,149,0.3)]' : 'text-gray-400 hover:text-white'
                 }`}
               >
-                Deploy Spec
+                {t('studio_tab_deploy')}
               </button>
               <button
                 onClick={() => setStudioTab('mint')}
@@ -546,7 +546,7 @@ export default function HomePage() {
                   studioTab === 'mint' ? 'bg-[#14F195] text-black shadow-[0_0_10px_rgba(20,241,149,0.3)]' : 'text-gray-400 hover:text-white'
                 }`}
               >
-                Turbo Mint
+                {t('studio_tab_mint')}
               </button>
               <button
                 onClick={() => setStudioTab('transfer')}
@@ -554,7 +554,7 @@ export default function HomePage() {
                   studioTab === 'transfer' ? 'bg-[#14F195] text-black shadow-[0_0_10px_rgba(20,241,149,0.3)]' : 'text-gray-400 hover:text-white'
                 }`}
               >
-                Transfer Op
+                {t('studio_tab_transfer')}
               </button>
             </div>
           </div>
@@ -569,10 +569,10 @@ export default function HomePage() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#14F195] font-bold">
                     <FileCode2 className="w-4 h-4" />
-                    <span>Deploy Genesis Ticker</span>
+                    <span>{t('studio_deploy_heading')}</span>
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">Ticker Symbol (Max 8 chars)</label>
+                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">{t('studio_deploy_lbl_tick')}</label>
                     <input
                       type="text"
                       maxLength={8}
@@ -583,7 +583,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">Max Supply Cap</label>
+                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">{t('studio_deploy_lbl_max')}</label>
                     <input
                       type="number"
                       value={deploySupply}
@@ -593,7 +593,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">Mint Limit (per Op)</label>
+                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">{t('studio_deploy_lbl_lim')}</label>
                     <input
                       type="number"
                       value={deployLimit}
@@ -603,7 +603,7 @@ export default function HomePage() {
                     />
                   </div>
                   <Link href="/deploy" className="btn-sol-primary w-full text-center block mt-2">
-                    Open Full Deploy Terminal →
+                    {t('studio_btn_deploy_full')}
                   </Link>
                 </div>
               )}
@@ -612,10 +612,10 @@ export default function HomePage() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#14F195] font-bold">
                     <Zap className="w-4 h-4" />
-                    <span>Turbo Batch Inscription Engine</span>
+                    <span>{t('studio_mint_heading')}</span>
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">Target Inscription Ticker</label>
+                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">{t('studio_mint_lbl_tick')}</label>
                     <input
                       type="text"
                       value={mintSimTick}
@@ -624,7 +624,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">Batch Repeat Multiplier ({mintSimRepeat}x Ops)</label>
+                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">{t('studio_mint_lbl_multiplier')} ({mintSimRepeat}x Ops)</label>
                     <input
                       type="range"
                       min={1}
@@ -641,11 +641,11 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="p-3 bg-[#06080a] rounded-xl border border-[#1c2738] flex justify-between items-center text-xs font-mono">
-                    <span className="text-gray-400">Total Tokens Minted:</span>
+                    <span className="text-gray-400">{t('studio_mint_total_minted')}</span>
                     <strong className="text-[#14F195] font-bold">{(Number(mintSimLimit) * mintSimRepeat).toLocaleString()} {mintSimTick}</strong>
                   </div>
                   <Link href={`/mint?tick=${mintSimTick}`} className="btn-sol-primary w-full text-center block mt-2">
-                    Execute Turbo Mint on Solana →
+                    {t('studio_btn_mint_full')}
                   </Link>
                 </div>
               )}
@@ -654,10 +654,10 @@ export default function HomePage() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#14F195] font-bold">
                     <Send className="w-4 h-4" />
-                    <span>Peer-to-Peer Inscription Transfer</span>
+                    <span>{t('studio_transfer_heading')}</span>
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">Ticker Symbol</label>
+                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">{t('studio_transfer_lbl_tick')}</label>
                     <input
                       type="text"
                       value={transferSimTick}
@@ -666,7 +666,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">Transfer Amount</label>
+                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">{t('studio_transfer_lbl_amt')}</label>
                     <input
                       type="number"
                       value={transferSimAmt}
@@ -675,7 +675,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">Recipient Solana Base58 Address</label>
+                    <label className="block font-mono text-[11px] text-gray-400 uppercase mb-1">{t('studio_transfer_lbl_to')}</label>
                     <input
                       type="text"
                       value={transferSimTo}
@@ -684,7 +684,7 @@ export default function HomePage() {
                     />
                   </div>
                   <Link href="/transfer" className="btn-sol-primary w-full text-center block mt-2">
-                    Open Transfer Terminal →
+                    {t('studio_btn_transfer_full')}
                   </Link>
                 </div>
               )}
@@ -719,17 +719,17 @@ export default function HomePage() {
               {/* Protocol Specs Bar */}
               <div className="border-t border-[#1c2738] p-5 bg-[#0a0e14] space-y-2 font-mono text-xs text-gray-400">
                 <div className="flex justify-between">
-                  <span>Standard Version:</span>
-                  <strong className="text-white">SPL-20 Specification v1.0</strong>
+                  <span>{t('studio_spec_version')}</span>
+                  <strong className="text-white">{t('studio_spec_version_val')}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>Byte Size:</span>
+                  <span>{t('studio_spec_bytes')}</span>
                   <strong className="text-[#00FFA3]">
                     {new Blob([studioTab === 'deploy' ? deployPayload : studioTab === 'mint' ? mintPayload : transferPayload]).size} Bytes
                   </strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>Estimated L1 Gas Fee:</span>
+                  <span>{t('studio_spec_gas')}</span>
                   <strong className="text-[#14F195] font-bold">&lt; 0.000005 SOL ($0.0007)</strong>
                 </div>
               </div>
@@ -746,7 +746,7 @@ export default function HomePage() {
       <section className="max-w-[1400px] mx-auto px-4 sm:px-8 py-24 sm:py-28" id="mint">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-[800px]">
-            <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">03 / ACTIVE LAUNCHPAD</div>
+            <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">{t('sec_04_num')}</div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">{t('sec_04_title')}</h2>
             <p className="text-lg text-[#b5c4d6] mt-3">{t('sec_04_sub')}</p>
           </div>
@@ -771,7 +771,7 @@ export default function HomePage() {
                   : 'bg-transparent border border-[#2a3b54] text-[#b5c4d6] hover:text-[#f3f7fa]'
               }`}
             >
-              Genesis ($FOMO)
+              {t('sec_04_filter_genesis')}
             </button>
           </div>
         </div>
@@ -800,7 +800,7 @@ export default function HomePage() {
                     {isFOMO && (
                       <span className="font-mono text-[9px] text-[#14F195] bg-[#14F195]/10 border border-[#14F195]/30 px-1.5 py-0.5 rounded font-bold flex items-center gap-1">
                         <Flame className="w-3 h-3 text-[#FF007A]" />
-                        GENESIS
+                        {t('sec_04_genesis_tag')}
                       </span>
                     )}
                   </div>
@@ -818,7 +818,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="flex justify-between text-[#b5c4d6] text-[11px]">
-                    <span>Mint Progress</span>
+                    <span>{t('sec_04_progress')}</span>
                     <span className="text-[#14F195] font-bold">{pct}%</span>
                   </div>
                 </div>
@@ -826,15 +826,15 @@ export default function HomePage() {
                 {/* Meta Details */}
                 <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#1c2738] font-mono text-xs">
                   <div>
-                    <span className="text-[#6e84a3] text-[10px] block uppercase">Limit / Op</span>
+                    <span className="text-[#6e84a3] text-[10px] block uppercase">{t('sec_04_limit')}</span>
                     <strong className="text-white font-medium text-[12px]">{Number(token.lim).toLocaleString()}</strong>
                   </div>
                   <div>
-                    <span className="text-[#6e84a3] text-[10px] block uppercase">Holders</span>
+                    <span className="text-[#6e84a3] text-[10px] block uppercase">{t('sec_04_holders')}</span>
                     <strong className="text-[#14F195] font-medium text-[12px]">{token.holders}</strong>
                   </div>
                   <div className="col-span-2">
-                    <span className="text-[#6e84a3] text-[10px] block uppercase">Max Cap</span>
+                    <span className="text-[#6e84a3] text-[10px] block uppercase">{t('sec_04_max_cap')}</span>
                     <strong className="text-gray-300 font-medium text-[12px]">{Number(token.max).toLocaleString()} ${token.tick}</strong>
                   </div>
                 </div>
@@ -843,7 +843,7 @@ export default function HomePage() {
                   href={`/mint?tick=${token.tick}`}
                   className="block w-full py-3 text-center font-mono text-xs border border-[#14F195]/40 rounded-xl text-white bg-[#14F195]/10 hover:bg-[#14F195] hover:text-black transition-all font-bold tracking-wider uppercase"
                 >
-                  Mint ${token.tick} →
+                  {t('sec_04_btn_mint')}
                 </Link>
               </div>
             );
@@ -864,7 +864,7 @@ export default function HomePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
           
           <div className="mb-14 max-w-[800px]">
-            <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">04 / DECENTRALIZED MARKETPLACE</div>
+            <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">{t('sec_05_num')}</div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">{t('sec_05_title')}</h2>
             <p className="text-lg text-[#b5c4d6] mt-3">{t('sec_05_sub')}</p>
           </div>
@@ -892,7 +892,7 @@ export default function HomePage() {
                       </div>
                       <div>
                         <span className="font-bold text-white text-sm">FOMO</span>
-                        <span className="text-[9px] text-[#14F195] ml-2 px-1.5 py-0.5 border border-[rgba(20,241,149,0.3)] rounded bg-[#14F195]/10">GENESIS</span>
+                        <span className="text-[9px] text-[#14F195] ml-2 px-1.5 py-0.5 border border-[rgba(20,241,149,0.3)] rounded bg-[#14F195]/10">{t('sec_04_genesis_tag')}</span>
                       </div>
                     </td>
                     <td className="py-4 px-6 font-bold text-[#14F195]">0.045 SOL</td>
@@ -905,7 +905,7 @@ export default function HomePage() {
                         href="/market"
                         className="inline-block px-4 py-2 border border-[#14F195] rounded-xl text-xs text-black bg-[#14F195] hover:bg-white hover:border-white transition-all font-bold shadow-[0_0_15px_rgba(20,241,149,0.3)]"
                       >
-                        Trade FOMO
+                        {t('sec_05_btn_trade')} FOMO
                       </Link>
                     </td>
                   </tr>
@@ -927,7 +927,7 @@ export default function HomePage() {
                         href="/market"
                         className="inline-block px-4 py-2 border border-[#2a3b54] rounded-xl text-xs text-[#f3f7fa] hover:bg-[#14F195] hover:text-black hover:border-[#14F195] transition-all font-bold"
                       >
-                        Trade SOL
+                        {t('sec_05_btn_trade')} SOL
                       </Link>
                     </td>
                   </tr>
@@ -949,7 +949,7 @@ export default function HomePage() {
                         href="/market"
                         className="inline-block px-4 py-2 border border-[#2a3b54] rounded-xl text-xs text-[#f3f7fa] hover:bg-[#14F195] hover:text-black hover:border-[#14F195] transition-all font-bold"
                       >
-                        Trade BONK
+                        {t('sec_05_btn_trade')} BONK
                       </Link>
                     </td>
                   </tr>
@@ -971,10 +971,10 @@ export default function HomePage() {
          ═══════════════════════════════════════════════════════ */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-8 py-24 sm:py-28" id="wallets">
         <div className="mb-14 max-w-[800px]">
-          <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">05 / WALLET ECOSYSTEM</div>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">Connect Your Solana Wallet</h2>
+          <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">{t('wallets_badge')}</div>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">{t('wallets_title')}</h2>
           <p className="text-lg text-[#b5c4d6] mt-3">
-            Fomo Inscription natively supports all major Solana browser extensions and mobile hardware wallets.
+            {t('wallets_sub')}
           </p>
         </div>
 
@@ -984,9 +984,9 @@ export default function HomePage() {
             <div className="w-8 h-8 rounded-full bg-[#14F195]/20 text-[#14F195] font-mono font-bold flex items-center justify-center text-sm">
               1
             </div>
-            <h3 className="font-semibold text-base text-white">Connect Solana Wallet</h3>
+            <h3 className="font-semibold text-base text-white">{t('wallets_step1_title')}</h3>
             <p className="text-xs text-gray-400 leading-relaxed">
-              Connect Phantom, Solflare, Backpack, or Coinbase Wallet with one click.
+              {t('wallets_step1_desc')}
             </p>
           </div>
 
@@ -994,9 +994,9 @@ export default function HomePage() {
             <div className="w-8 h-8 rounded-full bg-[#9945FF]/20 text-[#9945FF] font-mono font-bold flex items-center justify-center text-sm">
               2
             </div>
-            <h3 className="font-semibold text-base text-white">Fund Account with SOL</h3>
+            <h3 className="font-semibold text-base text-white">{t('wallets_step2_title')}</h3>
             <p className="text-xs text-gray-400 leading-relaxed">
-              Ensure you have a small balance of SOL for low gas fees (&lt; 0.000005 SOL per op).
+              {t('wallets_step2_desc')}
             </p>
           </div>
 
@@ -1004,9 +1004,9 @@ export default function HomePage() {
             <div className="w-8 h-8 rounded-full bg-[#00FFA3]/20 text-[#00FFA3] font-mono font-bold flex items-center justify-center text-sm">
               3
             </div>
-            <h3 className="font-semibold text-base text-white">Select Inscription</h3>
+            <h3 className="font-semibold text-base text-white">{t('wallets_step3_title')}</h3>
             <p className="text-xs text-gray-400 leading-relaxed">
-              Pick $FOMO or any verified SPL-20 deployment and configure your batch quantity.
+              {t('wallets_step3_desc')}
             </p>
           </div>
 
@@ -1014,9 +1014,9 @@ export default function HomePage() {
             <div className="w-8 h-8 rounded-full bg-[#FF007A]/20 text-[#FF007A] font-mono font-bold flex items-center justify-center text-sm">
               4
             </div>
-            <h3 className="font-semibold text-base text-white">Sign & Broadcast</h3>
+            <h3 className="font-semibold text-base text-white">{t('wallets_step4_title')}</h3>
             <p className="text-xs text-gray-400 leading-relaxed">
-              Confirm in your wallet and receive instant on-chain finality in 400 milliseconds.
+              {t('wallets_step4_desc')}
             </p>
           </div>
         </div>
@@ -1053,9 +1053,9 @@ export default function HomePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
           
           <div className="mb-14 max-w-[800px]">
-            <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">06 / PROTOCOL FAQ</div>
+            <div className="font-mono text-xs font-bold text-[#14F195] uppercase tracking-widest mb-2">{t('sec_06_badge')}</div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">{t('sec_06_title')}</h2>
-            <p className="text-lg text-[#b5c4d6] mt-3">Everything you need to know about Fomo Inscriptions, SPL-20 indexing, and wallet safety.</p>
+            <p className="text-lg text-[#b5c4d6] mt-3">{t('sec_06_sub')}</p>
           </div>
 
           <div className="max-w-[900px] divide-y divide-[#1c2738] font-sans">
@@ -1102,11 +1102,11 @@ export default function HomePage() {
 
             <details className="py-6 group cursor-pointer">
               <summary className="list-none flex items-center justify-between text-lg font-medium text-[#f3f7fa]">
-                <span>What happens when a token reaches 100% max supply?</span>
+                <span>{t('sec_06_q5')}</span>
                 <span className="font-mono text-xl text-[#14F195] group-open:rotate-45 transition-transform">+</span>
               </summary>
               <p className="mt-3 text-sm text-[#b5c4d6] leading-relaxed">
-                Once a token reaches its max supply cap (e.g. 21,000,000 for $FOMO), the indexer rejects any subsequent mint transactions. The token is fully circulated and transitions into 100% peer-to-peer trading mode on the marketplace.
+                {t('sec_06_a5')}
               </p>
             </details>
 
@@ -1124,26 +1124,26 @@ export default function HomePage() {
         <div className="max-w-[850px] mx-auto relative space-y-6">
           <div className="hud-pill mx-auto mb-2">
             <Sparkles className="w-3.5 h-3.5 text-[#14F195]" />
-            <span>BE PART OF THE GENESIS LAUNCH</span>
+            <span>{t('cta_badge')}</span>
           </div>
 
           <h2 className="font-display text-4xl sm:text-6xl font-black uppercase text-white tracking-tight">
-            Ready to Inscribe on <span className="gradient-text-base">Solana?</span>
+            {t('cta_title')}
           </h2>
 
           <p className="text-[18px] sm:text-[20px] text-[#b5c4d6] max-w-[580px] mx-auto font-sans leading-relaxed">
-            Deploy custom SPL-20 tokens or inscribe the Genesis $FOMO protocol with sub-second finality and near-zero SOL fees.
+            {t('cta_sub')}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link href="/mint?tick=FOMO" className="btn-sol-primary text-sm font-bold flex items-center gap-2">
               <Zap className="w-4 h-4 text-black fill-current" />
-              <span>Inscribe $FOMO Genesis</span>
+              <span>{t('cta_btn_inscribe_fomo')}</span>
             </Link>
 
             <Link href="/deploy" className="btn-sol-secondary text-sm font-bold flex items-center gap-2">
               <FileCode2 className="w-4 h-4 text-[#14F195]" />
-              <span>Deploy Token Spec</span>
+              <span>{t('cta_btn_deploy')}</span>
             </Link>
 
             <button
@@ -1152,7 +1152,7 @@ export default function HomePage() {
               className="btn-sol-secondary flex items-center gap-2 cursor-pointer text-sm"
             >
               <img src="/phantom-logo.svg" alt="Solana" className="w-4 h-4 object-contain rounded-md" />
-              <span>Connect Wallet</span>
+              <span>{isConnected ? t('nav_wallet') : t('cta_btn_wallet')}</span>
             </button>
 
             <a
@@ -1179,7 +1179,7 @@ export default function HomePage() {
               <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
-              <span>Follow @FomoScription</span>
+              <span>{t('cta_btn_follow')}</span>
             </a>
           </div>
         </div>
