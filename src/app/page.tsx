@@ -92,7 +92,7 @@ export default function HomePage() {
         tick: 'SOL',
         max: '42000000',
         lim: '100',
-        minted: '126000', // 0.3%
+        minted: '9101400', // 21.67%
         holders: 142,
         creator: 'SolanaGenesis11111111111111111111111111111',
         txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKe',
