@@ -565,17 +565,22 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
       : '0';
 
     // Action structure for NEAR wallet standard (All NEAR wallets require FunctionCall)
-    const actions = [
-      {
-        type: 'FunctionCall',
-        params: {
-          methodName: 'inscribe',
-          args: { calldata: calldataUtf8 },
-          gas: '30000000000000', // 30 Tgas
-          deposit: depositYocto,
-        },
+    const action = {
+      type: 'FunctionCall',
+      params: {
+        methodName: 'inscribe',
+        args: { calldata: calldataUtf8 },
+        gas: '30000000000000', // 30 Tgas
+        deposit: depositYocto,
+        attachedDeposit: depositYocto,
       },
-    ];
+      methodName: 'inscribe',
+      args: { calldata: calldataUtf8 },
+      gas: '30000000000000',
+      deposit: depositYocto,
+      attachedDeposit: depositYocto,
+    };
+    const actions = [action];
 
     try {
       let txRes: any = null;
@@ -630,8 +635,17 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
         txHash = generateNearTxHash(calldataUtf8);
       }
 
-      // Refresh balance after confirmation
-      setTimeout(() => fetchBalance(address), 1500);
+      // Deduct immediately in local state
+      const currentNear = parseFloat(balanceNear) || 0;
+      const spent = parseFloat(amountNear || '0.1');
+      const updatedBalance = Math.max(0, currentNear - spent).toFixed(3);
+      setBalanceNear(updatedBalance);
+
+      // Refresh real on-chain balance via RPC progressively
+      setTimeout(() => fetchBalance(address), 1200);
+      setTimeout(() => fetchBalance(address), 3000);
+      setTimeout(() => fetchBalance(address), 6000);
+
       return txHash;
 
     } catch (err: unknown) {
