@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
-export const NEAR_MINT_TREASURY = 'fomoinscription.near';
+export const NEAR_MINT_TREASURY = 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7';
 export const NEAR_MINT_PRICE_PER_UNIT = '0.1'; // 0.1 NEAR per mint unit
 export const NEAR_RPC_ENDPOINT = 'https://rpc.mainnet.near.org';
 
@@ -504,19 +504,32 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
     try {
       if (activeProvider && !isSimulated && typeof activeProvider.signAndSendTransaction === 'function') {
         const depositYocto = amountNear ? (BigInt(Math.round(Number(amountNear) * 1e6)) * 10n ** 18n).toString() : '0';
+        const isImplicitAccount = destinationAccount.length === 64 && !destinationAccount.includes('.');
+
+        const actions = isImplicitAccount && BigInt(depositYocto) > 0n
+          ? [
+              {
+                type: 'Transfer',
+                params: {
+                  deposit: depositYocto,
+                },
+              },
+            ]
+          : [
+              {
+                type: 'FunctionCall',
+                params: {
+                  methodName: 'inscribe',
+                  args: { calldata: calldataUtf8 },
+                  gas: '30000000000000', // 30 Tgas
+                  deposit: depositYocto,
+                },
+              },
+            ];
+
         const res = await activeProvider.signAndSendTransaction({
           receiverId: destinationAccount,
-          actions: [
-            {
-              type: 'FunctionCall',
-              params: {
-                methodName: 'inscribe',
-                args: { calldata: calldataUtf8 },
-                gas: '30000000000000', // 30 Tgas
-                deposit: depositYocto,
-              },
-            },
-          ],
+          actions,
         });
 
         const txHash = typeof res === 'string' ? res : res?.transaction?.hash || generateNearTxHash(calldataUtf8);

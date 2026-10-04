@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useInscriptions } from '@/components/inscriptions-context';
-import { useNearWallet } from '@/components/near-wallet-context';
+import { useNearWallet, NEAR_MINT_TREASURY } from '@/components/near-wallet-context';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Wallet, 
@@ -404,7 +404,7 @@ export default function MyInscriptionsPage() {
                       </div>
 
                       <div className="flex items-center justify-between pt-1 border-t border-[#1c2738]/60 text-[10px] text-gray-500">
-                        <span>Receiver: {tx.to || 'fomoinscription.near'}</span>
+                        <span>Receiver: {tx.to || NEAR_MINT_TREASURY}</span>
                         <button
                           type="button"
                           onClick={() => setExpandedPayloadId(isExpanded ? null : tx.id + tx.txHash)}
