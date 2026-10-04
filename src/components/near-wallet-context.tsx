@@ -564,29 +564,18 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
       ? (BigInt(Math.round(Number(amountNear) * 1e6)) * 10n ** 18n).toString()
       : '0';
 
-    const isImplicitAccount = destinationAccount.length === 64 && !destinationAccount.includes('.');
-
-    // Action structure for NEAR wallet standard
-    const actions = isImplicitAccount && BigInt(depositYocto) > 0n
-      ? [
-          {
-            type: 'Transfer',
-            params: {
-              deposit: depositYocto,
-            },
-          },
-        ]
-      : [
-          {
-            type: 'FunctionCall',
-            params: {
-              methodName: 'inscribe',
-              args: { calldata: calldataUtf8 },
-              gas: '30000000000000', // 30 Tgas
-              deposit: depositYocto,
-            },
-          },
-        ];
+    // Action structure for NEAR wallet standard (All NEAR wallets require FunctionCall)
+    const actions = [
+      {
+        type: 'FunctionCall',
+        params: {
+          methodName: 'inscribe',
+          args: { calldata: calldataUtf8 },
+          gas: '30000000000000', // 30 Tgas
+          deposit: depositYocto,
+        },
+      },
+    ];
 
     try {
       let txRes: any = null;
