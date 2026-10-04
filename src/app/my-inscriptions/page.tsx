@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useInscriptions } from '@/components/inscriptions-context';
-import { useSolanaWallet } from '@/components/noir-wallet-context';
+import { useNearWallet } from '@/components/near-wallet-context';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Wallet, 
@@ -13,13 +13,11 @@ import {
   Check, 
   ExternalLink, 
   Inbox, 
-  Code2, 
   Send, 
-  Zap,
-  Radio,
-  ShieldCheck,
-  Download,
-  Flame
+  Zap, 
+  Radio, 
+  ShieldCheck, 
+  Download 
 } from 'lucide-react';
 import { useLanguage } from '@/components/language-context';
 
@@ -77,8 +75,8 @@ function parseCalldataInfo(rawJson: string): ParsedCalldata {
 }
 
 export default function MyInscriptionsPage() {
-  const { isConnected, isSimulated, address, displayAddress, balanceSol, connect, openInstallModal } = useSolanaWallet();
-  const explorerUrl = 'https://solscan.io';
+  const { isConnected, isSimulated, address, displayAddress, balanceNear, connect, openInstallModal } = useNearWallet();
+  const explorerUrl = 'https://nearblocks.io';
   const { transactions, getBalances } = useInscriptions();
   const { t } = useLanguage();
 
@@ -123,17 +121,17 @@ export default function MyInscriptionsPage() {
     <div className="relative min-h-[calc(100vh-80px)] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 space-y-8 font-mono">
       
       {/* Background radial glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#9945FF]/[0.07] rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#00EC97]/[0.07] rounded-full blur-[180px] pointer-events-none" />
 
       {/* Top Header Deck */}
       <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 border-b border-[#1c2738] pb-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <span className="hud-pill">
-              <Radio className="h-3 w-3 text-[#14F195] animate-pulse" />
+              <Radio className="h-3 w-3 text-[#00EC97] animate-pulse" />
               {t('portfolio_badge')}
             </span>
-            <span className="hud-pill text-[#14F195] bg-black/60 border-[#14F195]/30 flex items-center gap-1">
+            <span className="hud-pill text-[#00EC97] bg-black/60 border-[#00EC97]/30 flex items-center gap-1">
               <ShieldCheck className="h-3 w-3" />
               {t('portfolio_shielded')}
             </span>
@@ -151,7 +149,7 @@ export default function MyInscriptionsPage() {
           <div className="flex flex-wrap gap-2.5">
             <Link
               href="/mint"
-              className="btn-sol-primary !py-2.5 !px-4 text-xs font-bold"
+              className="btn-near-primary !py-2.5 !px-4 text-xs font-bold"
             >
               <Zap className="h-3.5 w-3.5 text-black" />
               <span>{t('portfolio_btn_mint')}</span>
@@ -159,9 +157,9 @@ export default function MyInscriptionsPage() {
 
             <Link
               href="/transfer"
-              className="btn-sol-secondary !py-2.5 !px-4 text-xs font-bold"
+              className="btn-near-secondary !py-2.5 !px-4 text-xs font-bold"
             >
-              <Send className="h-3.5 w-3.5 text-[#14F195]" />
+              <Send className="h-3.5 w-3.5 text-[#00EC97]" />
               <span>{t('portfolio_btn_transfer')}</span>
             </Link>
           </div>
@@ -171,8 +169,8 @@ export default function MyInscriptionsPage() {
       {/* Not Connected Banner */}
       {!isConnected ? (
         <div className="cyber-bento-highlight p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-6 bg-[#111722] rounded-[22px] border border-[#1c2738]">
-          <div className="w-16 h-16 rounded-2xl bg-[#06080A] border border-[#14F195]/40 flex items-center justify-center mx-auto shadow-[0_0_25px_rgba(20,241,149,0.25)]">
-            <Wallet className="w-8 h-8 text-[#14F195]" />
+          <div className="w-16 h-16 rounded-2xl bg-[#06080A] border border-[#00EC97]/40 flex items-center justify-center mx-auto shadow-[0_0_25px_rgba(0,236,151,0.25)]">
+            <Wallet className="w-8 h-8 text-[#00EC97]" />
           </div>
 
           <div className="space-y-2">
@@ -187,13 +185,13 @@ export default function MyInscriptionsPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
               onClick={() => connect()}
-              className="btn-sol-primary w-full sm:w-auto px-8 py-3.5 text-xs font-bold uppercase tracking-wider"
+              className="btn-near-primary w-full sm:w-auto px-8 py-3.5 text-xs font-bold uppercase tracking-wider"
             >
               {t('portfolio_btn_connect')}
             </button>
             <button
               onClick={openInstallModal}
-              className="btn-sol-secondary w-full sm:w-auto px-6 py-3.5 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2"
+              className="btn-near-secondary w-full sm:w-auto px-6 py-3.5 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2"
             >
               <Download className="w-3.5 h-3.5 text-gray-400" />
               <span>{t('portfolio_btn_install')}</span>
@@ -201,199 +199,224 @@ export default function MyInscriptionsPage() {
           </div>
         </div>
       ) : (
-        /* Connected Portfolio View */
+        /* Connected Dashboard */
         <div className="space-y-8">
           
-          {/* Key Metric Tiles Row */}
+          {/* Top 4 Stat Bento Tiles */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-[#111722] border border-[#1c2738] relative overflow-hidden group hover:border-[#14F195]/40 transition-all shadow-lg">
-              <span className="text-[10px] text-gray-400 font-mono uppercase tracking-wider block">{t('portfolio_tile_balance')}</span>
-              <div className="text-2xl font-black text-[#14F195] mt-1">{balanceSol} SOL</div>
-              <span className="text-[10px] text-gray-500 mt-1 block">Solana Mainnet Account</span>
+            
+            {/* Balance Tile */}
+            <div className="cyber-bento p-5 space-y-1">
+              <span className="text-[10px] text-gray-400 uppercase tracking-wider block">{t('portfolio_tile_balance')}</span>
+              <div className="text-2xl font-black text-[#00EC97] mt-1">{balanceNear} NEAR</div>
+              <span className="text-[10px] text-gray-500 mt-1 block">NEAR Mainnet Account</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#111722] border border-[#1c2738] relative overflow-hidden group hover:border-[#14F195]/40 transition-all shadow-lg">
-              <span className="text-[10px] text-gray-400 font-mono uppercase tracking-wider block">{t('portfolio_tile_inscribed')}</span>
-              <div className="text-2xl font-black text-white mt-1">{totalInscribedTokensCount} Tokens</div>
-              <span className="text-[10px] text-gray-500 mt-1 block">SPL-20 Inscriptions</span>
+            {/* Inscribed Assets Count */}
+            <div className="cyber-bento p-5 space-y-1">
+              <span className="text-[10px] text-gray-400 uppercase tracking-wider block">{t('portfolio_tile_inscribed')}</span>
+              <div className="text-2xl font-black text-[#00FFA3] mt-1">
+                {totalInscribedTokensCount} {totalInscribedTokensCount === 1 ? 'Ticker' : 'Tickers'}
+              </div>
+              <span className="text-[10px] text-gray-500 mt-1 block">NRC-20 Calldata Balances</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#111722] border border-[#1c2738] relative overflow-hidden group hover:border-[#14F195]/40 transition-all shadow-lg">
-              <span className="text-[10px] text-gray-400 font-mono uppercase tracking-wider block">{t('portfolio_tile_txs')}</span>
-              <div className="text-2xl font-black text-[#00FFA3] mt-1">{userTransactions.length} Txs</div>
-              <span className="text-[10px] text-gray-500 mt-1 block">On-chain calldata logs</span>
+            {/* Total On-chain Transactions */}
+            <div className="cyber-bento p-5 space-y-1">
+              <span className="text-[10px] text-gray-400 uppercase tracking-wider block">{t('portfolio_tile_txs')}</span>
+              <div className="text-2xl font-black text-[#00E5FF] mt-1">{userTransactions.length} Recorded</div>
+              <span className="text-[10px] text-gray-500 mt-1 block">Mints & Transfers</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#111722] border border-[#1c2738] relative overflow-hidden group hover:border-[#14F195]/40 transition-all shadow-lg">
-              <span className="text-[10px] text-gray-400 font-mono uppercase tracking-wider block">{t('portfolio_tile_address')}</span>
-              <div className="flex items-center justify-between gap-2 mt-2">
-                <span className="text-xs font-bold text-white font-mono truncate">{address}</span>
+            {/* Connected Account & Copy */}
+            <div className="cyber-bento p-5 space-y-1 flex flex-col justify-between">
+              <div>
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">{t('portfolio_tile_address')}</span>
+                <div className="text-xs font-bold text-white mt-1 truncate select-all">{displayAddress}</div>
+              </div>
+              <div className="flex items-center justify-between pt-2">
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="p-1.5 rounded-lg bg-[#06080A] hover:bg-[#182232] text-gray-400 hover:text-white transition-colors shrink-0 cursor-pointer"
-                  title="Copy address"
+                  className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#00EC97] hover:underline cursor-pointer"
                 >
-                  {copiedAddress ? <Check className="w-3.5 h-3.5 text-[#14F195]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedAddress ? <Check className="w-3 h-3 text-[#00EC97]" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedAddress ? 'Copied Account' : 'Copy Account'}</span>
                 </button>
+                <a
+                  href={`${explorerUrl}/address/${address}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white"
+                  title="View on NearBlocks"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
+
           </div>
 
-          {/* Inscribed Asset Holdings */}
-          <div className="cyber-bento p-6 sm:p-7 space-y-4 bg-[#111722] rounded-[20px] border border-[#1c2738]">
-            <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                <Coins className="w-4 h-4 text-[#14F195]" />
-                <span>{t('portfolio_assets_title')}</span>
-              </h2>
-              <span className="text-xs text-gray-400">{heldTicks.length} Inscriptions Active</span>
-            </div>
+          {/* Holdings Grid */}
+          <div className="space-y-4">
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <Coins className="w-4 h-4 text-[#00EC97]" />
+              <span>{t('portfolio_assets_title')}</span>
+            </h2>
 
             {heldTicks.length === 0 ? (
-              <div className="text-center py-10 space-y-3">
-                <Inbox className="w-10 h-10 text-gray-600 mx-auto" />
-                <p className="text-gray-400 text-xs">
-                  {t('portfolio_no_assets')}
-                </p>
-                <Link
-                  href="/mint"
-                  className="btn-sol-primary inline-flex !py-2 !px-4 text-xs font-bold"
-                >
-                  <span>Mint $FOMO Inscription</span>
-                </Link>
+              <div className="p-8 rounded-2xl bg-[#06080A] border border-[#1c2738] text-center text-gray-500 text-xs">
+                {t('portfolio_no_assets')}
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {heldTicks.map((tick) => (
-                  <div
-                    key={tick}
-                    className="p-4 rounded-xl bg-[#06080A] border border-[#1c2738] flex items-center justify-between hover:border-[#14F195]/50 transition-all shadow-sm"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-white">${tick}</span>
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#14F195]/10 text-[#14F195] border border-[#14F195]/30">
-                          SPL-20
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {heldTicks.map((tickName) => {
+                  const bal = balances[tickName];
+                  return (
+                    <div
+                      key={tickName}
+                      className="p-5 rounded-2xl bg-[#111722] border border-[#1c2738] hover:border-[#00EC97]/40 transition-all space-y-4 shadow-sm"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-10 h-10 rounded-xl bg-[#06080A] border border-[#1c2738] flex items-center justify-center font-bold text-white">
+                            ${tickName}
+                          </div>
+                          <div>
+                            <span className="font-bold text-white text-base block">${tickName}</span>
+                            <span className="text-[10px] text-gray-500">NRC-20 · NEAR</span>
+                          </div>
+                        </div>
+
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#00EC97]/15 text-[#00EC97] border border-[#00EC97]/30">
+                          VERIFIED
                         </span>
                       </div>
-                      <span className="text-lg font-black text-[#00FFA3] block mt-1">
-                        {Number(balances[tick]).toLocaleString()}
-                      </span>
-                    </div>
 
-                    <Link
-                      href={`/transfer?tick=${tick}`}
-                      className="p-2 rounded-lg bg-[#111722] hover:bg-[#14F195] text-gray-300 hover:text-black transition-all"
-                      title={`Transfer $${tick}`}
-                    >
-                      <Send className="w-4 h-4" />
-                    </Link>
-                  </div>
-                ))}
+                      <div className="p-3.5 rounded-xl bg-[#06080A] border border-[#1c2738] space-y-1">
+                        <span className="text-[10px] text-gray-500 uppercase block">Inscribed Balance</span>
+                        <div className="text-xl font-black text-white">{Number(bal).toLocaleString()} <span className="text-xs text-gray-400 font-normal">${tickName}</span></div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        <Link
+                          href={`/transfer?tick=${tickName}`}
+                          className="py-2 px-3 rounded-xl bg-[#182232] hover:bg-[#223046] border border-[#1c2738] text-center text-xs font-bold text-gray-200 transition-colors"
+                        >
+                          Transfer
+                        </Link>
+                        <Link
+                          href={`/mint?tick=${tickName}`}
+                          className="py-2 px-3 rounded-xl bg-[#00EC97]/15 hover:bg-[#00EC97]/25 text-[#00EC97] text-center text-xs font-bold transition-colors"
+                        >
+                          Mint More
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
 
-          {/* Transaction Activity Feed */}
-          <div className="cyber-bento p-6 sm:p-7 space-y-4 bg-[#111722] rounded-[20px] border border-[#1c2738]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1c2738] pb-4">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                <History className="w-4 h-4 text-[#14F195]" />
+          {/* Activity Logs */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <h2 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <History className="w-4 h-4 text-[#00EC97]" />
                 <span>{t('portfolio_activity_title')}</span>
               </h2>
 
-              <div className="flex gap-1.5 p-1 rounded-xl bg-[#06080A] border border-[#1c2738] text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => setFilterType('all')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    filterType === 'all' ? 'bg-[#14F195] text-black' : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  {t('portfolio_tab_all')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFilterType('mint')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    filterType === 'mint' ? 'bg-[#14F195] text-black' : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  {t('portfolio_tab_mint')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFilterType('transfer')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    filterType === 'transfer' ? 'bg-[#14F195] text-black' : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  {t('portfolio_tab_transfer')}
-                </button>
+              <div className="flex gap-2">
+                {(['all', 'mint', 'transfer'] as const).map((filter) => (
+                  <button
+                    key={filter}
+                    type="button"
+                    onClick={() => setFilterType(filter)}
+                    className={`px-3 py-1 rounded-lg border text-xs font-bold uppercase transition-all cursor-pointer ${
+                      filterType === filter
+                        ? 'bg-[#00EC97] text-black border-[#00EC97]'
+                        : 'bg-[#111722] text-gray-400 border-[#1c2738] hover:text-white'
+                    }`}
+                  >
+                    {filter === 'all' ? t('portfolio_tab_all') : filter === 'mint' ? t('portfolio_tab_mint') : t('portfolio_tab_transfer')}
+                  </button>
+                ))}
               </div>
             </div>
 
             {filteredTxs.length === 0 ? (
-              <div className="text-center py-10 space-y-2">
-                <Inbox className="w-8 h-8 text-gray-600 mx-auto" />
-                <p className="text-gray-400 text-xs">{t('portfolio_no_txs')}</p>
-                <p className="text-gray-500 text-[11px]">{t('portfolio_no_txs_sub')}</p>
+              <div className="p-8 rounded-2xl bg-[#06080A] border border-[#1c2738] text-center space-y-1">
+                <span className="text-gray-400 text-xs block">{t('portfolio_no_txs')}</span>
+                <span className="text-gray-600 text-[10px] block">{t('portfolio_no_txs_sub')}</span>
               </div>
             ) : (
-              <div className="space-y-2.5 max-h-[500px] overflow-y-auto pr-1 no-scrollbar">
+              <div className="space-y-2.5">
                 {filteredTxs.map((tx) => {
-                  const info = parseCalldataInfo(tx.rawJson);
-                  const isExpanded = expandedPayloadId === tx.txHash;
+                  const isMint = tx.type === 'mint';
+                  const parsed = parseCalldataInfo(tx.rawJson);
+                  const isExpanded = expandedPayloadId === tx.id + tx.txHash;
 
                   return (
                     <div
                       key={tx.id + tx.txHash}
-                      className="p-4 rounded-xl bg-[#06080A] border border-[#1c2738] hover:border-[#14F195]/40 transition-all space-y-2"
+                      className="p-4 rounded-xl bg-[#111722] border border-[#1c2738] hover:border-[#00EC97]/30 transition-all space-y-3"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-2.5">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                            tx.type === 'mint'
-                              ? 'bg-[#14F195]/15 text-[#14F195] border border-[#14F195]/30'
-                              : 'bg-[#9945FF]/15 text-[#9945FF] border border-[#9945FF]/30'
+                        <div className="flex items-center gap-3">
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            isMint ? 'bg-[#00EC97]/15 text-[#00EC97]' : 'bg-[#00E5FF]/15 text-[#00E5FF]'
                           }`}>
-                            {tx.type}
+                            {isMint ? 'MINT' : 'TRANSFER'}
                           </span>
-                          <span className="font-bold text-white">+{Number(tx.amt).toLocaleString()} ${tx.tick}</span>
-                          <span className="text-gray-500 text-[10px]">
-                            {new Date(tx.timestamp).toLocaleString()}
+                          <span className="font-bold text-white">
+                            +{parsed.totalAmt.toLocaleString()} ${tx.tick}
                           </span>
+                          {parsed.batchCount > 1 && (
+                            <span className="text-[10px] text-gray-400 bg-[#06080A] px-1.5 py-0.5 rounded border border-[#1c2738]">
+                              {parsed.batchCount}x Batch
+                            </span>
+                          )}
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-3 text-gray-400 text-[11px]">
+                          <span className="truncate max-w-[140px] sm:max-w-none">
+                            Tx: {tx.txHash ? `${tx.txHash.slice(0, 6)}...${tx.txHash.slice(-6)}` : '0x0'}
+                          </span>
                           <button
                             type="button"
-                            onClick={() => setExpandedPayloadId(isExpanded ? null : tx.txHash)}
-                            className="text-[11px] text-gray-400 hover:text-[#14F195] transition-colors cursor-pointer flex items-center gap-1"
+                            onClick={() => handleCopyHash(tx.txHash)}
+                            className="p-1 rounded bg-[#06080A] hover:bg-[#182232] text-gray-400 hover:text-white transition-colors"
+                            title="Copy Tx Hash"
                           >
-                            <Code2 className="w-3 h-3" />
-                            <span>{isExpanded ? t('portfolio_hide_calldata') : t('portfolio_view_calldata')}</span>
+                            {copiedHash === tx.txHash ? <Check className="w-3 h-3 text-[#00EC97]" /> : <Copy className="w-3 h-3" />}
                           </button>
-
                           <a
-                            href={`${explorerUrl}/tx/${tx.txHash}`}
+                            href={`${explorerUrl}/txns/${tx.txHash}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg bg-[#111722] text-gray-400 hover:text-[#00FFA3] hover:bg-[#14F195]/15 transition-all"
-                            title="View on Solscan"
+                            className="p-1 rounded bg-[#06080A] hover:bg-[#182232] text-gray-400 hover:text-[#00EC97] transition-colors"
+                            title="View on NearBlocks"
                           >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
                       </div>
 
-                      {/* Expandable Raw Calldata Memo */}
+                      <div className="flex items-center justify-between pt-1 border-t border-[#1c2738]/60 text-[10px] text-gray-500">
+                        <span>Receiver: {tx.to || 'fomoinscription.near'}</span>
+                        <button
+                          type="button"
+                          onClick={() => setExpandedPayloadId(isExpanded ? null : tx.id + tx.txHash)}
+                          className="text-[#00EC97] hover:underline cursor-pointer"
+                        >
+                          {isExpanded ? t('portfolio_hide_calldata') : t('portfolio_view_calldata')}
+                        </button>
+                      </div>
+
                       {isExpanded && (
-                        <div className="pt-2 border-t border-[#1c2738] space-y-2">
-                          <pre className="p-3 rounded-lg bg-black text-[#00FFA3] text-[11px] overflow-x-auto whitespace-pre-wrap border border-[#1c2738]">
-                            {tx.rawJson}
-                          </pre>
+                        <div className="p-3 rounded-lg bg-[#06080A] border border-[#1c2738] text-[11px] text-[#00FFA3] overflow-x-auto whitespace-pre">
+                          {tx.rawJson}
                         </div>
                       )}
                     </div>

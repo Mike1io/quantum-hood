@@ -19,30 +19,30 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://fomoinscription.com'),
-  title: "Fomo Inscription | SPL-20 Protocol Platform (Solana Network)",
-  description: "Deploy, mint, and transfer native SPL-20 inscriptions on Solana Network with Phantom & Solflare Wallets. 400ms finality, zero-contract risk, and ultra-low SOL gas.",
-  keywords: ["Fomo Inscription", "Solana Network", "Solana", "SPL-20", "sol-20", "Phantom Wallet", "Solflare Wallet", "Backpack", "Inscriptions", "Web3", "Sealevel Runtime", "Solana Inscriptions"],
-  authors: [{ name: "Fomo Inscription Team" }],
+  metadataBase: new URL('https://nearinscriptions.com'),
+  title: "Near Inscriptions | NRC-20 Protocol on NEAR Protocol",
+  description: "Deploy, mint, and transfer native NRC-20 inscriptions on NEAR Protocol with Meteor, MyNearWallet, HERE, Sender, OKX, Bitget & Ledger. 400ms finality and ultra-low NEAR gas.",
+  keywords: ["Near Inscriptions", "NEAR Inscriptions", "NEAR Protocol", "NEAR", "NRC-20", "NEAT", "Meteor Wallet", "MyNearWallet", "Sender Wallet", "HERE Wallet", "OKX Wallet", "Bitget Wallet", "Trust Wallet", "Binance Web3", "Inscriptions", "Web3", "Nightshade Sharding"],
+  authors: [{ name: "Near Inscriptions Team" }],
   icons: {
     icon: [
-      { url: "/fomo-logo.png", type: "image/png" },
-      { url: "/solana-logo.svg", type: "image/svg+xml" }
+      { url: "/near-inscriptions-logo.png", type: "image/png" },
+      { url: "/near-icon.svg", type: "image/svg+xml" }
     ],
-    shortcut: "/fomo-logo.png",
-    apple: "/fomo-logo.png",
+    shortcut: "/near-inscriptions-logo.png",
+    apple: "/near-inscriptions-logo.png",
   },
   openGraph: {
-    title: "Fomo Inscription | SPL-20 Protocol on Solana",
-    description: "The premier native inscription deployment, minting and transfer platform on Solana Network powered by Sealevel runtime.",
-    url: "https://fomoinscription.com",
-    siteName: "Fomo Inscription",
+    title: "Near Inscriptions | NRC-20 Protocol on NEAR Protocol",
+    description: "The premier native inscription deployment, minting and transfer platform on NEAR Protocol powered by Nightshade sharding.",
+    url: "https://nearinscriptions.com",
+    siteName: "Near Inscriptions",
     images: [
       {
-        url: "/fomo-logo.png",
+        url: "/near-inscriptions-logo.png",
         width: 1200,
-        height: 630,
-        alt: "Fomo Inscription Platform",
+        height: 1200,
+        alt: "Near Inscriptions Platform",
       },
     ],
     locale: "en_US",
@@ -50,11 +50,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fomo Inscription | SPL-20 Inscriptions (Solana Network)",
-    description: "The native inscription deployment, minting and transfer platform on Solana Network.",
-    creator: "@FomoScription",
-    site: "@FomoScription",
-    images: ["/fomo-logo.png"],
+    title: "Near Inscriptions | NRC-20 Inscriptions on NEAR",
+    description: "The native inscription deployment, minting and transfer platform on NEAR Protocol.",
+    creator: "@NearInscript",
+    site: "@NearInscript",
+    images: ["/near-inscriptions-logo.png"],
   },
 };
 
@@ -68,7 +68,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#06080A] text-white font-sans selection:bg-[#14F195] selection:text-black">
+      <body className="min-h-full flex flex-col bg-[#06080A] text-white font-sans selection:bg-[#00EC97] selection:text-black">
         <Providers>
           <RobinBackground />
           <Navbar />

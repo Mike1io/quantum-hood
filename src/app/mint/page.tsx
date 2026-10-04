@@ -6,12 +6,11 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useInscriptions, Ink20Token } from '@/components/inscriptions-context';
 import { useLanguage } from '@/components/language-context';
-import { useSolanaWallet, SOLANA_MINT_TREASURY, SOLANA_MINT_PRICE_PER_UNIT } from '@/components/noir-wallet-context';
+import { useNearWallet, NEAR_MINT_TREASURY, NEAR_MINT_PRICE_PER_UNIT } from '@/components/near-wallet-context';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
   Wallet,
-  Code,
   Loader2,
   CheckCircle2,
   AlertCircle,
@@ -29,19 +28,11 @@ import {
   Lock,
   ShieldCheck,
   Radio,
-  Shield,
   Download,
-  Globe,
   Sparkles,
-  Flame,
-  Search,
-  Filter,
-  RefreshCw,
   Cpu,
   Layers,
-  ArrowUpRight,
-  Info,
-  CheckSquare
+  Info
 } from 'lucide-react';
 
 const formatRelativeTime = (timestamp: number) => {
@@ -59,14 +50,47 @@ const formatRelativeTime = (timestamp: number) => {
 };
 
 function MintPageContent() {
-  const { isConnected, address, displayAddress, balanceSol, connect, openInstallModal, sendInscriptionTx } = useSolanaWallet();
-  const explorerUrl = 'https://solscan.io';
+  const { isConnected, address, displayAddress, balanceNear, connect, openInstallModal, sendInscriptionTx } = useNearWallet();
+  const explorerUrl = 'https://nearblocks.io';
   const { tokens, mintToken, transactions } = useInscriptions();
   const searchParams = useSearchParams();
   const { t } = useLanguage();
 
-  // Selected token state (Defaults to FOMO)
-  const [selectedTick, setSelectedTick] = useState('FOMO');
+  // Strictly available tokens on Mint Terminal ($NERA and $NINS)
+  const mintTokens: Ink20Token[] = useMemo(() => {
+    const list = tokens.filter(t => ['NERA', 'NINS'].includes(t.tick.toUpperCase()));
+
+    if (!list.some(t => t.tick.toUpperCase() === 'NERA')) {
+      list.unshift({
+        tick: 'NERA',
+        max: '21000000',
+        lim: '1000',
+        minted: '1052100',
+        holders: 1420,
+        creator: 'nera.near',
+        txHash: '8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7',
+        timestamp: Date.now() - 1000 * 60 * 60 * 24 * 5,
+      });
+    }
+
+    if (!list.some(t => t.tick.toUpperCase() === 'NINS')) {
+      list.push({
+        tick: 'NINS',
+        max: '100000000',
+        lim: '2000',
+        minted: '24600000',
+        holders: 890,
+        creator: 'nearinscriptions.near',
+        txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
+        timestamp: Date.now() - 1000 * 60 * 60 * 24 * 3,
+      });
+    }
+
+    return list.filter(t => ['NERA', 'NINS'].includes(t.tick.toUpperCase()));
+  }, [tokens]);
+
+  // Selected token state (Defaults to NERA)
+  const [selectedTick, setSelectedTick] = useState('NERA');
   const [amount, setAmount] = useState('1000');
   const [quantity, setQuantity] = useState(1);
   const [viewMode, setViewMode] = useState<'utf8' | 'hex' | 'raw' | 'base64'>('utf8');
@@ -94,37 +118,51 @@ function MintPageContent() {
     const urlTick = searchParams.get('tick');
     if (urlTick) {
       const normTick = urlTick.toUpperCase();
-      setSelectedTick(normTick);
-      const matched = tokens.find(tok => tok.tick.toUpperCase() === normTick);
+      const matched = mintTokens.find(tok => tok.tick.toUpperCase() === normTick);
       if (matched) {
+        setSelectedTick(matched.tick);
         setAmount(matched.lim);
+      } else {
+        setSelectedTick('NERA');
+        const defaultMatched = mintTokens.find(tok => tok.tick.toUpperCase() === 'NERA');
+        setAmount(defaultMatched ? defaultMatched.lim : '1000');
       }
-    } else if (tokens.length > 0) {
-      const hasFOMO = tokens.some(tok => tok.tick.toUpperCase() === 'FOMO');
-      const targetToken = hasFOMO ? 'FOMO' : tokens[0].tick;
-      setSelectedTick(targetToken);
-      const matched = tokens.find(tok => tok.tick === targetToken);
-      setAmount(matched ? matched.lim : '1000');
+    } else if (mintTokens.length > 0) {
+      const matched = mintTokens.find(tok => tok.tick.toUpperCase() === 'NERA') || mintTokens[0];
+      setSelectedTick(matched.tick);
+      setAmount(matched.lim);
     }
-  }, [searchParams, tokens]);
+  }, [searchParams, mintTokens]);
 
   const cleanTick = selectedTick.toUpperCase().trim().slice(0, 15);
   
   // Find current matched token
   const matchedToken: Ink20Token | undefined = useMemo(() => {
-    return tokens.find(t => t.tick.toUpperCase() === cleanTick) || (
-      cleanTick === 'FOMO' ? {
-        tick: 'FOMO',
-        max: '21000000',
-        lim: '1000',
-        minted: '19141500',
-        holders: 184,
-        creator: 'FomoGenesis11111111111111111111111111111111',
-        txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c',
-        timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7,
-      } : undefined
-    );
-  }, [tokens, cleanTick]);
+    const found = mintTokens.find(t => t.tick.toUpperCase() === cleanTick);
+    if (found) return found;
+    if (cleanTick === 'NINS') {
+      return {
+        tick: 'NINS',
+        max: '100000000',
+        lim: '2000',
+        minted: '24600000',
+        holders: 890,
+        creator: 'nearinscriptions.near',
+        txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
+        timestamp: Date.now() - 1000 * 60 * 60 * 24 * 3,
+      };
+    }
+    return {
+      tick: 'NERA',
+      max: '21000000',
+      lim: '1000',
+      minted: '1052100',
+      holders: 1420,
+      creator: 'nera.near',
+      txHash: '8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7',
+      timestamp: Date.now() - 1000 * 60 * 60 * 24 * 5,
+    };
+  }, [mintTokens, cleanTick]);
 
   // Keep amount synced with matched token limit
   const tokenLim = matchedToken ? matchedToken.lim : (amount || '1000');
@@ -171,24 +209,24 @@ function MintPageContent() {
   const isFinished = maxBig > 0n && mintedBig >= maxBig;
   const progressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 0;
   const remainingBig = maxBig > mintedBig ? maxBig - mintedBig : 0n;
-  const holdersCount = matchedToken?.holders || 184;
+  const holdersCount = matchedToken?.holders || 1420;
 
-  // JSON Inscription Payload in SPL-20 standard
+  // JSON Inscription Payload in NRC-20 standard
   const singleItemObj = {
-    p: 'spl-20',
+    p: 'nrc-20',
     op: 'mint',
-    tick: cleanTick || 'FOMO',
+    tick: cleanTick || 'NERA',
     amt: tokenLim
   };
   const singleItemJson = JSON.stringify(singleItemObj);
 
   const rawPayload = quantity > 1
-    ? `data:,{"p":"spl-20","op":"mint","tick":"${cleanTick || 'FOMO'}","amt":"${tokenLim}","repeat":${quantity}}`
+    ? `data:,{"p":"nrc-20","op":"mint","tick":"${cleanTick || 'NERA'}","amt":"${tokenLim}","repeat":${quantity}}`
     : `data:,${singleItemJson}`;
 
   const prettyJsonDisplay = quantity > 1
-    ? `{\n  "p": "spl-20",\n  "op": "mint",\n  "tick": "${cleanTick || 'FOMO'}",\n  "amt": "${tokenLim}",\n  "repeat": ${quantity}\n}`
-    : `{\n  "p": "spl-20",\n  "op": "mint",\n  "tick": "${cleanTick || 'FOMO'}",\n  "amt": "${tokenLim}"\n}`;
+    ? `{\n  "p": "nrc-20",\n  "op": "mint",\n  "tick": "${cleanTick || 'NERA'}",\n  "amt": "${tokenLim}",\n  "repeat": ${quantity}\n}`
+    : `{\n  "p": "nrc-20",\n  "op": "mint",\n  "tick": "${cleanTick || 'NERA'}",\n  "amt": "${tokenLim}"\n}`;
 
   const hexPayload = stringToHex(rawPayload);
   const base64Payload = typeof window !== 'undefined' ? btoa(rawPayload) : '';
@@ -207,6 +245,14 @@ function MintPageContent() {
     setTimeout(() => setCopiedTx(false), 2000);
   };
 
+  // Formatted display for calldata terminal
+  const displayPayloadFormatted = useMemo(() => {
+    if (viewMode === 'hex') return hexPayload;
+    if (viewMode === 'base64') return base64Payload;
+    if (viewMode === 'raw') return rawPayload;
+    return prettyJsonDisplay;
+  }, [viewMode, hexPayload, base64Payload, rawPayload, prettyJsonDisplay]);
+
   const handleDownloadPayload = () => {
     const element = document.createElement('a');
     const file = new Blob([displayPayloadFormatted], { type: 'application/json' });
@@ -222,13 +268,13 @@ function MintPageContent() {
       particleCount: 140,
       spread: 90,
       origin: { y: 0.55 },
-      colors: ['#FF007A', '#9945FF', '#14F195', '#00FFA3', '#FFFFFF']
+      colors: ['#FF007A', '#00EC97', '#00FFA3', '#00E5FF', '#FFFFFF']
     });
   };
 
   // Price & Balance Calculations
-  const totalPriceSol = (Number(SOLANA_MINT_PRICE_PER_UNIT) * quantity).toFixed(3);
-  const estimatedGasSol = '0.000005';
+  const totalPriceNear = (Number(NEAR_MINT_PRICE_PER_UNIT) * quantity).toFixed(3);
+  const estimatedGasNear = '0.00005';
   const totalTokensToReceive = (Number(tokenLim) * quantity).toLocaleString();
 
   const handleMint = async (e?: React.FormEvent) => {
@@ -253,8 +299,8 @@ function MintPageContent() {
     setTxHash(null);
 
     try {
-      // Direct on-chain calldata inscription broadcast via Solana Network
-      const tx = await sendInscriptionTx(rawPayload, SOLANA_MINT_TREASURY, totalPriceSol);
+      // Direct on-chain calldata inscription broadcast via NEAR Protocol
+      const tx = await sendInscriptionTx(rawPayload, NEAR_MINT_TREASURY, totalPriceNear);
 
       setTxHash(tx);
       setLastMintInfo({
@@ -265,12 +311,12 @@ function MintPageContent() {
       triggerConfetti();
 
       const totalMintedAmt = (Number(tokenLim) * quantity).toString();
-      mintToken(cleanTick, totalMintedAmt, address || '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU', tx, rawPayload);
+      mintToken(cleanTick, totalMintedAmt, address || 'alice.near', tx, rawPayload);
     } catch (err: unknown) {
       console.error('Minting error:', err);
       const errMsg = err instanceof Error ? err.message : 'Transaction failed';
       setErrorMessage(
-        errMsg || 'Transaction failed. Please ensure your Phantom or Solflare Wallet is connected.'
+        errMsg || 'Transaction failed. Please ensure your NEAR Wallet is connected.'
       );
     } finally {
       setIsMinting(false);
@@ -278,34 +324,8 @@ function MintPageContent() {
   };
 
   const adjustQuantity = (delta: number) => {
-    setQuantity(prev => Math.max(1, Math.min(500, prev + delta)));
+    setQuantity(prev => Math.max(1, Math.min(1000, prev + delta)));
   };
-
-  // Formatted display for calldata terminal
-  const displayPayloadFormatted = useMemo(() => {
-    if (viewMode === 'hex') return hexPayload;
-    if (viewMode === 'base64') return base64Payload;
-    if (viewMode === 'raw') return rawPayload;
-    return prettyJsonDisplay;
-  }, [viewMode, hexPayload, base64Payload, rawPayload, prettyJsonDisplay]);
-
-  // Active tokens list for quick ticker pill selector
-  const popularTokens = useMemo(() => {
-    const list = [...tokens];
-    if (!list.some(t => t.tick.toUpperCase() === 'FOMO')) {
-      list.unshift({
-        tick: 'FOMO',
-        max: '21000000',
-        lim: '1000',
-        minted: '19141500',
-        holders: 184,
-        creator: 'FomoGenesis11111111111111111111111111111111',
-        txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c',
-        timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7,
-      });
-    }
-    return list;
-  }, [tokens]);
 
   return (
     <div className="relative min-h-[calc(100vh-80px)] py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 space-y-8">
@@ -316,9 +336,9 @@ function MintPageContent() {
       <div className="w-full overflow-hidden border border-[#1c2738] bg-[#06080a]/95 rounded-2xl backdrop-blur-xl p-3 shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
         <div className="flex items-center justify-between gap-6 text-[11px] font-mono whitespace-nowrap overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2 text-[#14F195] font-bold">
-              <span className="h-2 w-2 rounded-full bg-[#14F195] animate-ping inline-block" />
-              <span>SOLANA NETWORK MAINNET-BETA</span>
+            <span className="flex items-center gap-2 text-[#00EC97] font-bold">
+              <span className="h-2 w-2 rounded-full bg-[#00EC97] animate-ping inline-block" />
+              <span>NEAR PROTOCOL MAINNET</span>
             </span>
             <span className="text-gray-600">|</span>
             <span className="text-gray-300 flex items-center gap-1.5">
@@ -327,38 +347,38 @@ function MintPageContent() {
             </span>
             <span className="text-gray-600">|</span>
             <span className="text-gray-300 flex items-center gap-1.5">
-              <Cpu className="h-3 w-3 text-[#9945FF]" />
-              GAS: <strong className="text-white font-bold">&lt; 0.000005 SOL</strong>
+              <Cpu className="h-3 w-3 text-[#00E5FF]" />
+              GAS: <strong className="text-white font-bold">&lt; 0.00005 NEAR</strong>
             </span>
             <span className="text-gray-600">|</span>
             <span className="text-gray-300 flex items-center gap-1.5">
-              <Layers className="h-3 w-3 text-[#14F195]" />
-              STANDARD: <strong className="text-[#14F195]">SPL-20 CALLDATA</strong>
+              <Layers className="h-3 w-3 text-[#00EC97]" />
+              STANDARD: <strong className="text-[#00EC97]">NRC-20 CALLDATA</strong>
             </span>
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-gray-400">
             <ShieldCheck className="h-3.5 w-3.5 text-[#00FFA3]" />
-            <span>SEALEVEL RUNTIME ACTIVE</span>
+            <span>NIGHTSHADE SHARDING ACTIVE</span>
           </div>
         </div>
       </div>
 
       {/* ═══════════════════════════════════════════════════════════════
           2. FUTURISTIC HEADER & TOKEN QUICK-SWITCHER
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════════════════════════════════════ */}
       <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 pb-2">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="hud-pill">
-              <Radio className="h-3 w-3 text-[#14F195] animate-pulse" />
+              <Radio className="h-3 w-3 text-[#00EC97] animate-pulse" />
               {t('mint_badge')}
             </span>
-            <span className="hud-pill text-[#14F195] bg-black/60 border-[#14F195]/30 flex items-center gap-1">
+            <span className="hud-pill text-[#00EC97] bg-black/60 border-[#00EC97]/30 flex items-center gap-1">
               <ShieldCheck className="h-3 w-3" />
               {t('mint_exclusive')}
             </span>
-            <span className="hud-pill-purple text-[#9945FF] bg-black/60 border-[#9945FF]/30 flex items-center gap-1">
+            <span className="hud-pill text-[#00E5FF] bg-black/60 border-[#00E5FF]/30 flex items-center gap-1">
               <Sparkles className="h-3 w-3" />
               400MS FINALITY
             </span>
@@ -374,13 +394,13 @@ function MintPageContent() {
           </p>
         </div>
 
-        {/* Quick Token Switcher Carousel */}
+        {/* Quick Token Switcher */}
         <div className="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-1.5 rounded-2xl bg-[#111722] border border-[#1c2738] shrink-0">
           <span className="text-[10px] font-mono text-gray-400 font-bold px-3 py-1 uppercase hidden sm:inline">
             Select Token:
           </span>
-          <div className="flex items-center gap-1.5 overflow-x-auto p-1">
-            {popularTokens.slice(0, 5).map((tok) => {
+          <div className="flex items-center gap-2 p-1">
+            {mintTokens.map((tok) => {
               const isSelected = tok.tick.toUpperCase() === cleanTick;
               const tokMinted = BigInt(tok.minted || '0');
               const tokMax = BigInt(tok.max || '1');
@@ -396,16 +416,16 @@ function MintPageContent() {
                     setErrorMessage(null);
                     setTxHash(null);
                   }}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
+                  className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-gradient-to-r from-[#9945FF]/20 via-[#14F195]/20 to-[#00FFA3]/20 border border-[#14F195] text-white shadow-[0_0_15px_rgba(20,241,149,0.3)]'
-                      : 'bg-[#06080A] border border-[#1c2738] text-gray-400 hover:text-white hover:border-[#14F195]/40'
+                      ? 'bg-gradient-to-r from-[#00EC97]/20 via-[#00FFA3]/20 to-[#00E5FF]/20 border border-[#00EC97] text-white shadow-[0_0_15px_rgba(0,236,151,0.3)]'
+                      : 'bg-[#06080A] border border-[#1c2738] text-gray-400 hover:text-white hover:border-[#00EC97]/40'
                   }`}
                 >
-                  <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-[#14F195] animate-ping' : 'bg-gray-600'}`} />
-                  <span>${tok.tick}</span>
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded ${isSelected ? 'bg-[#14F195]/20 text-[#14F195]' : 'bg-[#182232] text-gray-400'}`}>
-                    {tokPct.toFixed(1)}%
+                  <span className={`w-2.5 h-2.5 rounded-full ${isSelected ? 'bg-[#00EC97] animate-ping' : 'bg-gray-600'}`} />
+                  <span className="text-sm font-black">${tok.tick}</span>
+                  <span className={`text-[10px] px-2 py-0.5 rounded font-semibold ${isSelected ? 'bg-[#00EC97]/20 text-[#00EC97]' : 'bg-[#182232] text-gray-400'}`}>
+                    {tokPct.toFixed(2)}%
                   </span>
                 </button>
               );
@@ -426,7 +446,7 @@ function MintPageContent() {
           <div className="cyber-bento-highlight p-6 sm:p-8 space-y-6 relative bg-[#111722] border border-[#1c2738] rounded-[22px] shadow-2xl overflow-hidden">
 
             {/* Glowing ambient background corner */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#14F195]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#00EC97]/10 rounded-full blur-3xl pointer-events-none" />
 
             {/* 1. ASSET IDENTITY HERO CARD */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-2xl bg-[#06080A] border border-[#1c2738] shadow-inner relative overflow-hidden">
@@ -435,7 +455,7 @@ function MintPageContent() {
                   <div className="flex items-center gap-2">
                     <span className="font-display text-2xl sm:text-3xl font-black text-white tracking-tight">${cleanTick}</span>
                     <span className="hud-pill py-0.5 px-2 text-[9px] font-bold">
-                      {cleanTick === 'FOMO' ? 'GENESIS PROTOCOL' : 'SPL-20 SPEC'}
+                      {cleanTick === 'NERA' ? 'GENESIS SPEC' : 'NRC-20 SPEC'}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-gray-400 mt-1">
@@ -448,9 +468,9 @@ function MintPageContent() {
 
               {/* Creator & Security Badges */}
               <div className="flex flex-col sm:items-end gap-1.5 font-mono text-xs">
-                <div className="flex items-center gap-1.5 text-[#14F195] font-bold px-3 py-1 rounded-xl bg-[#14F195]/10 border border-[#14F195]/30">
+                <div className="flex items-center gap-1.5 text-[#00EC97] font-bold px-3 py-1 rounded-xl bg-[#00EC97]/10 border border-[#00EC97]/30">
                   <Lock className="h-3.5 w-3.5" />
-                  <span>SPL-20 VERIFIED</span>
+                  <span>NRC-20 VERIFIED</span>
                 </div>
                 {address && userMintedTotalForCurrentTick > 0 && (
                   <div className="flex items-center gap-1.5 text-[#00FFA3] font-bold px-2.5 py-0.5 rounded-lg bg-[#00FFA3]/10 border border-[#00FFA3]/30 text-[11px]">
@@ -459,7 +479,7 @@ function MintPageContent() {
                   </div>
                 )}
                 <span className="text-[10px] text-gray-400 truncate max-w-[200px]">
-                  Creator: <span className="text-gray-300 font-semibold">{matchedToken?.creator ? `${matchedToken.creator.slice(0, 4)}...${matchedToken.creator.slice(-4)}` : 'FomoGenesis'}</span>
+                  Creator: <span className="text-gray-300 font-semibold">{matchedToken?.creator || (cleanTick === 'NERA' ? 'nera.near' : 'nearinscriptions.near')}</span>
                 </span>
               </div>
             </div>
@@ -468,12 +488,12 @@ function MintPageContent() {
             <div className="p-6 rounded-2xl bg-[#06080A] border border-[#1c2738] space-y-4 font-mono text-xs shadow-inner">
               <div className="flex justify-between items-center font-bold">
                 <span className="text-gray-300 uppercase tracking-wider flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-[#14F195]" />
+                  <Activity className="h-4 w-4 text-[#00EC97]" />
                   {t('mint_progress_title')}
                 </span>
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-gray-400 font-normal">{isFinished ? 'EXHAUSTED' : 'ACTIVE'}</span>
-                  <span className="text-[#14F195] font-black text-lg sm:text-xl">
+                  <span className="text-[#00EC97] font-black text-lg sm:text-xl">
                     {progressPct.toFixed(2)}%
                   </span>
                 </div>
@@ -485,7 +505,7 @@ function MintPageContent() {
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.max(progressPct, 0.8)}%` }}
                   transition={{ duration: 1.2, ease: 'easeOut' }}
-                  className="h-full bg-gradient-to-r from-[#9945FF] via-[#14F195] to-[#00FFA3] rounded-full relative shadow-[0_0_25px_rgba(20,241,149,0.7)]"
+                  className="h-full bg-gradient-to-r from-[#00EC97] via-[#00FFA3] to-[#00E5FF] rounded-full relative shadow-[0_0_25px_rgba(0,236,151,0.7)]"
                 >
                   <div className="absolute inset-0 bg-white/25 animate-pulse" />
                 </motion.div>
@@ -506,9 +526,9 @@ function MintPageContent() {
                   <span className="text-white font-bold text-xs">{maxBig.toLocaleString()}</span>
                 </div>
                 {address && userMintedTotalForCurrentTick > 0 && (
-                  <div className="p-2 rounded-xl bg-[#14F195]/10 border border-[#14F195]/40 shadow-[0_0_15px_rgba(20,241,149,0.2)]">
-                    <span className="block text-[9px] text-[#14F195] font-bold uppercase">Your Minted</span>
-                    <span className="text-[#14F195] font-black text-xs">+{userMintedTotalForCurrentTick.toLocaleString()}</span>
+                  <div className="p-2 rounded-xl bg-[#00EC97]/10 border border-[#00EC97]/40 shadow-[0_0_15px_rgba(0,236,151,0.2)]">
+                    <span className="block text-[9px] text-[#00EC97] font-bold uppercase">Your Minted</span>
+                    <span className="text-[#00EC97] font-black text-xs">+{userMintedTotalForCurrentTick.toLocaleString()}</span>
                   </div>
                 )}
               </div>
@@ -519,7 +539,7 @@ function MintPageContent() {
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <Sliders className="h-4 w-4 text-[#14F195]" />
+                    <Sliders className="h-4 w-4 text-[#00EC97]" />
                     {t('mint_batch_title')}
                   </span>
                   <span className="text-[10px] text-gray-400 block mt-0.5">
@@ -532,20 +552,20 @@ function MintPageContent() {
                     type="button"
                     onClick={() => adjustQuantity(-1)}
                     disabled={quantity <= 1}
-                    className="h-8 w-8 rounded-lg bg-[#182232] border border-[#2a3b54] text-gray-300 hover:text-white hover:border-[#14F195]/50 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    className="h-8 w-8 rounded-lg bg-[#182232] border border-[#2a3b54] text-gray-300 hover:text-white hover:border-[#00EC97]/50 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
 
-                  <span className="text-sm font-black text-[#14F195] bg-[#14F195]/15 border border-[#14F195]/40 px-3.5 py-1 rounded-xl shadow-[0_0_15px_rgba(20,241,149,0.2)] min-w-[70px] text-center">
+                  <span className="text-sm font-black text-[#00EC97] bg-[#00EC97]/15 border border-[#00EC97]/40 px-3.5 py-1 rounded-xl shadow-[0_0_15px_rgba(0,236,151,0.2)] min-w-[70px] text-center">
                     {quantity}x
                   </span>
 
                   <button
                     type="button"
                     onClick={() => adjustQuantity(1)}
-                    disabled={quantity >= 500}
-                    className="h-8 w-8 rounded-lg bg-[#182232] border border-[#2a3b54] text-gray-300 hover:text-white hover:border-[#14F195]/50 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    disabled={quantity >= 1000}
+                    className="h-8 w-8 rounded-lg bg-[#182232] border border-[#2a3b54] text-gray-300 hover:text-white hover:border-[#00EC97]/50 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -557,24 +577,24 @@ function MintPageContent() {
                 <input
                   type="range"
                   min="1"
-                  max="500"
+                  max="1000"
                   value={quantity}
                   onChange={(e) => setQuantity(Number(e.target.value))}
-                  className="w-full h-2.5 bg-[#1c2738] rounded-lg appearance-none cursor-pointer accent-[#14F195]"
+                  className="w-full h-2.5 bg-[#1c2738] rounded-lg appearance-none cursor-pointer accent-[#00EC97]"
                 />
               </div>
 
               {/* Quick Multiplier Presets */}
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1">
-                {[1, 10, 50, 100, 250, 500].map((num) => (
+                {[1, 10, 50, 100, 500, 1000].map((num) => (
                   <button
                     key={num}
                     type="button"
                     onClick={() => setQuantity(num)}
                     className={`py-2 px-1 text-center rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer ${
                       quantity === num
-                        ? 'border-[#14F195] bg-gradient-to-r from-[#9945FF] to-[#14F195] text-white shadow-[0_0_15px_rgba(20,241,149,0.4)]'
-                        : 'border-[#1c2738] bg-[#111722] text-gray-400 hover:text-white hover:border-[#14F195]/40'
+                        ? 'border-[#00EC97] bg-gradient-to-r from-[#00EC97] to-[#00E5FF] text-black shadow-[0_0_15px_rgba(0,236,151,0.4)]'
+                        : 'border-[#1c2738] bg-[#111722] text-gray-400 hover:text-white hover:border-[#00EC97]/40'
                     }`}
                   >
                     {num}x
@@ -598,24 +618,24 @@ function MintPageContent() {
             <div className="p-4 rounded-xl bg-[#06080A] border border-[#1c2738] space-y-2.5 font-mono text-xs">
               <div className="flex items-center justify-between text-gray-300 font-medium">
                 <span>{t('mint_price_label')}:</span>
-                <span className="text-[#00FFA3] font-black text-sm">{totalPriceSol} SOL</span>
+                <span className="text-[#00FFA3] font-black text-sm">{totalPriceNear} NEAR</span>
               </div>
               <div className="flex items-center justify-between text-gray-400 text-[11px]">
                 <span>{t('mint_unit_price')}:</span>
-                <span>{SOLANA_MINT_PRICE_PER_UNIT} SOL / Op ({quantity} batches)</span>
+                <span>{NEAR_MINT_PRICE_PER_UNIT} NEAR / Op ({quantity} batches)</span>
               </div>
               <div className="flex items-center justify-between text-gray-400 text-[11px]">
                 <span>Estimated Network Gas:</span>
-                <span className="text-white font-semibold">&lt; {estimatedGasSol} SOL</span>
+                <span className="text-white font-semibold">&lt; {estimatedGasNear} NEAR</span>
               </div>
               <div className="flex items-center justify-between text-gray-400 text-[11px] pt-2 border-t border-[#1c2738]">
                 <span>{t('mint_treasury_dest')}</span>
-                <span className="text-[#14F195] font-bold font-mono truncate max-w-[220px]">{SOLANA_MINT_TREASURY}</span>
+                <span className="text-[#00EC97] font-bold font-mono truncate max-w-[220px]">{NEAR_MINT_TREASURY}</span>
               </div>
               {isConnected && (
                 <div className="flex items-center justify-between text-gray-400 text-[11px] pt-1">
                   <span>Wallet Balance ({displayAddress}):</span>
-                  <span className="text-white font-bold">{Number(balanceSol || '0').toFixed(3)} SOL</span>
+                  <span className="text-white font-bold">{Number(balanceNear || '0').toFixed(3)} NEAR</span>
                 </div>
               )}
             </div>
@@ -634,7 +654,7 @@ function MintPageContent() {
                 <button
                   type="button"
                   onClick={() => connect()}
-                  className="btn-sol-primary w-full py-4 text-xs font-mono font-black tracking-widest uppercase cursor-pointer flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(20,241,149,0.3)] hover:scale-[1.01] transition-transform"
+                  className="btn-near-primary w-full py-4 text-xs font-mono font-black tracking-widest uppercase cursor-pointer flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(0,236,151,0.3)] hover:scale-[1.01] transition-transform"
                 >
                   <Wallet className="h-4 w-4 text-black" />
                   <span>{t('mint_btn_connect')}</span>
@@ -652,7 +672,7 @@ function MintPageContent() {
                   type="button"
                   onClick={() => handleMint()}
                   disabled={isMinting}
-                  className="btn-sol-primary w-full py-4 text-xs font-mono font-black tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_30px_rgba(20,241,149,0.4)] hover:scale-[1.01] active:scale-[0.99] transition-transform"
+                  className="btn-near-primary w-full py-4 text-xs font-mono font-black tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_30px_rgba(0,236,151,0.4)] hover:scale-[1.01] active:scale-[0.99] transition-transform"
                 >
                   {isMinting ? (
                     <>
@@ -662,7 +682,7 @@ function MintPageContent() {
                   ) : (
                     <>
                       <Zap className="h-4 w-4 text-black" />
-                      <span>{t('mint_btn_inscribe')} ({quantity}x) · {totalPriceSol} SOL</span>
+                      <span>{t('mint_btn_inscribe')} ({quantity}x) · {totalPriceNear} NEAR</span>
                     </>
                   )}
                 </button>
@@ -676,37 +696,37 @@ function MintPageContent() {
                   initial={{ opacity: 0, y: 12, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 12, scale: 0.98 }}
-                  className="p-6 rounded-2xl bg-[#14F195]/15 border border-[#14F195]/50 space-y-4 font-mono text-xs shadow-[0_0_40px_rgba(20,241,149,0.3)] relative overflow-hidden"
+                  className="p-6 rounded-2xl bg-[#00EC97]/15 border border-[#00EC97]/50 space-y-4 font-mono text-xs shadow-[0_0_40px_rgba(0,236,151,0.3)] relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-[#00FFA3] font-bold text-sm">
                       <CheckCircle2 className="w-5 h-5 text-[#00FFA3]" />
                       <span>{t('mint_success_title')}</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full bg-[#14F195]/20 text-[#00FFA3] text-[10px] font-bold">
-                      CONFIRMED (SOLANA)
+                    <span className="px-2 py-0.5 rounded-full bg-[#00EC97]/20 text-[#00FFA3] text-[10px] font-bold">
+                      CONFIRMED (NEAR)
                     </span>
                   </div>
 
                   <p className="text-gray-300 text-xs leading-relaxed">
-                    Successfully inscribed <strong className="text-white font-bold">{lastMintInfo?.totalAmt || totalTokensToReceive} ${lastMintInfo?.tick || cleanTick}</strong> across {lastMintInfo?.count || quantity} transaction memo(s) to your Solana wallet.
+                    Successfully inscribed <strong className="text-white font-bold">{lastMintInfo?.totalAmt || totalTokensToReceive} ${lastMintInfo?.tick || cleanTick}</strong> across {lastMintInfo?.count || quantity} transaction batch(es) to your NEAR account.
                   </p>
 
-                  <div className="p-3 rounded-xl bg-black/70 border border-[#14F195]/30 text-white text-[11px] flex items-center justify-between gap-3">
-                    <span className="truncate font-mono">Signature: {txHash}</span>
+                  <div className="p-3 rounded-xl bg-black/70 border border-[#00EC97]/30 text-white text-[11px] flex items-center justify-between gap-3">
+                    <span className="truncate font-mono">Tx Hash: {txHash}</span>
                     <button
                       type="button"
                       onClick={handleCopyTx}
-                      className="p-1.5 rounded-lg bg-[#111722] hover:bg-[#14F195]/20 text-gray-300 hover:text-[#00FFA3] transition-colors shrink-0 cursor-pointer"
-                      title="Copy transaction signature"
+                      className="p-1.5 rounded-lg bg-[#111722] hover:bg-[#00EC97]/20 text-gray-300 hover:text-[#00FFA3] transition-colors shrink-0 cursor-pointer"
+                      title="Copy transaction hash"
                     >
                       {copiedTx ? <Check className="w-3.5 h-3.5 text-[#00FFA3]" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[#14F195]/20">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[#00EC97]/20">
                     <a
-                      href={`${explorerUrl}/tx/${txHash}`}
+                      href={`${explorerUrl}/txns/${txHash}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[#00FFA3] hover:underline font-bold text-xs"
@@ -746,7 +766,7 @@ function MintPageContent() {
                   <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
                 </div>
                 <span className="font-mono text-xs font-bold text-gray-300 flex items-center gap-1.5 ml-2">
-                  <Terminal className="w-3.5 h-3.5 text-[#14F195]" />
+                  <Terminal className="w-3.5 h-3.5 text-[#00EC97]" />
                   {t('mint_calldata_title')}
                 </span>
               </div>
@@ -763,10 +783,10 @@ function MintPageContent() {
                 <button
                   type="button"
                   onClick={handleCopyPayload}
-                  className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-[#14F195] transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-[#00EC97] transition-colors cursor-pointer"
                   title="Copy calldata"
                 >
-                  {copiedPayload ? <Check className="w-3.5 h-3.5 text-[#14F195]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedPayload ? <Check className="w-3.5 h-3.5 text-[#00EC97]" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
             </div>
@@ -795,7 +815,7 @@ function MintPageContent() {
                       onClick={() => setViewMode(mode)}
                       className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold cursor-pointer transition-all ${
                         viewMode === mode
-                          ? 'bg-[#14F195] text-black shadow-[0_0_10px_rgba(20,241,149,0.3)]'
+                          ? 'bg-[#00EC97] text-black shadow-[0_0_10px_rgba(0,236,151,0.3)]'
                           : 'text-gray-400 hover:text-white bg-[#111722]'
                       }`}
                     >
@@ -811,45 +831,62 @@ function MintPageContent() {
           <div className="bg-[#111722] border border-[#1c2738] rounded-[22px] p-5 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#1c2738] pb-3 font-mono text-xs font-bold text-gray-300">
               <span className="flex items-center gap-2">
-                <History className="w-4 h-4 text-[#14F195]" />
+                <History className="w-4 h-4 text-[#00EC97]" />
                 {t('mint_recent_title')}
               </span>
-              <span className="text-[10px] text-[#14F195] flex items-center gap-1 font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#14F195] animate-ping" />
+              <span className="text-[10px] text-[#00EC97] flex items-center gap-1 font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97] animate-ping" />
                 {t('mint_live_stream')}
               </span>
             </div>
 
             {/* Filter Tabs for Activity */}
-            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#06080A] border border-[#1c2738] text-[11px] font-mono">
+            <div className="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#06080A] border border-[#1c2738] text-[11px] font-mono">
               <button
                 type="button"
                 onClick={() => setStreamFilter('all')}
                 className={`py-1.5 text-center rounded-lg font-bold transition-all cursor-pointer ${
-                  streamFilter === 'all' ? 'bg-[#14F195] text-black shadow-[0_0_10px_rgba(20,241,149,0.3)]' : 'text-gray-400 hover:text-white'
+                  streamFilter === 'all' ? 'bg-[#00EC97] text-black shadow-[0_0_10px_rgba(0,236,151,0.3)]' : 'text-gray-400 hover:text-white'
                 }`}
               >
-                All Tokens
+                All
               </button>
               <button
                 type="button"
-                onClick={() => setStreamFilter('current')}
+                onClick={() => {
+                  setSelectedTick('NERA');
+                  setAmount('1000');
+                  setStreamFilter('current');
+                }}
                 className={`py-1.5 text-center rounded-lg font-bold transition-all cursor-pointer ${
-                  streamFilter === 'current' ? 'bg-[#14F195] text-black shadow-[0_0_10px_rgba(20,241,149,0.3)]' : 'text-gray-400 hover:text-white'
+                  streamFilter === 'current' && cleanTick === 'NERA' ? 'bg-[#00EC97] text-black shadow-[0_0_10px_rgba(0,236,151,0.3)]' : 'text-gray-400 hover:text-white'
                 }`}
               >
-                ${cleanTick}
+                $NERA
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedTick('NINS');
+                  setAmount('2000');
+                  setStreamFilter('current');
+                }}
+                className={`py-1.5 text-center rounded-lg font-bold transition-all cursor-pointer ${
+                  streamFilter === 'current' && cleanTick === 'NINS' ? 'bg-[#00EC97] text-black shadow-[0_0_10px_rgba(0,236,151,0.3)]' : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                $NINS
               </button>
               <button
                 type="button"
                 onClick={() => setStreamFilter('mine')}
                 className={`py-1.5 text-center rounded-lg font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
-                  streamFilter === 'mine' ? 'bg-[#14F195] text-black shadow-[0_0_10px_rgba(20,241,149,0.3)]' : 'text-gray-400 hover:text-white'
+                  streamFilter === 'mine' ? 'bg-[#00EC97] text-black shadow-[0_0_10px_rgba(0,236,151,0.3)]' : 'text-gray-400 hover:text-white'
                 }`}
               >
-                <span>My Mints</span>
+                <span>Mine</span>
                 {userMintTxs.length > 0 && (
-                  <span className={`px-1 rounded-full text-[9px] ${streamFilter === 'mine' ? 'bg-black text-[#14F195]' : 'bg-[#14F195]/20 text-[#14F195]'}`}>
+                  <span className={`px-1 rounded-full text-[9px] ${streamFilter === 'mine' ? 'bg-black text-[#00EC97]' : 'bg-[#00EC97]/20 text-[#00EC97]'}`}>
                     {userMintTxs.length}
                   </span>
                 )}
@@ -857,26 +894,26 @@ function MintPageContent() {
             </div>
 
             {/* 🌟 USER TOTAL MINTED SHOWCASE BOX */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0c1420] via-[#06080a] to-[#121b2a] border border-[#14F195]/40 shadow-[0_0_25px_rgba(20,241,149,0.15)] space-y-3 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-28 h-28 bg-[#14F195]/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0c1420] via-[#06080a] to-[#121b2a] border border-[#00EC97]/40 shadow-[0_0_25px_rgba(0,236,151,0.15)] space-y-3 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-28 h-28 bg-[#00EC97]/10 rounded-full blur-2xl pointer-events-none" />
 
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#14F195] animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-[#00EC97] animate-ping" />
                   <span className="text-xs font-bold text-gray-200 uppercase tracking-wider font-mono flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#14F195]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#00EC97]" />
                     Your Minted Total
                   </span>
                 </div>
                 {address ? (
                   <span className="text-[10px] text-gray-400 font-mono px-2 py-0.5 rounded-md bg-[#111722] border border-[#1c2738]">
-                    {address.slice(0, 4)}...{address.slice(-4)}
+                    {address}
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={openInstallModal}
-                    className="text-[10px] text-[#14F195] hover:underline font-bold font-mono cursor-pointer"
+                    className="text-[10px] text-[#00EC97] hover:underline font-bold font-mono cursor-pointer"
                   >
                     Connect Wallet
                   </button>
@@ -912,7 +949,7 @@ function MintPageContent() {
                         key={tok}
                         className={`px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 ${
                           tok === cleanTick
-                            ? 'bg-[#14F195]/20 text-[#14F195] border border-[#14F195]/40'
+                            ? 'bg-[#00EC97]/20 text-[#00EC97] border border-[#00EC97]/40'
                             : 'bg-[#111722] text-gray-300 border border-[#1c2738]'
                         }`}
                       >
@@ -926,12 +963,12 @@ function MintPageContent() {
 
               <div className="flex items-center justify-between pt-2 border-t border-[#1c2738]/80 text-[10px] font-mono">
                 <span className="text-gray-500 flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-[#14F195]" />
+                  <ShieldCheck className="w-3 h-3 text-[#00EC97]" />
                   <span>100% On-Chain Verified</span>
                 </span>
                 <Link
                   href="/my-inscriptions"
-                  className="text-[#14F195] hover:text-white font-bold flex items-center gap-1 transition-colors"
+                  className="text-[#00EC97] hover:text-white font-bold flex items-center gap-1 transition-colors"
                 >
                   <span>My Portfolio</span>
                   <ExternalLink className="w-3 h-3" />
@@ -949,7 +986,7 @@ function MintPageContent() {
                 filteredTxs.slice(0, 10).map((tx) => (
                   <div
                     key={tx.id + tx.txHash}
-                    className="p-3 rounded-xl bg-[#06080A] border border-[#1c2738] flex items-center justify-between font-mono text-xs hover:border-[#14F195]/40 transition-all group"
+                    className="p-3 rounded-xl bg-[#06080A] border border-[#1c2738] flex items-center justify-between font-mono text-xs hover:border-[#00EC97]/40 transition-all group"
                   >
                     <div className="space-y-0.5 min-w-0">
                       <div className="flex items-center gap-2">
@@ -957,16 +994,16 @@ function MintPageContent() {
                         <span className="text-gray-500 text-[10px]">{formatRelativeTime(tx.timestamp)}</span>
                       </div>
                       <div className="text-gray-400 text-[11px] truncate">
-                        From: <span className="text-gray-300 font-semibold">{tx.from.length > 16 ? `${tx.from.slice(0, 4)}...${tx.from.slice(-4)}` : tx.from}</span>
+                        From: <span className="text-gray-300 font-semibold">{tx.from}</span>
                       </div>
                     </div>
 
                     <a
-                      href={`${explorerUrl}/tx/${tx.txHash}`}
+                      href={`${explorerUrl}/txns/${tx.txHash}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-[#182232] text-gray-400 hover:text-[#00FFA3] hover:bg-[#14F195]/15 transition-all shrink-0 ml-2"
-                      title="View on Solscan"
+                      className="p-2 rounded-lg bg-[#182232] text-gray-400 hover:text-[#00FFA3] hover:bg-[#00EC97]/15 transition-all shrink-0 ml-2"
+                      title="View on NearBlocks"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -979,11 +1016,11 @@ function MintPageContent() {
           {/* 3. FAST PROTOCOL SPECS CARD */}
           <div className="p-5 rounded-[22px] bg-[#111722]/70 border border-[#1c2738] space-y-3 font-mono text-xs">
             <div className="flex items-center gap-2 text-white font-bold">
-              <Info className="w-4 h-4 text-[#14F195]" />
-              <span>SPL-20 PROTOCOL SPECIFICATION</span>
+              <Info className="w-4 h-4 text-[#00EC97]" />
+              <span>NRC-20 PROTOCOL SPECIFICATION</span>
             </div>
             <p className="text-gray-400 text-[11px] leading-relaxed">
-              Inscriptions on Solana are standard UTF-8 JSON payloads stored permanently inside transaction memo instructions. Zero custom smart contract risk, fully non-custodial, with 400ms sub-second finality.
+              Inscriptions on NEAR Protocol are standard UTF-8 JSON payloads stored permanently inside onchain transaction calldata. Zero custom smart contract risk, fully non-custodial, with 400ms sub-second finality.
             </p>
           </div>
 
@@ -997,7 +1034,7 @@ function MintPageContent() {
 
 export default function MintPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-mono text-sm text-[#14F195]">Loading Fomo Mint Terminal...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-mono text-sm text-[#00EC97]">Loading Mint Terminal...</div>}>
       <MintPageContent />
     </Suspense>
   );

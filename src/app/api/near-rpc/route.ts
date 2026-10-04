@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const UPSTREAM_RPC_ENDPOINTS = [
-  'https://solana-rpc.publicnode.com',
-  'https://api.mainnet-beta.solana.com',
+const UPSTREAM_NEAR_RPC_ENDPOINTS = [
+  'https://rpc.mainnet.near.org',
+  'https://free.rpc.fastnear.com',
+  'https://near.lava.build',
+  'https://1rpc.io/near',
 ];
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.text();
 
-    for (const upstream of UPSTREAM_RPC_ENDPOINTS) {
+    for (const upstream of UPSTREAM_NEAR_RPC_ENDPOINTS) {
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 6000);
@@ -38,7 +40,7 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json(
-      { jsonrpc: '2.0', error: { code: -32603, message: 'All Solana RPC endpoints failed' }, id: null },
+      { jsonrpc: '2.0', error: { code: -32603, message: 'All NEAR RPC endpoints failed' }, id: null },
       { status: 502 }
     );
   } catch (err: unknown) {
@@ -51,5 +53,5 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET() {
-  return NextResponse.json({ status: 'ok', network: 'solana-mainnet' });
+  return NextResponse.json({ status: 'ok', network: 'near-mainnet', standard: 'NRC-20' });
 }

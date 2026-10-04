@@ -3,9 +3,8 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useInscriptions } from '@/components/inscriptions-context';
 import { useLanguage } from '@/components/language-context';
-import { useSolanaWallet } from '@/components/noir-wallet-context';
+import { useNearWallet } from '@/components/near-wallet-context';
 import { useSearchParams } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { 
   Send, 
@@ -14,22 +13,22 @@ import {
   AlertCircle, 
   CheckCircle2, 
   Loader2, 
-  Coins,
-  ShieldCheck,
-  ExternalLink,
-  Zap,
-  Check,
-  Copy
+  Coins, 
+  ShieldCheck, 
+  ExternalLink, 
+  Zap, 
+  Check, 
+  Copy 
 } from 'lucide-react';
 
 function TransferPageContent() {
-  const { isConnected, address, connect, sendInscriptionTx } = useSolanaWallet();
-  const explorerUrl = 'https://solscan.io';
+  const { isConnected, address, connect, sendInscriptionTx } = useNearWallet();
+  const explorerUrl = 'https://nearblocks.io';
   const { getBalances, transferToken } = useInscriptions();
   const searchParams = useSearchParams();
   const { t } = useLanguage();
 
-  const [selectedTick, setSelectedTick] = useState('FOMO');
+  const [selectedTick, setSelectedTick] = useState('NERA');
   const [recipient, setRecipient] = useState('');
   const [amount, setAmount] = useState('');
   const [isTransferring, setIsTransferring] = useState(false);
@@ -53,8 +52,8 @@ function TransferPageContent() {
   const cleanTick = selectedTick.toUpperCase().trim().slice(0, 15);
   const userBalance = cleanTick ? BigInt(balances[cleanTick] || '0') : 0n;
 
-  // JSON Inscription Payload in SPL-20 standard
-  const rawPayload = `data:,{"p":"spl-20","op":"transfer","tick":"${cleanTick || 'FOMO'}","amt":"${amount || '0'}"}`;
+  // JSON Inscription Payload in NRC-20 standard
+  const rawPayload = `data:,{"p":"nrc-20","op":"transfer","tick":"${cleanTick || 'NERA'}","amt":"${amount || '0'}"}`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(rawPayload);
@@ -69,14 +68,14 @@ function TransferPageContent() {
       return;
     }
 
-    const cleanRecipient = recipient.trim();
+    const cleanRecipient = recipient.trim().toLowerCase();
     if (!cleanRecipient) {
-      setErrorMessage('Please enter a valid Solana recipient address (Base58 public key).');
+      setErrorMessage('Please enter a valid NEAR recipient account ID (e.g. alice.near).');
       return;
     }
 
-    if (cleanRecipient.length < 32) {
-      setErrorMessage('Please enter a valid Solana Base58 public key (32-44 characters).');
+    if (cleanRecipient.length < 2) {
+      setErrorMessage('Please enter a valid NEAR account ID.');
       return;
     }
 
@@ -97,13 +96,13 @@ function TransferPageContent() {
 
     try {
       const tx = await sendInscriptionTx(rawPayload, cleanRecipient, '0');
-      transferToken(cleanTick, amount, address || '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU', cleanRecipient, tx);
+      transferToken(cleanTick, amount, address || 'alice.near', cleanRecipient, tx);
       setTxHash(tx);
       confetti({
         particleCount: 90,
         spread: 75,
         origin: { y: 0.6 },
-        colors: ['#FF007A', '#9945FF', '#14F195', '#00FFA3'],
+        colors: ['#FF007A', '#00EC97', '#00FFA3', '#00E5FF'],
       });
     } catch (err: unknown) {
       console.error(err);
@@ -118,12 +117,12 @@ function TransferPageContent() {
     <div className="relative min-h-[calc(100vh-80px)] py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto z-10 flex flex-col items-center">
       
       {/* Background radial glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#9945FF]/[0.08] rounded-full blur-[170px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#00EC97]/[0.08] rounded-full blur-[170px] pointer-events-none" />
 
       {/* Header Banner */}
       <div className="text-center space-y-3 mb-10">
         <div className="hud-pill">
-          <Send className="h-3.5 w-3.5 text-[#14F195]" />
+          <Send className="h-3.5 w-3.5 text-[#00EC97]" />
           <span>{t('transfer_badge')}</span>
         </div>
         <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-wide text-[#f3f7fa]">
@@ -138,7 +137,7 @@ function TransferPageContent() {
         
         {/* Main Transfer Form */}
         <div className="lg:col-span-7 bg-[#111722] border border-[#1c2738] rounded-[18px] p-6 sm:p-8 shadow-2xl relative overflow-hidden space-y-6">
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#9945FF] via-[#14F195] to-[#00FFA3]" />
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#00EC97] via-[#00FFA3] to-[#00E5FF]" />
 
           <form onSubmit={handleTransfer} className="space-y-5 font-mono text-xs">
             
@@ -157,11 +156,11 @@ function TransferPageContent() {
                       onClick={() => setSelectedTick(tickName)}
                       className={`px-3.5 py-2 rounded-xl border flex items-center gap-2 cursor-pointer transition-all ${
                         selectedTick === tickName
-                          ? 'border-[#14F195] bg-[#14F195]/20 text-white font-bold'
-                          : 'border-[#1c2738] bg-[#06080A] text-gray-400 hover:text-white hover:border-[#14F195]/40'
+                          ? 'border-[#00EC97] bg-[#00EC97]/20 text-white font-bold'
+                          : 'border-[#1c2738] bg-[#06080A] text-gray-400 hover:text-white hover:border-[#00EC97]/40'
                       }`}
                     >
-                      <Coins className="w-3.5 h-3.5 text-[#14F195]" />
+                      <Coins className="w-3.5 h-3.5 text-[#00EC97]" />
                       <span>${tickName}</span>
                       <span className="text-[10px] text-[#00FFA3]">({balances[tickName]})</span>
                     </button>
@@ -180,7 +179,7 @@ function TransferPageContent() {
                   placeholder={t('transfer_custom_ticker')}
                   value={selectedTick}
                   onChange={(e) => setSelectedTick(e.target.value.toUpperCase())}
-                  className="w-full bg-[#06080A] border border-[#1c2738] rounded-xl px-4 py-3 text-white font-mono uppercase font-bold text-sm focus:outline-none focus:border-[#14F195]"
+                  className="w-full bg-[#06080A] border border-[#1c2738] rounded-xl px-4 py-3 text-white font-mono uppercase font-bold text-sm focus:outline-none focus:border-[#00EC97]"
                 />
               </div>
             </div>
@@ -196,24 +195,23 @@ function TransferPageContent() {
                 placeholder={t('transfer_recipient_placeholder')}
                 value={recipient}
                 onChange={(e) => setRecipient(e.target.value)}
-                className="w-full bg-[#06080A] border border-[#1c2738] rounded-xl px-4 py-3 text-white font-mono text-xs focus:outline-none focus:border-[#14F195]"
+                className="w-full bg-[#06080A] border border-[#1c2738] rounded-xl px-4 py-3 text-white font-mono text-xs focus:outline-none focus:border-[#00EC97]"
               />
             </div>
 
-            {/* Amount */}
+            {/* Transfer Amount */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <label className="font-bold uppercase tracking-wider text-[#f3f7fa]">
+              <div className="flex justify-between">
+                <label className="block font-bold uppercase tracking-wider text-[#f3f7fa]">
                   {t('transfer_amount_label')}
                 </label>
-                {userBalance > 0n && (
-                  <button
-                    type="button"
-                    onClick={() => setAmount(userBalance.toString())}
-                    className="text-[10px] text-[#14F195] hover:underline cursor-pointer"
-                  >
-                    {t('transfer_available')} {userBalance.toString()} (MAX)
-                  </button>
+                {cleanTick && (
+                  <span className="text-gray-400">
+                    {t('transfer_available')}{' '}
+                    <strong className="text-[#00FFA3] cursor-pointer hover:underline" onClick={() => setAmount(userBalance.toString())}>
+                      {userBalance.toString()} ${cleanTick}
+                    </strong>
+                  </span>
                 )}
               </div>
               <input
@@ -222,36 +220,36 @@ function TransferPageContent() {
                 placeholder="1000"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full bg-[#06080A] border border-[#1c2738] rounded-xl px-4 py-3 text-white font-mono text-base focus:outline-none focus:border-[#14F195]"
+                className="w-full bg-[#06080A] border border-[#1c2738] rounded-xl px-4 py-3 text-white font-mono text-base focus:outline-none focus:border-[#00EC97]"
               />
             </div>
 
-            {/* Fee & Gas Info */}
-            <div className="p-3.5 rounded-xl bg-[#06080A] border border-[#1c2738] space-y-1.5 text-[11px]">
-              <div className="flex justify-between text-gray-400">
+            {/* Gas and Fee Breakdown */}
+            <div className="p-4 rounded-xl bg-[#06080A] border border-[#1c2738] space-y-2 text-[#6e84a3]">
+              <div className="flex justify-between">
                 <span>{t('transfer_value_transferred')}</span>
-                <span className="text-[#00FFA3] font-bold">0 SOL</span>
+                <span className="text-white font-bold">{amount || '0'} ${cleanTick}</span>
               </div>
-              <div className="flex justify-between text-gray-400">
+              <div className="flex justify-between text-[11px]">
                 <span>{t('transfer_estimated_gas')}</span>
-                <span className="text-white">&lt; 0.000005 SOL</span>
+                <span className="text-[#00EC97]">&lt; 0.00005 NEAR</span>
               </div>
             </div>
 
-            {/* Error message */}
+            {/* Error Message */}
             {errorMessage && (
-              <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 font-mono text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
-            {/* Submit button */}
+            {/* Submit CTA */}
             {!isConnected ? (
               <button
                 type="button"
                 onClick={() => connect()}
-                className="btn-sol-primary w-full py-4 text-xs font-bold tracking-wider uppercase cursor-pointer"
+                className="btn-near-primary w-full py-4 text-xs font-mono font-bold tracking-wider uppercase cursor-pointer"
               >
                 {t('transfer_btn_connect')}
               </button>
@@ -259,7 +257,7 @@ function TransferPageContent() {
               <button
                 type="submit"
                 disabled={isTransferring}
-                className="btn-sol-primary w-full py-4 text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-near-primary w-full py-4 text-xs font-mono font-bold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isTransferring ? (
                   <>
@@ -267,7 +265,10 @@ function TransferPageContent() {
                     <span>{t('transfer_broadcasting')}</span>
                   </>
                 ) : (
-                  <span>{t('transfer_btn_submit')}</span>
+                  <>
+                    <Send className="w-4 h-4 text-black" />
+                    <span>{t('transfer_btn_submit')}</span>
+                  </>
                 )}
               </button>
             )}
@@ -275,83 +276,83 @@ function TransferPageContent() {
 
           {/* Success Banner */}
           {txHash && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="p-4 rounded-xl bg-[#14F195]/10 border border-[#14F195]/30 space-y-3 font-mono text-xs"
-            >
+            <div className="p-5 rounded-xl bg-[#00EC97]/10 border border-[#00EC97]/40 space-y-3 font-mono text-xs">
               <div className="flex items-center gap-2 text-[#00FFA3] font-bold">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{t('transfer_success')}</span>
               </div>
-              <p className="text-gray-300">
+              <p className="text-gray-300 text-xs">
                 {t('transfer_success_desc')}
               </p>
-              <div className="text-gray-400 truncate">
-                Signature: <span className="text-white">{txHash}</span>
-              </div>
-              <div className="pt-2 border-t border-[#14F195]/20">
+              <div className="p-3 rounded-lg bg-[#06080A] border border-[#1c2738] text-white flex items-center justify-between gap-2">
+                <span className="truncate">Tx: {txHash}</span>
                 <a
-                  href={`${explorerUrl}/tx/${txHash}`}
+                  href={`${explorerUrl}/txns/${txHash}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#00FFA3] hover:underline flex items-center gap-1 font-bold"
+                  className="p-1 rounded bg-[#111722] hover:bg-[#1c2738] text-gray-300 hover:text-[#00FFA3] transition-colors shrink-0"
                 >
-                  <span>{t('transfer_view_explorer')}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </motion.div>
+            </div>
           )}
 
         </div>
 
         {/* Live Payload Preview */}
-        <div className="lg:col-span-5 bg-[#06080a] border border-[#2a3b54] rounded-[18px] overflow-hidden shadow-2xl">
-          <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#2a3b54] bg-[#0d1117]">
-            <span className="font-mono text-xs font-semibold text-[#b5c4d6] flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-[#14F195]" />
-              <span>SPL-20 MEMO PAYLOAD</span>
-            </span>
-            <button
-              onClick={handleCopy}
-              className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-[#14F195] transition-colors cursor-pointer"
-              title="Copy calldata"
-            >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#14F195]" /> : <Copy className="w-3.5 h-3.5" />}
-            </button>
-          </div>
+        <div className="lg:col-span-5 space-y-6">
+          <div className="bg-[#111722] border border-[#1c2738] rounded-[18px] p-6 shadow-2xl space-y-4 font-mono">
+            <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
+              <div className="flex items-center gap-2">
+                <Terminal className="w-4 h-4 text-[#00EC97]" />
+                <span className="text-xs font-bold text-[#f3f7fa]">TRANSFER CALLDATA</span>
+              </div>
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#00EC97]/15 text-[#00EC97]">
+                NRC-20 SPEC
+              </span>
+            </div>
 
-          <div className="p-5 font-mono text-xs space-y-4">
-            <pre className="p-3.5 rounded-xl bg-[#0a0f16] border border-[#1c2738] text-[#00FFA3] overflow-x-auto whitespace-pre-wrap leading-relaxed">
-              {rawPayload}
-            </pre>
+            <div className="relative group">
+              <pre className="p-4 rounded-xl bg-[#06080A] border border-[#1c2738] text-xs text-[#00FFA3] overflow-x-auto whitespace-pre-wrap">
+                {rawPayload}
+              </pre>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-[#111722] border border-[#1c2738] hover:border-[#00EC97] text-gray-400 hover:text-white transition-all cursor-pointer"
+                title="Copy calldata"
+              >
+                {copied ? <Check className="w-3.5 h-3.5 text-[#00EC97]" /> : <Copy className="w-3.5 h-3.5" />}
+              </button>
+            </div>
 
-            <div className="space-y-2 pt-2 border-t border-[#1c2738] text-[11px]">
+            <div className="space-y-2 pt-2 text-xs text-[#6e84a3]">
               <div className="flex justify-between">
-                <span className="text-[#6e84a3]">Encoding:</span>
-                <span className="text-[#14F195] font-bold">Standard UTF-8 Memo Calldata</span>
+                <span>Protocol:</span>
+                <span className="text-white font-bold">NRC-20 Calldata</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6e84a3]">Network:</span>
-                <span className="text-white">Solana Mainnet-Beta</span>
+                <span>Network:</span>
+                <span className="text-[#00EC97] font-bold">NEAR Protocol Mainnet</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6e84a3]">Custody Risk:</span>
-                <span className="text-[#00FFA3] font-bold">0% (Zero Smart Contract)</span>
+                <span>Execution:</span>
+                <span className="text-[#00FFA3] font-bold">Atomic L1 Direct Send</span>
               </div>
             </div>
           </div>
         </div>
 
       </div>
+
     </div>
   );
 }
 
 export default function TransferPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-mono text-sm text-[#14F195]">Loading Transfer Terminal...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-mono text-sm text-[#00EC97]">Loading Transfer Terminal...</div>}>
       <TransferPageContent />
     </Suspense>
   );
