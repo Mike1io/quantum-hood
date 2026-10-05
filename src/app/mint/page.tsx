@@ -1032,15 +1032,6 @@ function MintPageContent() {
                               <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97] animate-pulse" />
                               {formatRelativeTime(tx.timestamp)}
                             </span>
-                            <a
-                              href={`${explorerUrl}/txns/${tx.txHash}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-1 rounded-lg bg-[#111722] border border-[#1c2738] text-gray-400 hover:text-black hover:bg-[#00EC97] hover:border-[#00EC97] hover:shadow-[0_0_10px_rgba(0,236,151,0.4)] transition-all flex items-center justify-center cursor-pointer"
-                              title="View Inscription on NearBlocks Explorer"
-                            >
-                              <ExternalLink className="w-3 h-3" />
-                            </a>
                           </div>
                         </div>
 
