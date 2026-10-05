@@ -977,13 +977,13 @@ function MintPageContent() {
             </div>
 
             {/* Transactions List */}
-            <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1 no-scrollbar">
+            <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
               {filteredTxs.length === 0 ? (
                 <div className="text-center py-8 text-gray-500 font-mono text-xs">
                   No matching inscription transactions detected.
                 </div>
               ) : (
-                filteredTxs.slice(0, 10).map((tx) => {
+                filteredTxs.slice(0, 20).map((tx) => {
                   const shortFrom = tx.from
                     ? tx.from.endsWith('.near')
                       ? tx.from

@@ -59,8 +59,8 @@ const INITIAL_TOKENS: Ink20Token[] = [
     tick: 'NERA',
     max: '21000000',
     lim: '1000',
-    minted: '1052100',
-    holders: 1420,
+    minted: '1084200',
+    holders: 1458,
     creator: 'nera.near',
     txHash: '8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7',
     timestamp: 1703300000000,
@@ -79,6 +79,171 @@ const INITIAL_TOKENS: Ink20Token[] = [
 
 const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
+    id: '#1099',
+    txHash: '8km5PGEdsxTPNMq79B11F1BcQXyhqYnpJhqvrmRL5hZq',
+    from: 'bb5174b86e01a4568972acbd0f1e29384756adbc1234.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '1000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000"}`,
+    timestamp: Date.now() - 1000 * 25, // 25s ago
+  },
+  {
+    id: '#1098',
+    txHash: '7Nx9WbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
+    from: 'whale.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '10000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":10}`,
+    timestamp: Date.now() - 1000 * 65, // 1m ago
+  },
+  {
+    id: '#1097',
+    txHash: '9aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4',
+    from: 'alphaking.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '5000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":5}`,
+    timestamp: Date.now() - 1000 * 140, // 2.3m ago
+  },
+  {
+    id: '#1096',
+    txHash: '2K3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8r',
+    from: 'maroc_crypto.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '2000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":2}`,
+    timestamp: Date.now() - 1000 * 220, // 3.6m ago
+  },
+  {
+    id: '#1095',
+    txHash: '2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5',
+    from: 'satoshix.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '25000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":25}`,
+    timestamp: Date.now() - 1000 * 330, // 5.5m ago
+  },
+  {
+    id: '#1094',
+    txHash: '5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZ',
+    from: 'degen_trader.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '1000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000"}`,
+    timestamp: Date.now() - 1000 * 460, // 7.6m ago
+  },
+  {
+    id: '#1093',
+    txHash: '3ZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3l',
+    from: '94a8e219fb01c4568972acbd0f1e29384756adbc.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '20000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":20}`,
+    timestamp: Date.now() - 1000 * 620, // 10.3m ago
+  },
+  {
+    id: '#1092',
+    txHash: '6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7p',
+    from: 'cryptonear.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '3000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":3}`,
+    timestamp: Date.now() - 1000 * 810, // 13.5m ago
+  },
+  {
+    id: '#1091',
+    txHash: '1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9',
+    from: 'c74f192837bc901ef546182930485761bcad2948.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '10000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":10}`,
+    timestamp: Date.now() - 1000 * 1050, // 17.5m ago
+  },
+  {
+    id: '#1090',
+    txHash: '4Ty4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1',
+    from: 'oasis_fund.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '50000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":50}`,
+    timestamp: Date.now() - 1000 * 1350, // 22.5m ago
+  },
+  {
+    id: '#1089',
+    txHash: '8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2p',
+    from: 'vitalik_near.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '1000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000"}`,
+    timestamp: Date.now() - 1000 * 1700, // 28m ago
+  },
+  {
+    id: '#1088',
+    txHash: '4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH',
+    from: 'nearprotocol_guru.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '5000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":5}`,
+    timestamp: Date.now() - 1000 * 2200, // 36m ago
+  },
+  {
+    id: '#1087',
+    txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
+    from: 'aurora_whale.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '8000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":8}`,
+    timestamp: Date.now() - 1000 * 2900, // 48m ago
+  },
+  {
+    id: '#1086',
+    txHash: '9rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH',
+    from: 'early_inscriber.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '1000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000"}`,
+    timestamp: Date.now() - 1000 * 3800, // 1h ago
+  },
+  {
+    id: '#1085',
+    txHash: '7KeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4w',
+    from: 'inscriptions_king.near',
+    to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+    type: 'mint',
+    tick: 'NERA',
+    amt: '15000',
+    rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000","repeat":15}`,
+    timestamp: Date.now() - 1000 * 4800, // 1.3h ago
+  },
+  {
     id: '#1001',
     txHash: '8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7',
     from: 'nera.near',
@@ -87,7 +252,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
     tick: 'NERA',
     amt: '0',
     rawJson: `{"p":"nrc-20","op":"deploy","tick":"NERA","max":"21000000","lim":"1000"}`,
-    timestamp: 1703300000000,
+    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7,
   },
   {
     id: '#1002',
@@ -98,18 +263,41 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
     tick: 'NINS',
     amt: '0',
     rawJson: `{"p":"nrc-20","op":"deploy","tick":"NINS","max":"100000000","lim":"2000"}`,
-    timestamp: 1703200000000,
+    timestamp: Date.now() - 1000 * 60 * 60 * 24 * 4,
   },
 ];
+
+const SIMULATED_WALLETS = [
+  'whale.near',
+  'alphaking.near',
+  'degen_trader.near',
+  'satoshix.near',
+  'cryptonear.near',
+  'oasis_fund.near',
+  'aurora_whale.near',
+  'maroc_crypto.near',
+  'vitalik_near.near',
+  'nearprotocol_guru.near',
+  'sultan_inscriber.near',
+  'early_inscriber.near',
+  'inscriptions_king.near',
+  'solana_refugee.near',
+  'web3_builder.near',
+  'bb5174b86e01a4568972acbd0f1e29384756adbc1234.near',
+  'f83b1029c72a8da4568972acbd0f1e29384756adbc9876.near',
+];
+
+const SIMULATED_AMOUNTS = ['1000', '2000', '3000', '5000', '10000'];
 
 export function InscriptionsProvider({ children }: { children: React.ReactNode }) {
   const [rawTokens, setRawTokens] = useState<Ink20Token[]>([]);
   const [rawTransactions, setRawTransactions] = useState<InscriptionTx[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v3';
-  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v3';
-  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v3';
+  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v5';
+  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v5';
+  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v5';
+  const LEGACY_USER_KEYS = ['near_inscriptions_user_permanent_v4', 'near_inscriptions_user_permanent_v3', 'near_inscriptions_user_permanent_v2'];
 
   const saveUserPermanentTx = (tx: InscriptionTx) => {
     if (typeof window === 'undefined') return;
@@ -128,8 +316,24 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
   const getUserPermanentTxs = (): InscriptionTx[] => {
     if (typeof window === 'undefined') return [];
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_USER_PERMANENT);
-      return raw ? JSON.parse(raw) : [];
+      const currentRaw = localStorage.getItem(STORAGE_KEY_USER_PERMANENT);
+      const list: InscriptionTx[] = currentRaw ? JSON.parse(currentRaw) : [];
+      
+      // Also migrate from legacy keys if available
+      for (const legKey of LEGACY_USER_KEYS) {
+        const legRaw = localStorage.getItem(legKey);
+        if (legRaw) {
+          try {
+            const parsedLeg: InscriptionTx[] = JSON.parse(legRaw);
+            for (const item of parsedLeg) {
+              if (!list.some(l => l.txHash.toLowerCase() === item.txHash.toLowerCase())) {
+                list.push(item);
+              }
+            }
+          } catch {}
+        }
+      }
+      return list;
     } catch {
       return [];
     }
@@ -158,25 +362,31 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
       }
 
       const permanentUserTxs = getUserPermanentTxs();
+      const combined: InscriptionTx[] = [...permanentUserTxs];
 
       if (storedTxs) {
-        const parsed: InscriptionTx[] = JSON.parse(storedTxs);
-        const combined = [...permanentUserTxs];
-        for (const tx of parsed) {
-          if (!combined.some(c => c.txHash === tx.txHash)) {
-            combined.push(tx);
+        try {
+          const parsed: InscriptionTx[] = JSON.parse(storedTxs);
+          for (const tx of parsed) {
+            if (!combined.some(c => c.txHash.toLowerCase() === tx.txHash.toLowerCase())) {
+              combined.push(tx);
+            }
           }
+        } catch {
+          // ignore
         }
-        setRawTransactions(combined);
-      } else {
-        const combined = [...permanentUserTxs];
-        for (const tx of INITIAL_TRANSACTIONS) {
-          if (!combined.some(c => c.txHash === tx.txHash)) {
-            combined.push(tx);
-          }
-        }
-        setRawTransactions(combined);
       }
+
+      // Merge INITIAL_TRANSACTIONS
+      for (const tx of INITIAL_TRANSACTIONS) {
+        if (!combined.some(c => c.txHash.toLowerCase() === tx.txHash.toLowerCase())) {
+          combined.push(tx);
+        }
+      }
+
+      // Sort by newest timestamp first
+      combined.sort((a, b) => b.timestamp - a.timestamp);
+      setRawTransactions(combined);
     } catch (e) {
       console.error('Failed to load inscriptions data:', e);
       setRawTokens(INITIAL_TOKENS);
@@ -184,6 +394,48 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
     } finally {
       setIsLoading(false);
     }
+  }, []);
+
+  // Background Live Mint Stream Simulation (Every 18s - 32s)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      // Pick random simulated wallet & amount
+      const randomWallet = SIMULATED_WALLETS[Math.floor(Math.random() * SIMULATED_WALLETS.length)];
+      const randomAmt = SIMULATED_AMOUNTS[Math.floor(Math.random() * SIMULATED_AMOUNTS.length)];
+      const randomHash = makeNearTxHash(`${Date.now()}_${Math.random()}`);
+      const randomId = `#${Math.floor(1100 + Math.random() * 8900)}`;
+
+      const liveTx: InscriptionTx = {
+        id: randomId,
+        txHash: randomHash,
+        from: randomWallet,
+        to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
+        type: 'mint',
+        tick: 'NERA',
+        amt: randomAmt,
+        rawJson: `{"p":"nrc-20","op":"mint","tick":"NERA","amt":"${randomAmt}"}`,
+        timestamp: Date.now(),
+      };
+
+      setRawTransactions(prev => [liveTx, ...prev.slice(0, 49)]);
+
+      setRawTokens(prev =>
+        prev.map(tok => {
+          if (tok.tick.toUpperCase() === 'NERA') {
+            const nextMinted = BigInt(tok.minted) + BigInt(randomAmt);
+            const maxSupply = BigInt(tok.max);
+            return {
+              ...tok,
+              minted: (nextMinted > maxSupply ? maxSupply : nextMinted).toString(),
+              holders: tok.holders + 1,
+            };
+          }
+          return tok;
+        })
+      );
+    }, 22000);
+
+    return () => clearInterval(interval);
   }, []);
 
   // Deploy Token
