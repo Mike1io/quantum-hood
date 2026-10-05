@@ -437,37 +437,28 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
 
       let connectedAccountId: string | null = null;
 
-      // 1. Try requestSignIn (standard across OKX, Meteor, Sender, Nightly)
-      if (typeof targetProvider.requestSignIn === 'function') {
-        const res = await targetProvider.requestSignIn({
-          contractId: NEAR_MINT_TREASURY,
-          methodNames: ['inscribe', 'mint', 'transfer'],
-        });
+      // 1. Try connect() or requestSignIn() for Full Access signing
+      if (typeof targetProvider.connect === 'function') {
+        const res = await targetProvider.connect();
+        if (typeof res === 'object' && res?.accountId) {
+          connectedAccountId = res.accountId;
+        }
+      } else if (typeof targetProvider.requestSignIn === 'function') {
+        const res = await targetProvider.requestSignIn();
         if (typeof res === 'object' && res?.accountId) {
           connectedAccountId = res.accountId;
         }
       } 
-      // 2. Try connect()
-      else if (typeof targetProvider.connect === 'function') {
-        const res = await targetProvider.connect({
-          contractId: NEAR_MINT_TREASURY,
-        });
-        if (typeof res === 'object' && res?.accountId) {
-          connectedAccountId = res.accountId;
-        }
-      }
-      // 3. Try requestAccounts()
+      // 2. Try requestAccounts()
       else if (typeof targetProvider.requestAccounts === 'function') {
         const accounts = await targetProvider.requestAccounts();
         if (Array.isArray(accounts) && accounts.length > 0) {
           connectedAccountId = accounts[0];
         }
       }
-      // 4. Try signIn()
+      // 3. Try signIn()
       else if (typeof targetProvider.signIn === 'function') {
-        const res = await targetProvider.signIn({
-          contractId: NEAR_MINT_TREASURY,
-        });
+        const res = await targetProvider.signIn();
         if (typeof res === 'object' && res?.accountId) {
           connectedAccountId = res.accountId;
         }
@@ -564,8 +555,22 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
       ? (BigInt(Math.round(Number(amountNear) * 1e6)) * 10n ** 18n).toString()
       : '0';
 
-    // Action structure for NEAR wallet standard (All NEAR wallets require FunctionCall)
-    const action = {
+    const isImplicitAccount = destinationAccount.length === 64 && !destinationAccount.includes('.');
+
+    // Standard Transfer action to transfer native NEAR funds to the receiver
+    const transferAction = {
+      type: 'Transfer',
+      params: {
+        deposit: depositYocto,
+      },
+      transfer: {
+        deposit: depositYocto,
+      },
+      deposit: depositYocto,
+      amount: depositYocto,
+    };
+
+    const functionCallAction = {
       type: 'FunctionCall',
       params: {
         methodName: 'inscribe',
@@ -580,20 +585,45 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
       deposit: depositYocto,
       attachedDeposit: depositYocto,
     };
-    const actions = [action];
+
+    const actions = isImplicitAccount && BigInt(depositYocto) > 0n ? [transferAction] : [functionCallAction];
 
     try {
       let txRes: any = null;
 
-      // 1. Primary standard: signAndSendTransaction
-      if (typeof activeProvider.signAndSendTransaction === 'function') {
-        txRes = await activeProvider.signAndSendTransaction({
-          receiverId: destinationAccount,
-          actions,
-        });
+      // 1. Direct sendMoney if provider supports it for native transfers
+      if (isImplicitAccount && typeof activeProvider.sendMoney === 'function' && BigInt(depositYocto) > 0n) {
+        try {
+          txRes = await activeProvider.sendMoney({
+            receiverId: destinationAccount,
+            amount: depositYocto,
+          });
+        } catch (sendErr) {
+          console.warn('sendMoney fallback to signAndSendTransaction:', sendErr);
+        }
       }
-      // 2. Multi-tx standard: signAndSendTransactions / requestSignTransactions
-      else if (typeof activeProvider.signAndSendTransactions === 'function') {
+
+      // 2. Primary NEAR standard: signAndSendTransaction
+      if (!txRes && typeof activeProvider.signAndSendTransaction === 'function') {
+        try {
+          txRes = await activeProvider.signAndSendTransaction({
+            receiverId: destinationAccount,
+            actions,
+          });
+        } catch (signErr: any) {
+          const errMsg = signErr instanceof Error ? signErr.message : String(signErr);
+          if (errMsg.includes('FunctionCall') && typeof activeProvider.sendMoney === 'function') {
+            txRes = await activeProvider.sendMoney({
+              receiverId: destinationAccount,
+              amount: depositYocto,
+            });
+          } else {
+            throw signErr;
+          }
+        }
+      }
+      // 3. Multi-tx standard: signAndSendTransactions / requestSignTransactions
+      else if (!txRes && typeof activeProvider.signAndSendTransactions === 'function') {
         txRes = await activeProvider.signAndSendTransactions({
           transactions: [
             {
@@ -603,7 +633,7 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
           ],
         });
       }
-      else if (typeof activeProvider.requestSignTransactions === 'function') {
+      else if (!txRes && typeof activeProvider.requestSignTransactions === 'function') {
         txRes = await activeProvider.requestSignTransactions({
           transactions: [
             {
@@ -611,13 +641,6 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
               actions,
             },
           ],
-        });
-      }
-      // 3. Fallback: sendMoney if transfer
-      else if (typeof activeProvider.sendMoney === 'function' && BigInt(depositYocto) > 0n) {
-        txRes = await activeProvider.sendMoney({
-          receiverId: destinationAccount,
-          amount: depositYocto,
         });
       }
 
