@@ -38,7 +38,7 @@ export default function DeployPage() {
 
   const cleanTick = tick.trim().toUpperCase().slice(0, 8);
   const rawPayload = useMemo(() => {
-    return `data:,{"p":"nrc-20","op":"deploy","tick":"${cleanTick || 'FOMO'}","max":"${maxSupply || '21000000'}","lim":"${limitPerMint || '1000'}"}`;
+    return `data:,{"p":"nrc-20","op":"deploy","tick":"${cleanTick || 'NERA'}","max":"${maxSupply || '21000000'}","lim":"${limitPerMint || '1000'}"}`;
   }, [cleanTick, maxSupply, limitPerMint]);
 
   const handleCopy = () => {
@@ -137,7 +137,7 @@ export default function DeployPage() {
                 maxLength={8}
                 value={tick}
                 onChange={(e) => setTick(e.target.value.toUpperCase())}
-                placeholder="e.g. FOMO, NEAT, NEAR"
+                placeholder="e.g. NERA, NINS, NEAR"
                 className="w-full bg-[#06080A] border border-[#1c2738] rounded-xl px-4 py-3 text-white font-mono uppercase font-bold text-lg focus:outline-none focus:border-[#00EC97]"
               />
               <span className="text-[11px] text-[#6e84a3] font-mono block">

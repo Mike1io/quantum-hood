@@ -19,7 +19,7 @@ import { useLanguage } from './language-context';
 import { LanguageSwitcher } from './language-switcher';
 import { useNearWallet } from './near-wallet-context';
 
-export const FOMO_CA = 'fomo.near';
+export const NERA_CA = 'nera.near';
 
 export function Navbar() {
   const pathname = usePathname();

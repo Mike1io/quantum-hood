@@ -100,7 +100,7 @@ export default function DocsPage() {
                     </p>
                     <div className="p-4 rounded-2xl bg-[#06080A] border border-[#1c2738] font-mono text-xs text-[#00FFA3] space-y-1">
                       <div className="font-bold text-white">{t('docs_example_calldata')}</div>
-                      <div>{`data:,{"p":"nrc-20","op":"mint","tick":"FOMO","amt":"1000"}`}</div>
+                      <div>{`data:,{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000"}`}</div>
                     </div>
                   </div>
                 )}
@@ -116,7 +116,7 @@ export default function DocsPage() {
                     </p>
                     <div className="p-4 rounded-2xl bg-[#06080A] border border-[#1c2738] font-mono text-xs text-[#00FFA3] space-y-1">
                       <div className="font-bold text-white">{t('docs_deploy_schema')}</div>
-                      <div>{`data:,{"p":"nrc-20","op":"deploy","tick":"FOMO","max":"21000000","lim":"1000"}`}</div>
+                      <div>{`data:,{"p":"nrc-20","op":"deploy","tick":"NERA","max":"21000000","lim":"1000"}`}</div>
                     </div>
                   </div>
                 )}
@@ -132,7 +132,7 @@ export default function DocsPage() {
                     </p>
                     <div className="p-4 rounded-2xl bg-[#06080A] border border-[#1c2738] font-mono text-xs text-[#00FFA3] space-y-1">
                       <div className="font-bold text-white">{t('docs_batch_schema')}</div>
-                      <div>{`data:,[{"p":"nrc-20","op":"mint","tick":"FOMO","amt":"1000"},{"p":"nrc-20","op":"mint","tick":"FOMO","amt":"1000"},{"p":"nrc-20","op":"mint","tick":"FOMO","amt":"1000"}]`}</div>
+                      <div>{`data:,[{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000"},{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000"},{"p":"nrc-20","op":"mint","tick":"NERA","amt":"1000"}]`}</div>
                     </div>
                   </div>
                 )}
@@ -148,7 +148,7 @@ export default function DocsPage() {
                     </p>
                     <div className="p-4 rounded-2xl bg-[#06080A] border border-[#1c2738] font-mono text-xs text-[#00FFA3] space-y-1">
                       <div className="font-bold text-white">{t('docs_transfer_schema')}</div>
-                      <div>{`data:,{"p":"nrc-20","op":"transfer","tick":"FOMO","amt":"1000"}`}</div>
+                      <div>{`data:,{"p":"nrc-20","op":"transfer","tick":"NERA","amt":"1000"}`}</div>
                     </div>
                   </div>
                 )}

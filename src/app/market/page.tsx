@@ -23,18 +23,18 @@ function MarketContent() {
   const { address, isConnected } = useNearWallet();
   const { t } = useLanguage();
 
-  // Find Genesis FOMO token stats
-  const fomoToken = tokens.find((tok) => tok.tick.toUpperCase() === 'FOMO') || {
-    tick: 'FOMO',
+  // Find Genesis NERA token stats
+  const neraToken = tokens.find((tok) => tok.tick.toUpperCase() === 'NERA') || {
+    tick: 'NERA',
     max: '21000000',
     lim: '1000',
-    minted: '19141500',
-    holders: 184,
+    minted: '1084200',
+    holders: 1458,
   };
 
-  const mintedBig = BigInt(fomoToken.minted || '19141500');
-  const maxBig = BigInt(fomoToken.max || '21000000');
-  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 91.15;
+  const mintedBig = BigInt(neraToken.minted || '1084200');
+  const maxBig = BigInt(neraToken.max || '21000000');
+  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 5.16;
   const remainingSupply = maxBig > mintedBig ? (maxBig - mintedBig).toLocaleString() : '0';
 
   // Sneak peek tabs
@@ -58,7 +58,7 @@ function MarketContent() {
           </span>
           <span className="text-[#6e84a3]">•</span>
           <span className="text-gray-300">
-            {t('market_telemetry_2')} <strong className="text-white">$FOMO (NRC-20)</strong>
+            {t('market_telemetry_2')} <strong className="text-white">$NERA (NRC-20)</strong>
           </span>
           <span className="text-[#6e84a3]">•</span>
           <span className="text-gray-300">
@@ -118,7 +118,7 @@ function MarketContent() {
               </h2>
             </div>
             <p className="text-xs text-gray-400 font-mono">
-              Genesis Token <span className="text-[#00EC97] font-bold">$FOMO</span> • Target: 100% Mint Completion
+              Genesis Token <span className="text-[#00EC97] font-bold">$NERA</span> • Target: 100% Mint Completion
             </p>
           </div>
 
@@ -131,9 +131,9 @@ function MarketContent() {
         {/* Big Progress Bar */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-gray-400">Current Minted: <strong className="text-white font-bold">{Number(fomoToken.minted || '19141500').toLocaleString()} FOMO</strong></span>
+            <span className="text-gray-400">Current Minted: <strong className="text-white font-bold">{Number(neraToken.minted || '1084200').toLocaleString()} NERA</strong></span>
             <span className="text-[#00EC97] font-bold text-base">{mintProgressPct.toFixed(2)}%</span>
-            <span className="text-gray-400">Total Supply: <strong className="text-white font-bold">{Number(fomoToken.max || '21000000').toLocaleString()} FOMO</strong></span>
+            <span className="text-gray-400">Total Supply: <strong className="text-white font-bold">{Number(neraToken.max || '21000000').toLocaleString()} NERA</strong></span>
           </div>
 
           <div className="relative w-full h-4 bg-black/80 rounded-full overflow-hidden border border-[#1c2738]">
@@ -148,7 +148,7 @@ function MarketContent() {
           </div>
 
           <div className="flex items-center justify-between text-[11px] font-mono text-gray-400 pt-1">
-            <span>Remaining to inscribe: <strong className="text-[#f3f7fa]">{remainingSupply} FOMO</strong></span>
+            <span>Remaining to inscribe: <strong className="text-[#f3f7fa]">{remainingSupply} NERA</strong></span>
             <span className="text-[#00EC97] flex items-center gap-1 font-semibold">
               <Lock className="w-3 h-3 inline" /> {t('market_status_locked')}
             </span>
@@ -264,9 +264,9 @@ function MarketContent() {
                 <tbody className="divide-y divide-[#1c2738]">
                   <tr>
                     <td className="p-3 text-[#00EC97] font-bold">#18492</td>
-                    <td className="p-3 text-white">1,000 $FOMO</td>
+                    <td className="p-3 text-white">1,000 $NERA</td>
                     <td className="p-3 text-[#00FFA3] font-bold">0.85 NEAR</td>
-                    <td className="p-3 text-gray-400">whale.near</td>
+                    <td className="p-3 text-gray-400">alex_miller.near</td>
                     <td className="p-3 text-right">
                       <span className="px-2.5 py-1 rounded bg-[#182232] text-gray-500 text-[10px] font-bold">
                         {t('market_btn_buy')}
@@ -275,9 +275,9 @@ function MarketContent() {
                   </tr>
                   <tr>
                     <td className="p-3 text-[#00EC97] font-bold">#18491</td>
-                    <td className="p-3 text-white">2,000 $FOMO</td>
+                    <td className="p-3 text-white">2,000 $NERA</td>
                     <td className="p-3 text-[#00FFA3] font-bold">1.70 NEAR</td>
-                    <td className="p-3 text-gray-400">cryptoking.near</td>
+                    <td className="p-3 text-gray-400">sarah_k.near</td>
                     <td className="p-3 text-right">
                       <span className="px-2.5 py-1 rounded bg-[#182232] text-gray-500 text-[10px] font-bold">
                         {t('market_btn_buy')}
@@ -298,7 +298,7 @@ function MarketContent() {
               {t('market_escrow_desc')}
             </p>
             <div className="p-4 rounded-xl bg-[#06080A] border border-[#1c2738] text-[#00FFA3] whitespace-pre font-mono text-xs overflow-x-auto">
-              {`// Atomic Swap NRC-20 Payload Schema:\n{\n  "p": "nrc-20",\n  "op": "swap",\n  "tick": "FOMO",\n  "amt": "1000",\n  "seller": "whale.near",\n  "price": "850000000000000000000000" // 0.85 NEAR in yoctoNEAR\n}`}
+              {`// Atomic Swap NRC-20 Payload Schema:\n{\n  "p": "nrc-20",\n  "op": "swap",\n  "tick": "NERA",\n  "amt": "1000",\n  "seller": "alex_miller.near",\n  "price": "850000000000000000000000" // 0.85 NEAR in yoctoNEAR\n}`}
             </div>
           </div>
         )}

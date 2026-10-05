@@ -30,7 +30,7 @@ interface ParsedCalldata {
 }
 
 function parseCalldataInfo(rawJson: string): ParsedCalldata {
-  let tick = 'FOMO';
+  let tick = 'NERA';
   let op = 'mint';
   let batchCount = 1;
   let amtPerOp = '1000';
@@ -43,13 +43,13 @@ function parseCalldataInfo(rawJson: string): ParsedCalldata {
     if (Array.isArray(parsed)) {
       batchCount = parsed.length;
       if (parsed[0]) {
-        tick = parsed[0].tick || 'FOMO';
+        tick = parsed[0].tick || 'NERA';
         op = parsed[0].op || 'mint';
         amtPerOp = parsed[0].amt || '1000';
         totalAmt = Number(amtPerOp) * batchCount;
       }
     } else if (typeof parsed === 'object' && parsed !== null) {
-      tick = parsed.tick || 'FOMO';
+      tick = parsed.tick || 'NERA';
       op = parsed.op || 'mint';
       amtPerOp = parsed.amt || '1000';
       if (parsed.repeat && Number(parsed.repeat) > 1) {
