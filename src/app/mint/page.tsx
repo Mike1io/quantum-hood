@@ -983,32 +983,63 @@ function MintPageContent() {
                   No matching inscription transactions detected.
                 </div>
               ) : (
-                filteredTxs.slice(0, 10).map((tx) => (
-                  <div
-                    key={tx.id + tx.txHash}
-                    className="p-3 rounded-xl bg-[#06080A] border border-[#1c2738] flex items-center justify-between font-mono text-xs hover:border-[#00EC97]/40 transition-all group"
-                  >
-                    <div className="space-y-0.5 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[#00FFA3] font-black">+{Number(tx.amt).toLocaleString()} ${tx.tick}</span>
-                        <span className="text-gray-500 text-[10px]">{formatRelativeTime(tx.timestamp)}</span>
-                      </div>
-                      <div className="text-gray-400 text-[11px] truncate">
-                        From: <span className="text-gray-300 font-semibold">{tx.from}</span>
-                      </div>
-                    </div>
+                filteredTxs.slice(0, 10).map((tx) => {
+                  const shortFrom = tx.from
+                    ? tx.from.endsWith('.near')
+                      ? tx.from
+                      : tx.from.length > 14
+                      ? `${tx.from.slice(0, 8)}...${tx.from.slice(-6)}`
+                      : tx.from
+                    : 'anonymous.near';
 
-                    <a
-                      href={`${explorerUrl}/txns/${tx.txHash}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-[#182232] text-gray-400 hover:text-[#00FFA3] hover:bg-[#00EC97]/15 transition-all shrink-0 ml-2"
-                      title="View on NearBlocks"
+                  return (
+                    <motion.div
+                      key={tx.id + tx.txHash}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="relative p-3.5 rounded-2xl bg-gradient-to-r from-[#0d1420] via-[#090d14] to-[#06080A] border border-[#1c2738] hover:border-[#00EC97]/50 shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-all group overflow-hidden"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                ))
+                      {/* Left glowing neon accent line */}
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#00EC97] to-[#00E5FF] opacity-70 group-hover:opacity-100 transition-opacity" />
+
+                      <div className="flex items-center justify-between gap-3 pl-2">
+                        
+                        {/* Left: Token Badge & Amount */}
+                        <div className="space-y-1.5 min-w-0 flex-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#00EC97]/15 border border-[#00EC97]/30 text-[#00FFA3] font-mono font-black text-xs shadow-[0_0_10px_rgba(0,236,151,0.2)]">
+                              <Zap className="w-3 h-3 text-[#00EC97] fill-[#00EC97]" />
+                              +{Number(tx.amt).toLocaleString()} ${tx.tick}
+                            </span>
+                            <span className="text-[10px] font-mono text-gray-400 flex items-center gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97] animate-pulse" />
+                              {formatRelativeTime(tx.timestamp)}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-2 text-[11px] font-mono text-gray-400">
+                            <span className="text-gray-500">From:</span>
+                            <span className="text-gray-200 font-semibold truncate bg-[#111722] px-2 py-0.5 rounded-md border border-[#1c2738]/80 text-[10px]">
+                              {shortFrom}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Right: Explorer Link Button */}
+                        <a
+                          href={`${explorerUrl}/txns/${tx.txHash}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2.5 rounded-xl bg-[#111722] border border-[#1c2738] text-gray-400 hover:text-black hover:bg-[#00EC97] hover:border-[#00EC97] hover:shadow-[0_0_15px_rgba(0,236,151,0.4)] transition-all shrink-0 flex items-center justify-center cursor-pointer group-hover:scale-105"
+                          title="View Inscription on NearBlocks Explorer"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+
+                      </div>
+                    </motion.div>
+                  );
+                })
               )}
             </div>
           </div>
