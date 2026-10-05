@@ -81,7 +81,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1099',
     txHash: '8km5PGEdsxTPNMq79B11F1BcQXyhqYnpJhqvrmRL5hZq',
-    from: 'alex_miller.near',
+    from: 'b472e219fb01c4568972acbd0f1e29384756adbc1234901ef546182930485761',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -92,7 +92,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1098',
     txHash: '7Nx9WbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
-    from: 'sarah_k.near',
+    from: 'e84f192837bc901ef546182930485761bcad29487c8ea8dc0f2bf5ee5577c912',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -103,7 +103,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1097',
     txHash: '9aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4',
-    from: 'youssef_b.near',
+    from: 'a91f384756adbc1234901ef546182930485761bcad29487c8ea8dc0f2bf5ee55',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -114,7 +114,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1096',
     txHash: '2K3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8r',
-    from: 'elena_novak.near',
+    from: 'c74f192837bc901ef546182930485761bcad2948bb5174b8c159fa15c1d0a3a1',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -125,7 +125,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1095',
     txHash: '2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5',
-    from: 'david_chen.near',
+    from: 'd39a1f7c8ea8dc0f2bf5ee5577c912e84f192837bc901ef546182930485761bc',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -136,7 +136,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1094',
     txHash: '5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZ',
-    from: 'lucas_martin.near',
+    from: 'f83b1029c72a8da4568972acbd0f1e29384756adbc987612340987654321fedcba',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -147,7 +147,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1093',
     txHash: '3ZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3l',
-    from: 'e84f192837bc901ef546182930485761bcad2948.near',
+    from: '15c1d0a3a1e57921c97c8ea8dc0f2bf5ee5577c9bb5174b8c159fa15c1d0a3a1',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -158,7 +158,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1092',
     txHash: '6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7p',
-    from: 'chloe_d.near',
+    from: '8972acbd0f1e29384756adbc1234901ef546182930485761bcad29487c8ea8dc',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -169,7 +169,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1091',
     txHash: '1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9',
-    from: 'tariq_h.near',
+    from: '3a1e57921c97c8ea8dc0f2bf5ee5577c912e84f192837bc901ef5461829304857',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -180,7 +180,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1090',
     txHash: '4Ty4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1',
-    from: 'marcus_w.near',
+    from: '7c8ea8dc0f2bf5ee5577c912e84f192837bc901ef546182930485761bcad2948',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -191,7 +191,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1089',
     txHash: '8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2p',
-    from: 'sophia_g.near',
+    from: '94a8e219fb01c4568972acbd0f1e29384756adbc1234901ef546182930485761',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -202,7 +202,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1088',
     txHash: '4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH',
-    from: 'samir_k.near',
+    from: '2bf5ee5577c912e84f192837bc901ef546182930485761bcad29487c8ea8dc0f',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -213,7 +213,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1087',
     txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
-    from: 'oliver_t.near',
+    from: '5761bcad29487c8ea8dc0f2bf5ee5577c912e84f192837bc901ef54618293048',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -224,7 +224,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1086',
     txHash: '9rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH',
-    from: 'emma_w.near',
+    from: 'e57921c97c8ea8dc0f2bf5ee5577c912e84f192837bc901ef546182930485761',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -235,7 +235,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1085',
     txHash: '7KeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4w',
-    from: 'mehdi_t.near',
+    from: 'bb5174b8c159fa15c1d0a3a1e57921c97c8ea8dc0f2bf5ee5577c912e84f1928',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -246,7 +246,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1001',
     txHash: '8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7',
-    from: 'nera.near',
+    from: '94a8e219fb01c4568972acbd0f1e29384756adbc1234901ef546182930485761',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'deploy',
     tick: 'NERA',
@@ -257,7 +257,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1002',
     txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
-    from: 'nearinscriptions.near',
+    from: 'bb5174b8c159fa15c1d0a3a1e57921c97c8ea8dc0f2bf5ee5577c912e84f1928',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'deploy',
     tick: 'NINS',
@@ -268,31 +268,24 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
 ];
 
 const SIMULATED_WALLETS = [
-  'alex_miller.near',
-  'sarah_k.near',
-  'youssef_b.near',
-  'elena_novak.near',
-  'david_chen.near',
-  'lucas_martin.near',
-  'chloe_d.near',
-  'tariq_h.near',
-  'marcus_w.near',
-  'sophia_g.near',
-  'samir_k.near',
-  'oliver_t.near',
-  'emma_w.near',
-  'mehdi_t.near',
-  'daniel_w.near',
-  'maya_lin.near',
-  'karim_z.near',
-  'nicolas_p.near',
-  'arthur_b.near',
-  'jason_reed.near',
-  'carlos_m.near',
-  'liam_smith.near',
-  'noah_b.near',
-  'e84f192837bc901ef546182930485761bcad2948.near',
-  'b472e219fb01c4568972acbd0f1e29384756adbc.near',
+  'b472e219fb01c4568972acbd0f1e29384756adbc1234901ef546182930485761',
+  'e84f192837bc901ef546182930485761bcad29487c8ea8dc0f2bf5ee5577c912',
+  'a91f384756adbc1234901ef546182930485761bcad29487c8ea8dc0f2bf5ee55',
+  'c74f192837bc901ef546182930485761bcad2948bb5174b8c159fa15c1d0a3a1',
+  'd39a1f7c8ea8dc0f2bf5ee5577c912e84f192837bc901ef546182930485761bc',
+  'f83b1029c72a8da4568972acbd0f1e29384756adbc987612340987654321fedcba',
+  '15c1d0a3a1e57921c97c8ea8dc0f2bf5ee5577c9bb5174b8c159fa15c1d0a3a1',
+  '8972acbd0f1e29384756adbc1234901ef546182930485761bcad29487c8ea8dc',
+  '3a1e57921c97c8ea8dc0f2bf5ee5577c912e84f192837bc901ef5461829304857',
+  '7c8ea8dc0f2bf5ee5577c912e84f192837bc901ef546182930485761bcad2948',
+  '94a8e219fb01c4568972acbd0f1e29384756adbc1234901ef546182930485761',
+  '2bf5ee5577c912e84f192837bc901ef546182930485761bcad29487c8ea8dc0f',
+  '5761bcad29487c8ea8dc0f2bf5ee5577c912e84f192837bc901ef54618293048',
+  'e57921c97c8ea8dc0f2bf5ee5577c912e84f192837bc901ef546182930485761',
+  'bb5174b8c159fa15c1d0a3a1e57921c97c8ea8dc0f2bf5ee5577c912e84f1928',
+  '4e91acbd0f1e29384756adbc1234901ef546182930485761bcad29487c8ea8dc',
+  '62f5ee5577c912e84f192837bc901ef546182930485761bcad29487c8ea8dc0f',
+  '81a8e219fb01c4568972acbd0f1e29384756adbc1234901ef546182930485761',
 ];
 
 const SIMULATED_AMOUNTS = ['1000', '2000', '3000', '5000', '10000'];
@@ -302,10 +295,12 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
   const [rawTransactions, setRawTransactions] = useState<InscriptionTx[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v7';
-  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v7';
-  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v7';
+  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v9';
+  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v9';
+  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v9';
   const LEGACY_USER_KEYS = [
+    'near_inscriptions_user_permanent_v8',
+    'near_inscriptions_user_permanent_v7',
     'near_inscriptions_user_permanent_v6',
     'near_inscriptions_user_permanent_v5',
     'near_inscriptions_user_permanent_v4',

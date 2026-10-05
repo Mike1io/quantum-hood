@@ -990,16 +990,10 @@ function MintPageContent() {
                 </div>
               ) : (
                 filteredTxs.slice(0, 20).map((tx) => {
-                  const isNamed = tx.from && tx.from.endsWith('.near');
-                  const shortFrom = tx.from
-                    ? isNamed
-                      ? tx.from
-                      : tx.from.length > 14
-                      ? `${tx.from.slice(0, 6)}...${tx.from.slice(-4)}`
-                      : tx.from
-                    : 'anonymous.near';
-
-                  const initialChar = (shortFrom.charAt(0) || 'N').toUpperCase();
+                  const rawAddr = (tx.from || '').trim();
+                  const shortFrom = rawAddr.length > 16
+                    ? `${rawAddr.slice(0, 8)}...${rawAddr.slice(-6)}`
+                    : rawAddr || '0x0000...0000';
 
                   return (
                     <motion.div
@@ -1013,13 +1007,13 @@ function MintPageContent() {
 
                       <div className="pl-2 space-y-2">
                         
-                        {/* Top Row: User Avatar & Name + Timestamp & Explorer */}
+                        {/* Top Row: Wallet Icon & Address + Timestamp & Explorer */}
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">
-                            <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#00EC97] to-[#00C2FF] text-black font-black text-[9px] flex items-center justify-center font-mono shrink-0 shadow-[0_0_8px_rgba(0,236,151,0.3)]">
-                              {initialChar}
+                            <div className="w-5 h-5 rounded-md bg-[#00EC97]/15 border border-[#00EC97]/30 text-[#00FFA3] flex items-center justify-center font-mono shrink-0 shadow-[0_0_8px_rgba(0,236,151,0.2)]">
+                              <Wallet className="w-3 h-3" />
                             </div>
-                            <span className="font-mono text-xs font-semibold text-gray-200 group-hover:text-white truncate">
+                            <span className="font-mono text-xs font-semibold text-gray-200 group-hover:text-[#00FFA3] transition-colors truncate">
                               {shortFrom}
                             </span>
                             <span className="text-[9px] font-mono px-1.5 py-0.2 bg-[#121b28] text-gray-400 rounded border border-[#1f2d40] shrink-0">
