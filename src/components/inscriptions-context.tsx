@@ -59,8 +59,8 @@ const INITIAL_TOKENS: Ink20Token[] = [
     tick: 'NERA',
     max: '21000000',
     lim: '1000',
-    minted: '9922500',
-    holders: 3280,
+    minted: '10418100',
+    holders: 3410,
     creator: 'nera.near',
     txHash: '8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7',
     timestamp: 1703300000000,
@@ -295,10 +295,11 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
   const [rawTransactions, setRawTransactions] = useState<InscriptionTx[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v39';
-  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v39';
-  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v39';
+  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v40';
+  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v40';
+  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v40';
   const LEGACY_USER_KEYS = [
+    'near_inscriptions_user_permanent_v39',
     'near_inscriptions_user_permanent_v38',
     'near_inscriptions_user_permanent_v37',
     'near_inscriptions_user_permanent_v36',
@@ -401,8 +402,8 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
             const currentMinted = Number(t.minted || '0');
             return {
               ...t,
-              minted: currentMinted < 9922500 ? '9922500' : t.minted,
-              holders: Math.max(t.holders || 0, 3280),
+              minted: currentMinted < 10418100 ? '10418100' : t.minted,
+              holders: Math.max(t.holders || 0, 3410),
             };
           }
           return t;
