@@ -82,8 +82,8 @@ export default function HomePage() {
         tick: 'NERA',
         max: '21000000',
         lim: '1000',
-        minted: '6965700', // 33.17%
-        holders: 2520,
+        minted: '7490700', // 35.67%
+        holders: 2640,
         creator: 'nera.near',
         txHash: '7Nx9WbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7,
@@ -105,7 +105,7 @@ export default function HomePage() {
     return displayTokens.find((tk) => tk.tick.toUpperCase() === heroTokenTick) || displayTokens[0];
   }, [displayTokens, heroTokenTick]);
 
-  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 6965700;
+  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 7490700;
   const heroMax = currentHeroToken ? Number(currentHeroToken.max) : 21000000;
   const heroPct = ((heroMinted / heroMax) * 100).toFixed(2);
   const heroRemaining = heroMax - heroMinted;
