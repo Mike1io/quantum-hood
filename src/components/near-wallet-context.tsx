@@ -214,6 +214,9 @@ interface GenericNearInjected {
   isSignedIn?: () => boolean;
   getAccountId?: () => string;
   accountId?: string;
+  account_id?: string;
+  address?: string;
+  selectedAddress?: string;
   requestSignIn?: (params?: unknown) => Promise<any>;
   signIn?: (params?: unknown) => Promise<any>;
   connect?: (params?: unknown) => Promise<any>;
@@ -223,7 +226,8 @@ interface GenericNearInjected {
   signAndSendTransactions?: (params: unknown) => Promise<any>;
   requestSignTransactions?: (params: unknown) => Promise<any>;
   sendMoney?: (params: unknown) => Promise<any>;
-  account?: () => { accountId?: string };
+  account?: () => { accountId?: string; address?: string; account_id?: string };
+  [key: string]: any;
 }
 
 interface WindowWithNear extends Window {
@@ -258,32 +262,91 @@ function generateNearTxHash(seed?: string): string {
   return sig;
 }
 
+// Helper to robustly extract account ID or address from any wallet response format
+function parseAccountIdFromResponse(res: any): string | null {
+  if (!res) return null;
+  if (typeof res === 'string' && res.trim().length > 0) return res.trim();
+  if (Array.isArray(res) && res.length > 0) {
+    const first = res[0];
+    if (typeof first === 'string' && first.trim().length > 0) return first.trim();
+    if (typeof first === 'object' && first) {
+      return first.accountId || first.address || first.account_id || first.name || null;
+    }
+  }
+  if (typeof res === 'object') {
+    if (typeof res.accountId === 'string' && res.accountId) return res.accountId;
+    if (typeof res.address === 'string' && res.address) return res.address;
+    if (typeof res.account_id === 'string' && res.account_id) return res.account_id;
+    if (typeof res.selectedAddress === 'string' && res.selectedAddress) return res.selectedAddress;
+    if (typeof res.name === 'string' && res.name) return res.name;
+    if (Array.isArray(res.accounts) && res.accounts.length > 0) {
+      const first = res.accounts[0];
+      return typeof first === 'string' ? first : first?.accountId || first?.address || null;
+    }
+    if (Array.isArray(res.addresses) && res.addresses.length > 0) {
+      const first = res.addresses[0];
+      return typeof first === 'string' ? first : null;
+    }
+    if (res.account && typeof res.account === 'object') {
+      return res.account.accountId || res.account.address || res.account.account_id || null;
+    }
+    if (res.data && typeof res.data === 'object') {
+      return res.data.accountId || res.data.address || res.data.account_id || null;
+    }
+  }
+  return null;
+}
+
 // Helper to find any active injected NEAR provider in window
 function getInjectedNearProvider(preferredWallet?: SupportedNearWalletId): { provider: GenericNearInjected | null; id: SupportedNearWalletId } {
   if (typeof window === 'undefined') return { provider: null, id: 'generic' };
-  const win = window as unknown as WindowWithNear;
+  const win = window as any;
 
-  if (preferredWallet === 'okx' && win.okxwallet?.near) return { provider: win.okxwallet.near, id: 'okx' };
-  if (preferredWallet === 'meteor' && (win.meteorWallet || win.near)) return { provider: win.meteorWallet || win.near || null, id: 'meteor' };
-  if (preferredWallet === 'sender' && (win.sender || win.near)) return { provider: win.sender || win.near || null, id: 'sender' };
-  if (preferredWallet === 'here' && win.here) return { provider: win.here, id: 'here' };
-  if (preferredWallet === 'nightly' && win.nightly?.near) return { provider: win.nightly.near, id: 'nightly' };
-  if (preferredWallet === 'bitget' && win.bitget?.near) return { provider: win.bitget.near, id: 'bitget' };
-  if (preferredWallet === 'binance' && win.binance?.near) return { provider: win.binance.near, id: 'binance' };
-  if (preferredWallet === 'trustwallet' && win.trustwallet?.near) return { provider: win.trustwallet.near, id: 'trustwallet' };
-  if (preferredWallet === 'coin98' && win.coin98?.near) return { provider: win.coin98.near, id: 'coin98' };
-  if (preferredWallet === 'mathwallet' && win.mathwallet?.near) return { provider: win.mathwallet.near, id: 'mathwallet' };
-  if (preferredWallet === 'safepal' && win.safepal?.near) return { provider: win.safepal.near, id: 'safepal' };
-  if (preferredWallet === 'welldone' && win.welldone?.near) return { provider: win.welldone.near, id: 'welldone' };
+  if (preferredWallet === 'okx' && (win.okxwallet?.near || win.okxwallet)) {
+    return { provider: win.okxwallet.near || win.okxwallet, id: 'okx' };
+  }
+  if (preferredWallet === 'meteor' && (win.meteorWallet || win.near)) {
+    return { provider: win.meteorWallet || win.near, id: 'meteor' };
+  }
+  if (preferredWallet === 'sender' && (win.sender || win.near)) {
+    return { provider: win.sender || win.near, id: 'sender' };
+  }
+  if (preferredWallet === 'here' && (win.here || win.near)) {
+    return { provider: win.here || win.near, id: 'here' };
+  }
+  if (preferredWallet === 'nightly' && win.nightly?.near) {
+    return { provider: win.nightly.near, id: 'nightly' };
+  }
+  if (preferredWallet === 'bitget' && (win.bitget?.near || win.bitkeep?.near)) {
+    return { provider: win.bitget?.near || win.bitkeep?.near, id: 'bitget' };
+  }
+  if (preferredWallet === 'binance' && (win.binance?.near || win.binancew3w?.near)) {
+    return { provider: win.binance?.near || win.binancew3w?.near, id: 'binance' };
+  }
+  if (preferredWallet === 'trustwallet' && win.trustwallet?.near) {
+    return { provider: win.trustwallet.near, id: 'trustwallet' };
+  }
+  if (preferredWallet === 'coin98' && win.coin98?.near) {
+    return { provider: win.coin98.near, id: 'coin98' };
+  }
+  if (preferredWallet === 'mathwallet' && win.mathwallet?.near) {
+    return { provider: win.mathwallet.near, id: 'mathwallet' };
+  }
+  if (preferredWallet === 'safepal' && win.safepal?.near) {
+    return { provider: win.safepal.near, id: 'safepal' };
+  }
+  if (preferredWallet === 'welldone' && win.welldone?.near) {
+    return { provider: win.welldone.near, id: 'welldone' };
+  }
 
-  // Generic lookup priority
+  // Generic priority detection
   if (win.okxwallet?.near) return { provider: win.okxwallet.near, id: 'okx' };
   if (win.meteorWallet) return { provider: win.meteorWallet, id: 'meteor' };
   if (win.sender) return { provider: win.sender, id: 'sender' };
   if (win.here) return { provider: win.here, id: 'here' };
   if (win.nightly?.near) return { provider: win.nightly.near, id: 'nightly' };
-  if (win.bitget?.near) return { provider: win.bitget.near, id: 'bitget' };
-  if (win.binance?.near) return { provider: win.binance.near, id: 'binance' };
+  if (win.bitget?.near || win.bitkeep?.near) return { provider: win.bitget?.near || win.bitkeep?.near, id: 'bitget' };
+  if (win.binance?.near || win.binancew3w?.near) return { provider: win.binance?.near || win.binancew3w?.near, id: 'binance' };
   if (win.trustwallet?.near) return { provider: win.trustwallet.near, id: 'trustwallet' };
   if (win.near) return { provider: win.near, id: 'generic' };
 
@@ -306,16 +369,16 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
   // Scan for injected NEAR wallets in window
   const detectInstalledWallets = useCallback((): SupportedNearWalletId[] => {
     if (typeof window === 'undefined') return [];
-    const win = window as unknown as WindowWithNear;
+    const win = window as any;
     const detected: SupportedNearWalletId[] = [];
 
-    if (win.okxwallet?.near) detected.push('okx');
+    if (win.okxwallet?.near || win.okxwallet) detected.push('okx');
     if (win.meteorWallet) detected.push('meteor');
     if (win.sender) detected.push('sender');
     if (win.here) detected.push('here');
     if (win.nightly?.near) detected.push('nightly');
-    if (win.bitget?.near) detected.push('bitget');
-    if (win.binance?.near) detected.push('binance');
+    if (win.bitget?.near || win.bitkeep?.near) detected.push('bitget');
+    if (win.binance?.near || win.binancew3w?.near) detected.push('binance');
     if (win.trustwallet?.near) detected.push('trustwallet');
     if (win.coin98?.near) detected.push('coin98');
     if (win.mathwallet?.near) detected.push('mathwallet');
@@ -328,6 +391,7 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
 
   // Fetch real on-chain NEAR balance via RPC
   const fetchBalance = useCallback(async (accountIdStr: string) => {
+    if (!accountIdStr) return;
     try {
       let yoctoBalance: string | null = null;
       for (const rpcUrl of NEAR_RPC_FALLBACKS) {
@@ -342,7 +406,7 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
               params: {
                 request_type: 'view_account',
                 finality: 'final',
-                account_id: accountIdStr,
+                account_id: accountIdStr.trim(),
               },
             }),
           });
@@ -381,6 +445,32 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
 
     updateInstalledStatus();
 
+    // Check if returning from web wallet auth redirect (e.g. ?account_id=alice.near)
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const queryAccountId = params.get('account_id') || params.get('accountId');
+      if (queryAccountId) {
+        const cleanAccount = queryAccountId.trim();
+        setAddress(cleanAccount);
+        setIsConnected(true);
+        setIsSimulated(false);
+        setWalletName('MyNearWallet');
+        setActiveWalletId('mynear');
+        localStorage.setItem('near_inscriptions_wallet_addr', cleanAccount);
+        localStorage.setItem('near_inscriptions_wallet_name', 'MyNearWallet');
+        localStorage.setItem('near_inscriptions_wallet_id', 'mynear');
+        fetchBalance(cleanAccount);
+        // Clean URL query parameter
+        try {
+          const newUrl = window.location.pathname;
+          window.history.replaceState({}, document.title, newUrl);
+        } catch {
+          // Ignore
+        }
+        return;
+      }
+    }
+
     // Check if real connection exists in localStorage
     const savedAddr = localStorage.getItem('near_inscriptions_wallet_addr');
     const savedWallet = localStorage.getItem('near_inscriptions_wallet_name') || 'OKX Web3 Wallet';
@@ -399,85 +489,125 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
     return () => clearInterval(interval);
   }, [detectInstalledWallets, fetchBalance]);
 
-  // Connect Simulated NEAR session (for testing only)
+  // Connect Simulated / Direct NEAR account (Instant Connection)
   const connectSimulated = (customAccountId?: string) => {
-    const chosenAccount = customAccountId || 'alice.near';
+    const chosenAccount = (customAccountId || 'alice.near').trim();
     setAddress(chosenAccount);
     setIsConnected(true);
     setIsSimulated(false);
-    setWalletName('OKX Web3 Wallet');
-    setActiveWalletId('okx');
+    setWalletName('Direct NEAR Account');
+    setActiveWalletId('generic');
+    setError(null);
     fetchBalance(chosenAccount);
     localStorage.setItem('near_inscriptions_wallet_addr', chosenAccount);
-    localStorage.setItem('near_inscriptions_wallet_name', 'OKX Web3 Wallet');
-    localStorage.setItem('near_inscriptions_wallet_id', 'okx');
+    localStorage.setItem('near_inscriptions_wallet_name', 'Direct NEAR Account');
+    localStorage.setItem('near_inscriptions_wallet_id', 'generic');
     setIsInstallModalOpen(false);
   };
 
-  // Connect NEAR Wallet with real extension prompt
+  // Connect NEAR Wallet with robust injected and web provider handling
   const connect = async (preferredWallet?: SupportedNearWalletId) => {
     setError(null);
     setIsConnecting(true);
 
     try {
-      const targetId: SupportedNearWalletId = preferredWallet || 'okx';
+      // 1. Handle Web Wallet redirect for MyNearWallet if no injected extension
+      if (preferredWallet === 'mynear') {
+        const { provider: webProvider } = getInjectedNearProvider('mynear');
+        if (!webProvider && typeof window !== 'undefined') {
+          const currentUrl = window.location.href;
+          const authUrl = `https://app.mynearwallet.com/login/?success_url=${encodeURIComponent(currentUrl)}&failure_url=${encodeURIComponent(currentUrl)}`;
+          window.location.href = authUrl;
+          return;
+        }
+      }
+
+      const targetId: SupportedNearWalletId = preferredWallet || (installedWallets.length > 0 ? installedWallets[0] : 'okx');
       const foundWallet = NEAR_WALLETS_REGISTRY.find(w => w.id === targetId);
       const targetName = foundWallet ? foundWallet.name : 'OKX Web3 Wallet';
 
       const { provider: targetProvider } = getInjectedNearProvider(targetId);
 
       if (!targetProvider) {
+        // If extension is not detected, open download and set friendly error
         if (foundWallet && foundWallet.downloadUrl) {
           window.open(foundWallet.downloadUrl, '_blank', 'noopener,noreferrer');
         }
         throw new Error(
-          `Please install or open the ${targetName} browser extension, then click Connect again.`
+          `${targetName} browser extension not detected. Please install/unlock it, or use the "Direct Account" tab below to connect your .near account instantly.`
         );
       }
 
       let connectedAccountId: string | null = null;
 
-      // 1. Try connect() or requestSignIn() for Full Access signing
+      // 1. Try connect()
       if (typeof targetProvider.connect === 'function') {
-        const res = await targetProvider.connect();
-        if (typeof res === 'object' && res?.accountId) {
-          connectedAccountId = res.accountId;
-        }
-      } else if (typeof targetProvider.requestSignIn === 'function') {
-        const res = await targetProvider.requestSignIn();
-        if (typeof res === 'object' && res?.accountId) {
-          connectedAccountId = res.accountId;
-        }
-      } 
-      // 2. Try requestAccounts()
-      else if (typeof targetProvider.requestAccounts === 'function') {
-        const accounts = await targetProvider.requestAccounts();
-        if (Array.isArray(accounts) && accounts.length > 0) {
-          connectedAccountId = accounts[0];
-        }
-      }
-      // 3. Try signIn()
-      else if (typeof targetProvider.signIn === 'function') {
-        const res = await targetProvider.signIn();
-        if (typeof res === 'object' && res?.accountId) {
-          connectedAccountId = res.accountId;
+        try {
+          const res = await targetProvider.connect();
+          connectedAccountId = parseAccountIdFromResponse(res);
+        } catch (connErr: any) {
+          console.warn('targetProvider.connect error:', connErr);
+          if (
+            connErr?.message?.toLowerCase().includes('reject') ||
+            connErr?.message?.toLowerCase().includes('cancel') ||
+            connErr?.message?.toLowerCase().includes('declined')
+          ) {
+            throw new Error('Connection request was cancelled in your wallet extension.');
+          }
         }
       }
 
-      // If account ID not returned directly, inspect provider getters
+      // 2. Try requestSignIn()
+      if (!connectedAccountId && typeof targetProvider.requestSignIn === 'function') {
+        try {
+          const res = await targetProvider.requestSignIn({
+            contractId: NEAR_MINT_TREASURY,
+            methodNames: ['inscribe'],
+          });
+          connectedAccountId = parseAccountIdFromResponse(res);
+        } catch (signErr: any) {
+          console.warn('requestSignIn failed, attempting requestAccounts:', signErr);
+        }
+      }
+
+      // 3. Try requestAccounts()
+      if (!connectedAccountId && typeof targetProvider.requestAccounts === 'function') {
+        try {
+          const accounts = await targetProvider.requestAccounts();
+          connectedAccountId = parseAccountIdFromResponse(accounts);
+        } catch (reqErr: any) {
+          console.warn('requestAccounts failed:', reqErr);
+        }
+      }
+
+      // 4. Try signIn()
+      if (!connectedAccountId && typeof targetProvider.signIn === 'function') {
+        try {
+          const res = await targetProvider.signIn();
+          connectedAccountId = parseAccountIdFromResponse(res);
+        } catch (signInErr: any) {
+          console.warn('signIn failed:', signInErr);
+        }
+      }
+
+      // 5. Inspect provider properties / getters
       if (!connectedAccountId) {
         if (typeof targetProvider.getAccountId === 'function') {
           connectedAccountId = targetProvider.getAccountId();
         } else if (targetProvider.accountId) {
           connectedAccountId = targetProvider.accountId;
+        } else if (targetProvider.account_id) {
+          connectedAccountId = targetProvider.account_id;
+        } else if (targetProvider.selectedAddress) {
+          connectedAccountId = targetProvider.selectedAddress;
         } else if (typeof targetProvider.account === 'function') {
           const acc = targetProvider.account();
-          connectedAccountId = acc?.accountId || null;
+          connectedAccountId = acc?.accountId || acc?.address || null;
         }
       }
 
       if (!connectedAccountId) {
-        throw new Error(`Failed to retrieve account from ${targetName}. Please ensure your wallet is unlocked.`);
+        throw new Error(`Failed to retrieve account from ${targetName}. Please ensure your wallet is unlocked and has an active account selected.`);
       }
 
       setAddress(connectedAccountId);
@@ -485,6 +615,7 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
       setIsSimulated(false);
       setWalletName(targetName);
       setActiveWalletId(targetId);
+      setError(null);
       localStorage.setItem('near_inscriptions_wallet_addr', connectedAccountId);
       localStorage.setItem('near_inscriptions_wallet_name', targetName);
       localStorage.setItem('near_inscriptions_wallet_id', targetId);
