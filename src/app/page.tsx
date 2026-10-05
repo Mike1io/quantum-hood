@@ -82,8 +82,8 @@ export default function HomePage() {
         tick: 'NERA',
         max: '21000000',
         lim: '1000',
-        minted: '1526700', // 7.27%
-        holders: 1467,
+        minted: '1946700', // 9.27%
+        holders: 1474,
         creator: 'nera.near',
         txHash: '7Nx9WbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7,
@@ -105,7 +105,7 @@ export default function HomePage() {
     return displayTokens.find((tk) => tk.tick.toUpperCase() === heroTokenTick) || displayTokens[0];
   }, [displayTokens, heroTokenTick]);
 
-  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 1526700;
+  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 1946700;
   const heroMax = currentHeroToken ? Number(currentHeroToken.max) : 21000000;
   const heroPct = ((heroMinted / heroMax) * 100).toFixed(2);
   const heroRemaining = heroMax - heroMinted;
@@ -230,7 +230,7 @@ export default function HomePage() {
                   className="btn-near-primary flex items-center gap-3 !py-4 !px-7 text-sm font-mono font-black tracking-wider shadow-[0_0_30px_rgba(0,236,151,0.4)] hover:shadow-[0_0_45px_rgba(0,236,151,0.65)] hover:scale-[1.02] transition-all group"
                 >
                   <Zap className="w-4 h-4 text-black fill-black group-hover:scale-125 transition-transform" />
-                  <span>MINT $NERA (5.01%)</span>
+                  <span>MINT $NERA ({heroPct}%)</span>
                   <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
                 </Link>
 
