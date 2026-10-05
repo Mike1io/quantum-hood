@@ -20,12 +20,15 @@ import { LanguageSwitcher } from './language-switcher';
 import { useNearWallet } from './near-wallet-context';
 
 export const NERA_CA = 'nera.near';
+export const PUMPFUN_CA = 'GNNyGMNgoKTD4nAKxuevWq7skkDmjTHTXegL8RsZpump';
+export const PUMPFUN_URL = 'https://pump.fun/coin/GNNyGMNgoKTD4nAKxuevWq7skkDmjTHTXegL8RsZpump';
 
 export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [caCopied, setCaCopied] = useState(false);
   const { t } = useLanguage();
   const { isConnected, isConnecting, displayAddress, address, balanceNear, disconnect, openInstallModal } = useNearWallet();
   
@@ -51,8 +54,56 @@ export function Navbar() {
     }
   };
 
+  const handleCopyCA = () => {
+    navigator.clipboard.writeText(PUMPFUN_CA);
+    setCaCopied(true);
+    setTimeout(() => setCaCopied(false), 2000);
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#06080a]/90 backdrop-blur-xl border-b border-[#1c2738]">
+    <header className="sticky top-0 z-50 w-full bg-[#06080a]/95 backdrop-blur-xl border-b border-[#1c2738]">
+      
+      {/* GLOBAL PINNED PUMPFUN CA BAR (PINNED ACROSS ALL PAGES) */}
+      <div className="w-full bg-[#090d14] border-b border-[#00EC97]/40 py-2 px-4 shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
+        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 font-mono text-xs">
+          
+          <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+            <span className="px-2 py-0.5 rounded bg-[#00EC97]/20 border border-[#00EC97]/50 text-[#00EC97] font-bold text-[10px] uppercase flex items-center gap-1">
+              <span className="w-2 h-2 rounded-full bg-[#00EC97] animate-ping" />
+              OFFICIAL $NERA CA
+            </span>
+            
+            <div className="flex items-center gap-2 bg-[#030507] border border-[#1c2738] rounded-xl px-2.5 py-0.5 text-gray-200">
+              <span className="text-gray-400 text-[11px] hidden sm:inline">CA:</span>
+              <code className="text-[#00FFA3] font-bold text-xs sm:text-sm tracking-wider select-all">
+                {PUMPFUN_CA}
+              </code>
+              <button
+                type="button"
+                onClick={handleCopyCA}
+                className="ml-1 px-2 py-0.5 rounded-lg bg-[#00EC97]/20 hover:bg-[#00EC97]/35 text-[#00EC97] font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer border border-[#00EC97]/40"
+                title="Copy Contract Address"
+              >
+                {caCopied ? <Check className="w-3 h-3 text-[#00EC97]" /> : <Copy className="w-3 h-3 text-[#00EC97]" />}
+                <span>{caCopied ? 'COPIED!' : 'COPY'}</span>
+              </button>
+            </div>
+          </div>
+
+          <a
+            href={PUMPFUN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-1 rounded-xl bg-gradient-to-r from-[#00EC97] via-[#00FFA3] to-[#00E5FF] hover:scale-105 text-black font-extrabold text-xs flex items-center gap-1.5 shadow-[0_0_15px_rgba(0,236,151,0.35)] transition-all cursor-pointer shrink-0 uppercase tracking-wider"
+          >
+            <Flame className="w-3.5 h-3.5 fill-black text-black animate-bounce" />
+            <span>Trade $NERA on Pumpfun</span>
+            <ExternalLink className="w-3 h-3 text-black" />
+          </a>
+
+        </div>
+      </div>
+
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
         
         {/* Brand */}
