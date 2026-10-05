@@ -91,9 +91,9 @@ export default function HomePage() {
       {
         tick: 'NINS',
         max: '100000000',
-        lim: '2000',
-        minted: '24600000', // 24.6%
-        holders: 356,
+        lim: '5000',
+        minted: '300000', // 0.30%
+        holders: 142,
         creator: 'nearinscriptions.near',
         txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 4,

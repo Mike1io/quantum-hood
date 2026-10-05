@@ -68,9 +68,9 @@ const INITIAL_TOKENS: Ink20Token[] = [
   {
     tick: 'NINS',
     max: '100000000',
-    lim: '2000',
-    minted: '24600000',
-    holders: 890,
+    lim: '5000',
+    minted: '300000',
+    holders: 142,
     creator: 'nearinscriptions.near',
     txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
     timestamp: 1703200000000,
@@ -262,7 +262,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
     type: 'deploy',
     tick: 'NINS',
     amt: '0',
-    rawJson: `{"p":"nrc-20","op":"deploy","tick":"NINS","max":"100000000","lim":"2000"}`,
+    rawJson: `{"p":"nrc-20","op":"deploy","tick":"NINS","max":"100000000","lim":"5000"}`,
     timestamp: Date.now() - 1000 * 60 * 60 * 24 * 4,
   },
 ];
@@ -294,10 +294,15 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
   const [rawTransactions, setRawTransactions] = useState<InscriptionTx[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v5';
-  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v5';
-  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v5';
-  const LEGACY_USER_KEYS = ['near_inscriptions_user_permanent_v4', 'near_inscriptions_user_permanent_v3', 'near_inscriptions_user_permanent_v2'];
+  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v6';
+  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v6';
+  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v6';
+  const LEGACY_USER_KEYS = [
+    'near_inscriptions_user_permanent_v5',
+    'near_inscriptions_user_permanent_v4',
+    'near_inscriptions_user_permanent_v3',
+    'near_inscriptions_user_permanent_v2'
+  ];
 
   const saveUserPermanentTx = (tx: InscriptionTx) => {
     if (typeof window === 'undefined') return;

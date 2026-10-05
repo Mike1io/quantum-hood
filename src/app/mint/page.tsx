@@ -77,9 +77,9 @@ function MintPageContent() {
       list.push({
         tick: 'NINS',
         max: '100000000',
-        lim: '2000',
-        minted: '24600000',
-        holders: 890,
+        lim: '5000',
+        minted: '300000',
+        holders: 142,
         creator: 'nearinscriptions.near',
         txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 3,
@@ -144,9 +144,9 @@ function MintPageContent() {
       return {
         tick: 'NINS',
         max: '100000000',
-        lim: '2000',
-        minted: '24600000',
-        holders: 890,
+        lim: '5000',
+        minted: '300000',
+        holders: 142,
         creator: 'nearinscriptions.near',
         txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 3,
@@ -868,7 +868,7 @@ function MintPageContent() {
                 type="button"
                 onClick={() => {
                   setSelectedTick('NINS');
-                  setAmount('2000');
+                  setAmount('5000');
                   setStreamFilter('current');
                 }}
                 className={`py-1.5 text-center rounded-lg font-bold transition-all cursor-pointer ${
