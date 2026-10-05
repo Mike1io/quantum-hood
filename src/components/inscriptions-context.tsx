@@ -59,8 +59,8 @@ const INITIAL_TOKENS: Ink20Token[] = [
     tick: 'NERA',
     max: '21000000',
     lim: '1000',
-    minted: '19364100',
-    holders: 6298,
+    minted: '19603500',
+    holders: 6307,
     creator: 'nera.near',
     txHash: '8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7',
     timestamp: 1703300000000,
@@ -69,7 +69,7 @@ const INITIAL_TOKENS: Ink20Token[] = [
     tick: 'NINS',
     max: '100000000',
     lim: '5000',
-    minted: '300000',
+    minted: '23770000',
     holders: 142,
     creator: 'nearinscriptions.near',
     txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
@@ -438,8 +438,16 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
             const currentMinted = Number(t.minted || '0');
             return {
               ...t,
-              minted: currentMinted < 19364100 ? '19364100' : t.minted,
-              holders: Math.max(t.holders || 0, 6298),
+              minted: currentMinted < 19603500 ? '19603500' : t.minted,
+              holders: Math.max(t.holders || 0, 6307),
+            };
+          }
+          if (t.tick.toUpperCase() === 'NINS') {
+            const currentMinted = Number(t.minted || '0');
+            return {
+              ...t,
+              minted: currentMinted < 23770000 ? '23770000' : t.minted,
+              holders: Math.max(t.holders || 0, 142),
             };
           }
           return t;

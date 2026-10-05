@@ -82,8 +82,8 @@ export default function HomePage() {
         tick: 'NERA',
         max: '21000000',
         lim: '1000',
-        minted: '19364100', // 92.21%
-        holders: 6298,
+        minted: '19603500', // 93.35%
+        holders: 6307,
         creator: 'nera.near',
         txHash: '7Nx9WbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7,
@@ -92,7 +92,7 @@ export default function HomePage() {
         tick: 'NINS',
         max: '100000000',
         lim: '5000',
-        minted: '300000', // 0.30%
+        minted: '23770000', // 23.77%
         holders: 142,
         creator: 'nearinscriptions.near',
         txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
@@ -105,7 +105,7 @@ export default function HomePage() {
     return displayTokens.find((tk) => tk.tick.toUpperCase() === heroTokenTick) || displayTokens[0];
   }, [displayTokens, heroTokenTick]);
 
-  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 19364100;
+  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 19603500;
   const heroMax = currentHeroToken ? Number(currentHeroToken.max) : 21000000;
   const heroPct = ((heroMinted / heroMax) * 100).toFixed(2);
   const heroRemaining = heroMax - heroMinted;
