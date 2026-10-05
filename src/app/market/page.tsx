@@ -35,13 +35,13 @@ function MarketContent() {
     tick: 'NERA',
     max: '21000000',
     lim: '1000',
-    minted: '4844700',
-    holders: 2045,
+    minted: '5126100',
+    holders: 2130,
   };
 
-  const mintedBig = BigInt(neraToken.minted || '4844700');
+  const mintedBig = BigInt(neraToken.minted || '5126100');
   const maxBig = BigInt(neraToken.max || '21000000');
-  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 23.07;
+  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 24.41;
   const remainingSupply = maxBig > mintedBig ? (maxBig - mintedBig).toLocaleString() : '0';
 
   // Preview tabs
@@ -149,7 +149,7 @@ function MarketContent() {
         {/* Big Progress Bar */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-gray-400">Current Minted: <strong className="text-white font-bold">{Number(neraToken.minted || '4844700').toLocaleString()} NERA</strong></span>
+            <span className="text-gray-400">Current Minted: <strong className="text-white font-bold">{Number(neraToken.minted || '5126100').toLocaleString()} NERA</strong></span>
             <span className="text-[#00EC97] font-bold text-base">{mintProgressPct.toFixed(2)}%</span>
             <span className="text-gray-400">Total Supply: <strong className="text-white font-bold">{Number(neraToken.max || '21000000').toLocaleString()} NERA</strong></span>
           </div>
