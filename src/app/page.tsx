@@ -146,12 +146,12 @@ export default function HomePage() {
 
   // Live Simulated Mempool Stream
   const liveMempool = [
-    { account: '0x8f3...c91.near', op: 'MINT', tick: 'NERA', count: '10x', fee: '0.00004 NEAR', time: '1s ago' },
-    { account: 'whale.near', op: 'MINT', tick: 'NERA', count: '100x', fee: '0.00005 NEAR', time: '3s ago' },
-    { account: 'degen_01.near', op: 'TRANSFER', tick: 'NERA', count: '5,000', fee: '0.00003 NEAR', time: '5s ago' },
-    { account: 'krypton.near', op: 'MINT', tick: 'NINS', count: '50x', fee: '0.00004 NEAR', time: '8s ago' },
-    { account: 'alpha_hub.near', op: 'MINT', tick: 'NERA', count: '500x', fee: '0.00005 NEAR', time: '12s ago' },
-    { account: 'satoshix.near', op: 'DEPLOY', tick: 'NERA', count: '21M', fee: '0.00008 NEAR', time: '15s ago' },
+    { account: 'alex_miller.near', op: 'MINT', tick: 'NERA', count: '10x', fee: '0.00004 NEAR', time: '1s ago' },
+    { account: 'sarah_k.near', op: 'MINT', tick: 'NERA', count: '100x', fee: '0.00005 NEAR', time: '3s ago' },
+    { account: 'youssef_b.near', op: 'TRANSFER', tick: 'NERA', count: '5,000', fee: '0.00003 NEAR', time: '5s ago' },
+    { account: 'david_chen.near', op: 'MINT', tick: 'NINS', count: '50x', fee: '0.00004 NEAR', time: '8s ago' },
+    { account: 'elena_novak.near', op: 'MINT', tick: 'NERA', count: '500x', fee: '0.00005 NEAR', time: '12s ago' },
+    { account: 'lucas_martin.near', op: 'DEPLOY', tick: 'NERA', count: '21M', fee: '0.00008 NEAR', time: '15s ago' },
   ];
 
   return (

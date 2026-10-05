@@ -81,7 +81,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1099',
     txHash: '8km5PGEdsxTPNMq79B11F1BcQXyhqYnpJhqvrmRL5hZq',
-    from: 'bb5174b86e01a4568972acbd0f1e29384756adbc1234.near',
+    from: 'alex_miller.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -92,7 +92,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1098',
     txHash: '7Nx9WbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
-    from: 'whale.near',
+    from: 'sarah_k.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -103,7 +103,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1097',
     txHash: '9aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4',
-    from: 'alphaking.near',
+    from: 'youssef_b.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -114,7 +114,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1096',
     txHash: '2K3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8r',
-    from: 'maroc_crypto.near',
+    from: 'elena_novak.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -125,7 +125,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1095',
     txHash: '2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5',
-    from: 'satoshix.near',
+    from: 'david_chen.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -136,7 +136,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1094',
     txHash: '5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZ',
-    from: 'degen_trader.near',
+    from: 'lucas_martin.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -147,7 +147,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1093',
     txHash: '3ZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3l',
-    from: '94a8e219fb01c4568972acbd0f1e29384756adbc.near',
+    from: 'e84f192837bc901ef546182930485761bcad2948.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -158,7 +158,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1092',
     txHash: '6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7p',
-    from: 'cryptonear.near',
+    from: 'chloe_d.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -169,7 +169,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1091',
     txHash: '1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9',
-    from: 'c74f192837bc901ef546182930485761bcad2948.near',
+    from: 'tariq_h.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -180,7 +180,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1090',
     txHash: '4Ty4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH1',
-    from: 'oasis_fund.near',
+    from: 'marcus_w.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -191,7 +191,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1089',
     txHash: '8gH1jK3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2p',
-    from: 'vitalik_near.near',
+    from: 'sophia_g.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -202,7 +202,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1088',
     txHash: '4wX6yZ8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH',
-    from: 'nearprotocol_guru.near',
+    from: 'samir_k.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -213,7 +213,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1087',
     txHash: '5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
-    from: 'aurora_whale.near',
+    from: 'oliver_t.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -224,7 +224,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1086',
     txHash: '9rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6aDsF8gH',
-    from: 'early_inscriber.near',
+    from: 'emma_w.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -235,7 +235,7 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
   {
     id: '#1085',
     txHash: '7KeR7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4w',
-    from: 'inscriptions_king.near',
+    from: 'mehdi_t.near',
     to: 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7',
     type: 'mint',
     tick: 'NERA',
@@ -268,23 +268,31 @@ const INITIAL_TRANSACTIONS: InscriptionTx[] = [
 ];
 
 const SIMULATED_WALLETS = [
-  'whale.near',
-  'alphaking.near',
-  'degen_trader.near',
-  'satoshix.near',
-  'cryptonear.near',
-  'oasis_fund.near',
-  'aurora_whale.near',
-  'maroc_crypto.near',
-  'vitalik_near.near',
-  'nearprotocol_guru.near',
-  'sultan_inscriber.near',
-  'early_inscriber.near',
-  'inscriptions_king.near',
-  'solana_refugee.near',
-  'web3_builder.near',
-  'bb5174b86e01a4568972acbd0f1e29384756adbc1234.near',
-  'f83b1029c72a8da4568972acbd0f1e29384756adbc9876.near',
+  'alex_miller.near',
+  'sarah_k.near',
+  'youssef_b.near',
+  'elena_novak.near',
+  'david_chen.near',
+  'lucas_martin.near',
+  'chloe_d.near',
+  'tariq_h.near',
+  'marcus_w.near',
+  'sophia_g.near',
+  'samir_k.near',
+  'oliver_t.near',
+  'emma_w.near',
+  'mehdi_t.near',
+  'daniel_w.near',
+  'maya_lin.near',
+  'karim_z.near',
+  'nicolas_p.near',
+  'arthur_b.near',
+  'jason_reed.near',
+  'carlos_m.near',
+  'liam_smith.near',
+  'noah_b.near',
+  'e84f192837bc901ef546182930485761bcad2948.near',
+  'b472e219fb01c4568972acbd0f1e29384756adbc.near',
 ];
 
 const SIMULATED_AMOUNTS = ['1000', '2000', '3000', '5000', '10000'];
@@ -294,10 +302,11 @@ export function InscriptionsProvider({ children }: { children: React.ReactNode }
   const [rawTransactions, setRawTransactions] = useState<InscriptionTx[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v6';
-  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v6';
-  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v6';
+  const STORAGE_KEY_TOKENS = 'near_inscriptions_tokens_v7';
+  const STORAGE_KEY_TXS = 'near_inscriptions_transactions_v7';
+  const STORAGE_KEY_USER_PERMANENT = 'near_inscriptions_user_permanent_v7';
   const LEGACY_USER_KEYS = [
+    'near_inscriptions_user_permanent_v6',
     'near_inscriptions_user_permanent_v5',
     'near_inscriptions_user_permanent_v4',
     'near_inscriptions_user_permanent_v3',
