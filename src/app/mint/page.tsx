@@ -894,55 +894,60 @@ function MintPageContent() {
             </div>
 
             {/* 🌟 USER TOTAL MINTED SHOWCASE BOX */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0c1420] via-[#06080a] to-[#121b2a] border border-[#00EC97]/40 shadow-[0_0_25px_rgba(0,236,151,0.15)] space-y-3 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-28 h-28 bg-[#00EC97]/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="p-4 sm:p-4.5 rounded-2xl bg-gradient-to-b from-[#0e1724] via-[#09101a] to-[#06090e] border border-[#00EC97]/30 shadow-[0_4px_30px_rgba(0,236,151,0.08)] space-y-3.5 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#00EC97]/8 rounded-full blur-2xl pointer-events-none" />
 
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#00EC97] animate-ping" />
-                  <span className="text-xs font-bold text-gray-200 uppercase tracking-wider font-mono flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#00EC97]" />
-                    Your Minted Total
-                  </span>
+              {/* Header line: Title & Wallet Address */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#00EC97]/10 border border-[#00EC97]/25 text-[#00FFA3] font-mono text-[11px] font-bold">
+                  <Sparkles className="w-3.5 h-3.5 text-[#00EC97]" />
+                  <span>YOUR INSCRIBED TOTAL</span>
                 </div>
+
                 {address ? (
-                  <span className="text-[10px] text-gray-400 font-mono px-2 py-0.5 rounded-md bg-[#111722] border border-[#1c2738]">
-                    {address}
-                  </span>
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#111722] border border-[#1c2738] text-[10px] font-mono text-gray-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97] animate-pulse" />
+                    <span>{address.endsWith('.near') ? address : `${address.slice(0, 6)}...${address.slice(-4)}`}</span>
+                  </div>
                 ) : (
                   <button
                     type="button"
                     onClick={openInstallModal}
-                    className="text-[10px] text-[#00EC97] hover:underline font-bold font-mono cursor-pointer"
+                    className="text-[11px] text-[#00EC97] hover:underline font-bold font-mono cursor-pointer flex items-center gap-1"
                   >
-                    Connect Wallet
+                    <Wallet className="w-3 h-3" />
+                    <span>Connect Wallet</span>
                   </button>
                 )}
               </div>
 
-              <div className="flex items-baseline justify-between pt-0.5">
-                <div>
-                  <div className="text-[10px] text-gray-400 uppercase font-mono">Total ${cleanTick} Inscribed by You</div>
-                  <div className="flex items-baseline gap-1.5 mt-0.5">
-                    <span className="text-2xl sm:text-3xl font-black font-mono text-[#00FFA3] tracking-tight drop-shadow-[0_0_12px_rgba(0,255,163,0.5)]">
+              {/* Big Stats Row */}
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#070b10]/90 border border-[#172334]">
+                <div className="space-y-0.5">
+                  <div className="text-[10px] text-gray-400 uppercase font-mono tracking-wider">Total ${cleanTick} Inscribed</div>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl sm:text-3xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r from-[#00FFA3] via-[#00EC97] to-[#38ef7d] tracking-tight drop-shadow-[0_0_12px_rgba(0,255,163,0.35)]">
                       {userMintedTotalForCurrentTick.toLocaleString()}
                     </span>
-                    <span className="text-xs font-bold font-mono text-white">${cleanTick}</span>
+                    <span className="text-xs font-bold font-mono text-[#00EC97] px-1.5 py-0.5 rounded bg-[#00EC97]/10 border border-[#00EC97]/20">
+                      ${cleanTick}
+                    </span>
                   </div>
                 </div>
 
-                <div className="text-right">
-                  <div className="text-[10px] text-gray-400 uppercase font-mono">Recorded Mints</div>
-                  <div className="text-sm sm:text-base font-bold font-mono text-white mt-0.5">
-                    {userMintTxs.filter((tx) => tx.tick.toUpperCase() === cleanTick).length} {userMintTxs.filter((tx) => tx.tick.toUpperCase() === cleanTick).length === 1 ? 'Tx' : 'Txs'}
+                <div className="text-right pl-3 border-l border-[#1a2536] space-y-0.5">
+                  <div className="text-[10px] text-gray-400 uppercase font-mono tracking-wider">Recorded Mints</div>
+                  <div className="text-sm sm:text-base font-bold font-mono text-white flex items-center justify-end gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00EC97]" />
+                    <span>{userMintTxs.filter((tx) => tx.tick.toUpperCase() === cleanTick).length} {userMintTxs.filter((tx) => tx.tick.toUpperCase() === cleanTick).length === 1 ? 'Tx' : 'Txs'}</span>
                   </div>
                 </div>
               </div>
 
               {/* Multi-token holdings if user minted other tokens */}
               {Object.keys(userMintedBreakdown).length > 1 && (
-                <div className="pt-2 border-t border-[#1c2738]/80 space-y-1.5">
-                  <span className="text-[10px] text-gray-400 font-mono block">All Your Inscribed Assets:</span>
+                <div className="pt-2 border-t border-[#1c2738]/60 space-y-1.5">
+                  <span className="text-[10px] text-gray-400 font-mono block">All Inscribed Assets:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {Object.entries(userMintedBreakdown).map(([tok, total]) => (
                       <span
@@ -961,14 +966,15 @@ function MintPageContent() {
                 </div>
               )}
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#1c2738]/80 text-[10px] font-mono">
-                <span className="text-gray-500 flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-[#00EC97]" />
+              {/* Footer Verified & Portfolio link */}
+              <div className="flex items-center justify-between pt-1 border-t border-[#1c2738]/60 text-[10px] font-mono">
+                <span className="text-gray-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#00EC97]" />
                   <span>100% On-Chain Verified</span>
                 </span>
                 <Link
                   href="/my-inscriptions"
-                  className="text-[#00EC97] hover:text-white font-bold flex items-center gap-1 transition-colors"
+                  className="text-[#00EC97] hover:text-white font-bold flex items-center gap-1 transition-colors px-2 py-0.5 rounded bg-[#00EC97]/10 hover:bg-[#00EC97]/20 border border-[#00EC97]/20"
                 >
                   <span>My Portfolio</span>
                   <ExternalLink className="w-3 h-3" />
@@ -977,64 +983,85 @@ function MintPageContent() {
             </div>
 
             {/* Transactions List */}
-            <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+            <div className="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
               {filteredTxs.length === 0 ? (
                 <div className="text-center py-8 text-gray-500 font-mono text-xs">
                   No matching inscription transactions detected.
                 </div>
               ) : (
                 filteredTxs.slice(0, 20).map((tx) => {
+                  const isNamed = tx.from && tx.from.endsWith('.near');
                   const shortFrom = tx.from
-                    ? tx.from.endsWith('.near')
+                    ? isNamed
                       ? tx.from
                       : tx.from.length > 14
-                      ? `${tx.from.slice(0, 8)}...${tx.from.slice(-6)}`
+                      ? `${tx.from.slice(0, 6)}...${tx.from.slice(-4)}`
                       : tx.from
                     : 'anonymous.near';
+
+                  const initialChar = (shortFrom.charAt(0) || 'N').toUpperCase();
 
                   return (
                     <motion.div
                       key={tx.id + tx.txHash}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="relative p-3.5 rounded-2xl bg-gradient-to-r from-[#0d1420] via-[#090d14] to-[#06080A] border border-[#1c2738] hover:border-[#00EC97]/50 shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-all group overflow-hidden"
+                      className="relative p-3 rounded-xl bg-gradient-to-r from-[#0d1420]/95 via-[#080d14]/90 to-[#05080c] border border-[#1b2738] hover:border-[#00EC97]/60 hover:bg-[#101926] shadow-md hover:shadow-[0_4px_18px_rgba(0,236,151,0.12)] transition-all group overflow-hidden"
                     >
                       {/* Left glowing neon accent line */}
-                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#00EC97] to-[#00E5FF] opacity-70 group-hover:opacity-100 transition-opacity" />
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#00FFA3] via-[#00EC97] to-[#00C2FF] opacity-75 group-hover:opacity-100 transition-opacity" />
 
-                      <div className="flex items-center justify-between gap-3 pl-2">
+                      <div className="pl-2 space-y-2">
                         
-                        {/* Left: Token Badge & Amount */}
-                        <div className="space-y-1.5 min-w-0 flex-1">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#00EC97]/15 border border-[#00EC97]/30 text-[#00FFA3] font-mono font-black text-xs shadow-[0_0_10px_rgba(0,236,151,0.2)]">
-                              <Zap className="w-3 h-3 text-[#00EC97] fill-[#00EC97]" />
-                              +{Number(tx.amt).toLocaleString()} ${tx.tick}
+                        {/* Top Row: User Avatar & Name + Timestamp & Explorer */}
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#00EC97] to-[#00C2FF] text-black font-black text-[9px] flex items-center justify-center font-mono shrink-0 shadow-[0_0_8px_rgba(0,236,151,0.3)]">
+                              {initialChar}
+                            </div>
+                            <span className="font-mono text-xs font-semibold text-gray-200 group-hover:text-white truncate">
+                              {shortFrom}
                             </span>
+                            <span className="text-[9px] font-mono px-1.5 py-0.2 bg-[#121b28] text-gray-400 rounded border border-[#1f2d40] shrink-0">
+                              {tx.id || 'Tx'}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
                             <span className="text-[10px] font-mono text-gray-400 flex items-center gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97] animate-pulse" />
                               {formatRelativeTime(tx.timestamp)}
                             </span>
-                          </div>
-
-                          <div className="flex items-center gap-2 text-[11px] font-mono text-gray-400">
-                            <span className="text-gray-500">From:</span>
-                            <span className="text-gray-200 font-semibold truncate bg-[#111722] px-2 py-0.5 rounded-md border border-[#1c2738]/80 text-[10px]">
-                              {shortFrom}
-                            </span>
+                            <a
+                              href={`${explorerUrl}/txns/${tx.txHash}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-1 rounded-lg bg-[#111722] border border-[#1c2738] text-gray-400 hover:text-black hover:bg-[#00EC97] hover:border-[#00EC97] hover:shadow-[0_0_10px_rgba(0,236,151,0.4)] transition-all flex items-center justify-center cursor-pointer"
+                              title="View Inscription on NearBlocks Explorer"
+                            >
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
                           </div>
                         </div>
 
-                        {/* Right: Explorer Link Button */}
-                        <a
-                          href={`${explorerUrl}/txns/${tx.txHash}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-2.5 rounded-xl bg-[#111722] border border-[#1c2738] text-gray-400 hover:text-black hover:bg-[#00EC97] hover:border-[#00EC97] hover:shadow-[0_0_15px_rgba(0,236,151,0.4)] transition-all shrink-0 flex items-center justify-center cursor-pointer group-hover:scale-105"
-                          title="View Inscription on NearBlocks Explorer"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
+                        {/* Bottom Row: Amount Pill + Protocol Tag */}
+                        <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#192433]/70">
+                          <div className="flex items-center gap-1.5">
+                            <Zap className="w-3.5 h-3.5 text-[#00EC97] fill-[#00EC97]" />
+                            <span className="text-xs font-mono font-black text-[#00FFA3] tracking-tight">
+                              +{Number(tx.amt).toLocaleString()} ${tx.tick}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[9px] font-mono uppercase text-[#00EC97] bg-[#00EC97]/10 px-1.5 py-0.5 rounded border border-[#00EC97]/20 font-bold">
+                              NRC-20
+                            </span>
+                            <span className="text-[9px] font-mono text-gray-400 bg-[#0c121b] px-1.5 py-0.5 rounded border border-[#172230]">
+                              NEAR L1
+                            </span>
+                          </div>
+                        </div>
 
                       </div>
                     </motion.div>
