@@ -47,17 +47,6 @@ export default function HomePage() {
   const { t } = useLanguage();
   const { isConnected, openInstallModal, address } = useNearWallet();
 
-  // Official Pumpfun Contract Address & URL
-  const PUMPFUN_CA = 'GNNyGMNgoKTD4nAKxuevWq7skkDmjTHTXegL8RsZpump';
-  const PUMPFUN_URL = 'https://pump.fun/coin/GNNyGMNgoKTD4nAKxuevWq7skkDmjTHTXegL8RsZpump';
-  const [caCopied, setCaCopied] = useState(false);
-
-  const handleCopyCA = () => {
-    navigator.clipboard.writeText(PUMPFUN_CA);
-    setCaCopied(true);
-    setTimeout(() => setCaCopied(false), 2000);
-  };
-
   // Active Hero Tab: 'NERA' (Genesis) or 'NINS' (Ecosystem)
   const [heroTokenTick, setHeroTokenTick] = useState<'NERA' | 'NINS'>('NERA');
   const [heroCopied, setHeroCopied] = useState(false);
@@ -236,17 +225,6 @@ export default function HomePage() {
 
               {/* Action Buttons Hub */}
               <div className="flex flex-wrap items-center gap-4 pt-1">
-                <a
-                  href={PUMPFUN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-[#00EC97] via-[#00FFA3] to-[#00E5FF] hover:scale-105 text-black font-mono font-black text-sm uppercase tracking-wider flex items-center gap-2.5 shadow-[0_0_30px_rgba(0,236,151,0.45)] transition-all cursor-pointer"
-                >
-                  <Flame className="w-4 h-4 fill-black text-black" />
-                  <span>Trade $NERA on Pumpfun</span>
-                  <ExternalLink className="w-4 h-4 text-black" />
-                </a>
-
                 <Link
                   href="/mint?tick=NERA"
                   className="btn-near-primary flex items-center gap-3 !py-4 !px-7 text-sm font-mono font-black tracking-wider shadow-[0_0_30px_rgba(0,236,151,0.4)] hover:shadow-[0_0_45px_rgba(0,236,151,0.65)] hover:scale-[1.02] transition-all group"
