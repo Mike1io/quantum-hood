@@ -265,13 +265,13 @@ function MarketContent() {
     tick: 'NERA',
     max: '21000000',
     lim: '1000',
-    minted: '19603500',
-    holders: 6307,
+    minted: '19905900',
+    holders: 6338,
   };
 
-  const mintedBig = BigInt(neraToken.minted || '19603500');
+  const mintedBig = BigInt(neraToken.minted || '19905900');
   const maxBig = BigInt(neraToken.max || '21000000');
-  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 93.35;
+  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 94.79;
 
   // ═══════════════════════════════════════════════════════════════
   // MARKET SIMULATION STATE & LOCAL STORAGE PERSISTENCE
