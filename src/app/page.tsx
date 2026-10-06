@@ -82,8 +82,8 @@ export default function HomePage() {
         tick: 'NERA',
         max: '21000000',
         lim: '1000',
-        minted: '19905900', // 94.79%
-        holders: 6338,
+        minted: '19994100', // 95.21%
+        holders: 6382,
         creator: 'nera.near',
         txHash: '7Nx9WbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE',
         timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7,
