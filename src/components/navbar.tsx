@@ -83,7 +83,7 @@ export function Navbar() {
             className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[rgba(0,236,151,0.08)] border border-[rgba(0,236,151,0.25)] text-[#00EC97] text-[10px] font-mono font-medium hover:bg-[rgba(0,236,151,0.15)] transition-all"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97] animate-pulse" />
-            <span>{t('nav_powered_by_noir')}</span>
+            <span>{t('nav_powered_by_near')}</span>
             <ExternalLink className="w-2.5 h-2.5 opacity-60" />
           </a>
         </div>

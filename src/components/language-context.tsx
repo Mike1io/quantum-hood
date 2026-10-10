@@ -24,14 +24,14 @@ const translations = {
     nav_airdrop: 'Airdrop',
     nav_wallet: 'Wallet',
     nav_faq: 'FAQ',
-    nav_get_noir: 'Get Wallet',
+    nav_get_near: 'Get Wallet',
     nav_connect_wallet: 'Connect Wallet',
     nav_connecting: 'Connecting...',
-    nav_powered_by_noir: 'POWERED BY NEAR PROTOCOL',
+    nav_powered_by_near: 'POWERED BY NEAR PROTOCOL',
     nav_shielded_address: 'NEAR Account ID',
     nav_portfolio_link: 'My Inscriptions Portfolio',
     nav_disconnect: 'Disconnect Wallet',
-    nav_get_noir_ext: 'Get Meteor / MyNearWallet',
+    nav_get_near_ext: 'Get Meteor / MyNearWallet',
 
     // Hero section
     home_eyebrow: 'LIVE ON NEAR MAINNET · POWERED BY NIGHTSHADE SHARDING',
@@ -45,7 +45,7 @@ const translations = {
     home_hero_lede: 'Near Inscriptions is the ultra-fast launchpad and decentralized marketplace for NEAR-native NRC-20 inscriptions. Deploy custom tokens, mint with sub-second finality and near-zero NEAR gas.',
     home_btn_mint: 'Mint Inscriptions →',
     home_btn_deploy: 'Deploy a token',
-    home_btn_get_noir: 'Connect NEAR Wallet',
+    home_btn_get_near: 'Connect NEAR Wallet',
     home_trust_calldata: '100% On-Chain NRC-20 Calldata',
     home_trust_tps: '100,000+ Sharded TPS Capacity',
     home_trust_safe: 'Zero Smart Contract Exploits',
@@ -415,7 +415,7 @@ const translations = {
 
     // Footer & Common
     footer_copyright: '© 2026 Near Inscriptions Protocol',
-    footer_powered_noir: 'POWERED BY NEAR PROTOCOL',
+    footer_powered_near: 'POWERED BY NEAR PROTOCOL',
     footer_built_mainnet: 'BUILT ON NEAR MAINNET',
     indexer_operational: 'INDEXER 100% OPERATIONAL',
     footer_desc: 'The premier on-chain NRC-20 inscription terminal pioneering zero-contract, UTF-8 calldata records on NEAR Protocol.',
@@ -437,14 +437,14 @@ const translations = {
     nav_airdrop: '空投',
     nav_wallet: '钱包',
     nav_faq: '常见问题',
-    nav_get_noir: '获取钱包',
+    nav_get_near: '获取钱包',
     nav_connect_wallet: '连接钱包',
     nav_connecting: '连接中...',
-    nav_powered_by_noir: '由 NEAR PROTOCOL 提供支持',
+    nav_powered_by_near: '由 NEAR PROTOCOL 提供支持',
     nav_shielded_address: 'NEAR 账户 ID',
     nav_portfolio_link: '我的铭文资产组合',
     nav_disconnect: '断开钱包连接',
-    nav_get_noir_ext: '获取 Meteor / MyNearWallet 钱包',
+    nav_get_near_ext: '获取 Meteor / MyNearWallet 钱包',
 
     // 首页英雄榜
     home_eyebrow: 'NEAR 主网已上线 · 由 NIGHTSHADE 分片架构驱动',
@@ -458,7 +458,7 @@ const translations = {
     home_hero_lede: 'Near Inscriptions 是 NEAR 原生 NRC-20 铭文的高速发射台与去中心化交易市场。部署代币、秒级确认铸造，极低 NEAR Gas 费用。',
     home_btn_mint: '铸造铭文 →',
     home_btn_deploy: '部署代币',
-    home_btn_get_noir: '连接 NEAR 钱包',
+    home_btn_get_near: '连接 NEAR 钱包',
     home_trust_calldata: '100% 链上 NRC-20 Calldata',
     home_trust_tps: '100,000+ 分片 TPS 吞吐量',
     home_trust_safe: '零智能合约漏洞风险',
@@ -828,7 +828,7 @@ const translations = {
 
     // 页脚与通用
     footer_copyright: '© 2026 Near Inscriptions 协议',
-    footer_powered_noir: '由 NEAR PROTOCOL 提供支持',
+    footer_powered_near: '由 NEAR PROTOCOL 提供支持',
     footer_built_mainnet: '构建于 NEAR MAINNET',
     indexer_operational: '索引器 100% 正常运行',
     footer_desc: 'NEAR 网络上领先的 NRC-20 铭文终端，零合约 UTF-8 Calldata 链上记录。',

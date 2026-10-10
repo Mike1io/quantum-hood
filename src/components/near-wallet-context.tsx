@@ -206,7 +206,6 @@ export interface NearWalletContextType {
   error: string | null;
 }
 
-export type NoirWalletContextType = NearWalletContextType;
 
 const NearWalletContext = createContext<NearWalletContextType | undefined>(undefined);
 
@@ -861,8 +860,6 @@ export function NearWalletProvider({ children }: { children: React.ReactNode }) 
   );
 }
 
-export const NoirWalletProvider = NearWalletProvider;
-
 export function useNearWallet(): NearWalletContextType {
   const context = useContext(NearWalletContext);
   if (!context) {
@@ -870,5 +867,3 @@ export function useNearWallet(): NearWalletContextType {
   }
   return context;
 }
-
-export const useNoirWallet = useNearWallet;

@@ -155,7 +155,6 @@ export const nightlyWallet = (): Wallet => ({
 });
 
 export const nearWallet = meteorWallet;
-export const noirWallet = meteorWallet;
 
 const connectors = connectorsForWallets(
   [

@@ -361,5 +361,3 @@ export function NearInstallModal() {
     </AnimatePresence>
   );
 }
-
-export const NoirInstallModal = NearInstallModal;

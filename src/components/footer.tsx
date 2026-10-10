@@ -103,7 +103,7 @@ export function Footer() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#6e84a3] tracking-wider">
           <span>{t('footer_copyright')}</span>
           <div className="flex items-center gap-4">
-            <span className="text-[#00EC97]">{t('footer_powered_noir')}</span>
+            <span className="text-[#00EC97]">{t('footer_powered_near')}</span>
             <span>·</span>
             <span>{t('footer_built_mainnet')}</span>
           </div>
