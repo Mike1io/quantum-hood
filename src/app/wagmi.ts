@@ -40,7 +40,6 @@ export const nearChain = defineChain({
 
 // Backwards compatibility aliases
 export const zcashChain = nearChain;
-export const robinhoodChain = nearChain;
 export const inkChain = nearChain;
 
 // Meteor Wallet RainbowKit connector
