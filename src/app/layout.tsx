@@ -5,7 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { RobinBackground } from "@/components/robin-background";
+import { ParticlesBackground } from "@/components/particles-background";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -70,7 +70,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#06080A] text-white font-sans selection:bg-[#00EC97] selection:text-black">
         <Providers>
-          <RobinBackground />
+          <ParticlesBackground />
           <Navbar />
           <main className="flex-grow flex flex-col relative z-10">
             {children}

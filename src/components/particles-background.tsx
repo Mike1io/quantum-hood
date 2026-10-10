@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 
-export function RobinBackground() {
+export function ParticlesBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
