@@ -1,105 +1,86 @@
-# Near Inscriptions 🚀 (NEAR Protocol)
+# Quantum Hood — First Quantum Protocol Inscription on Robinhood Chain
 
-**The Premier NRC-20 Inscription Terminal & Launchpad on NEAR Protocol**
+**The First Quantum Protocol Inscription (`QRC-20`) Launchpad, Turbo Mint Terminal & Decentralized DEX on Robinhood Chain (Chain ID `4663`)**
 
-Near Inscriptions is a high-speed decentralized launchpad, turbo batch minting engine, and marketplace engineered natively for **NRC-20 (NEAR Protocol Inscriptions)**.
-
----
-
-## ⚡ Why NRC-20 on NEAR Protocol?
-
-- **Blazing Fast Finality**: Instant confirmation with ~400ms single-block times on NEAR Mainnet.
-- **Nightshade Dynamic Sharding**: Scalable throughput exceeding 100,000+ TPS with zero network congestion.
-- **Sub-Cent Gas Fees**: Less than `0.00005 NEAR` (< $0.0003) per inscription operation.
-- **Zero Smart Contract Risk**: Pure cryptographic UTF-8 JSON payloads inscribed directly into NEAR transaction records.
-- **Named Account Architecture**: Native human-readable accounts (`alice.near`, `foundation.near`) with zero hex confusion.
-- **Turbo Batch Minting**: Inscribe up to 500 operations in a single atomic transaction bundle.
-- **Comprehensive NEAR Wallet Support**: Deep integration with all 15+ major NEAR wallets:
-  - **Meteor Wallet** (Browser Extension, Mobile & Web)
-  - **MyNearWallet** (Official Web Wallet)
-  - **HERE Wallet** (Mobile & Telegram HOT Wallet)
-  - **Sender Wallet** (Extension & Mobile)
-  - **Nightly Wallet** (Multi-chain Extension)
-  - **OKX Web3 Wallet** (Multi-chain Extension & Mobile)
-  - **Bitget Wallet** (Web3 Trading Wallet)
-  - **Binance Web3 Wallet** (Self-Custody Mobile Wallet)
-  - **Trust Wallet** (Mobile & Extension)
-  - **Coin98 Super Wallet** (Extension & Mobile)
-  - **MathWallet** (Multi-platform Universal Web3 Wallet)
-  - **NEAR Mobile** (Official Open Source Mobile Wallet)
-  - **Ledger** (Hardware Cold Storage Security)
-  - **SafePal Wallet** (Hardware & Mobile)
-  - **Welldone Wallet** (Universal Developer Extension)
+Quantum Hood brings contract-free, deterministic UTF-8 EVM calldata inscriptions natively to **Robinhood Chain** — powered by Arbitrum Orbit Nitro, Ethereum Blobs DA, and 100ms First-Come, First-Served (FCFS) sequencing.
 
 ---
 
-## 📜 NRC-20 Standard Specifications
+## Why Quantum Hood (QRC-20) on Robinhood Chain?
 
-NEAR Inscriptions follow the decentralized **NRC-20** protocol standard:
+- **100ms FCFS Finality**: Arbitrum Orbit Nitro sequencer confirms blocks in ~100ms with strict First-Come, First-Served ordering (zero MEV priority-fee frontrunning).
+- **Sub-Cent ETH Gas**: Under `0.000005 ETH` (`< $0.005`) per inscription settled onto Ethereum Blobs.
+- **Zero Smart Contract Risk**: Pure UTF-8 JSON commands stored directly inside EVM transaction calldata (`data:,{...}`), eliminating smart contract exploits and infinite approvals.
+- **1,000x Turbo Batch Engine**: Encode up to 1,000 QRC-20 mints inside a single Robinhood Chain transaction.
+- **Robinhood Brand Aesthetic**: Institutional dark obsidian canvas (`#050805` / `#0B0F0B`) accented with Robinhood Signature Green (`#00C805`), Electric Chartreuse (`#C3F53C`), and Robinhood Coral (`#FF5000`).
+- **Full EVM Wallet Compatibility**: Robinhood Wallet, MetaMask, OKX Web3, Rabby, Coinbase Wallet, Rainbow, Bitget, Trust Wallet, Binance Web3, Ledger, and SafePal — with automatic Chain ID `4663` (`0x1237`) addition & switching.
 
-### 1. Deploy NRC-20 Token
+---
+
+## Network Configuration (Robinhood Chain)
+
+- **Network Name**: Robinhood Chain
+- **Chain ID**: `4663` (`0x1237`)
+- **Native Gas Token**: `ETH`
+- **Public RPC**: `https://rpc.mainnet.chain.robinhood.com`
+- **Block Explorer**: `https://robinhoodchain.blockscout.com`
+- **Testnet Chain ID**: `46630` (`0xb626`) · `https://rpc.testnet.chain.robinhood.com`
+
+---
+
+## QRC-20 Protocol Specification
+
+### 1. Deploy QRC-20 Token
 ```json
 {
-  "p": "nrc-20",
+  "p": "qrc-20",
   "op": "deploy",
-  "tick": "NEAT",
-  "max": "42000000",
-  "lim": "100"
+  "tick": "QHOOD",
+  "max": "21000000",
+  "lim": "1000"
 }
 ```
 
-### 2. Mint NRC-20 Token
+### 2. Mint QRC-20 Token (Supports Turbo `repeat` 1–1,000)
 ```json
 {
-  "p": "nrc-20",
+  "p": "qrc-20",
   "op": "mint",
-  "tick": "NEAT",
-  "amt": "100"
+  "tick": "QHOOD",
+  "amt": "1000",
+  "repeat": 10
 }
 ```
 
-### 3. Transfer NRC-20 Token
+### 3. Transfer QRC-20 Token
 ```json
 {
-  "p": "nrc-20",
+  "p": "qrc-20",
   "op": "transfer",
-  "tick": "NEAT",
-  "amt": "100"
+  "tick": "QHOOD",
+  "amt": "1000"
 }
 ```
 
 ---
 
-## 🛠️ Architecture & Tech Stack
+## Getting Started
 
-- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
-- **UI Runtime**: React 19 + TypeScript
-- **Styling**: Tailwind CSS + Obsidian/Emerald Cyberpunk Design System
-- **Animations**: Framer Motion + Canvas Confetti
-- **Icons**: Lucide React
-- **Blockchain**: NEAR Protocol (Mainnet RPC via `https://rpc.mainnet.near.org` & `https://free.rpc.fastnear.com`)
-- **Explorer**: [NearBlocks.io](https://nearblocks.io) & [NEAR Explorer](https://explorer.near.org)
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone & Install Dependencies
 ```bash
-git clone <repository-url>
-cd inscription
 npm install
-```
-
-### 2. Start the Development Server
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser.
+Optionally configure your production EVM treasury address in `.env.local`:
+
+```env
+NEXT_PUBLIC_ROBINHOOD_TREASURY=0xYourTreasuryAddressHere
+```
+
+Open [http://localhost:3000](http://localhost:3000) to launch Quantum Hood.
 
 ---
 
-## 📄 License
+## License
 
-MIT © Near Inscriptions Protocol.
+MIT © 2026 Quantum Hood Protocol.

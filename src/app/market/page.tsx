@@ -1,55 +1,42 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { 
-  ArrowRight, 
-  Zap, 
-  Terminal, 
-  ShieldCheck, 
-  Lock, 
-  Activity, 
+import {
+  ArrowRight,
+  Terminal,
+  ShieldCheck,
+  Activity,
   Wallet,
-  AlertTriangle,
   Coins,
   TrendingUp,
-  Flame,
-  CheckCircle2,
   Sparkles,
-  ArrowUpRight,
   Search,
-  Filter,
-  RefreshCw,
   Plus,
   Tag,
   ShoppingBag,
-  ExternalLink,
   Copy,
   Check,
   X,
   Play,
   Pause,
   Layers,
-  Clock,
-  ArrowDownRight
 } from 'lucide-react';
 import { useInscriptions } from '@/components/inscriptions-context';
-import { useNearWallet, NEAR_MINT_TREASURY } from '@/components/near-wallet-context';
-import { useLanguage } from '@/components/language-context';
-
-// ═══════════════════════════════════════════════════════════════
-// TYPES & INTERFACES
-// ═══════════════════════════════════════════════════════════════
+import {
+  useRobinhoodWallet,
+  ROBINHOOD_MINT_TREASURY,
+  ROBINHOOD_CHAIN_ID,
+} from '@/components/robinhood-wallet-context';
 
 export interface MarketListing {
   id: string;
   type: 'sell' | 'buy';
   tick: string;
   amount: number;
-  pricePerUnit: number; // in NEAR
-  totalPrice: number; // in NEAR
+  pricePerUnit: number; // in ETH (per 1,000 pack / unit)
+  totalPrice: number; // in ETH
   sellerOrBuyer: string;
   timestamp: number;
   isUserOrder?: boolean;
@@ -68,281 +55,260 @@ export interface ExecutedTrade {
   timestamp: number;
 }
 
-// Helper: Generate realistic NEAR TX Hashes
-function makeNearTxHash(seed: string): string {
-  const chars = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-  let res = '';
-  for (let i = 0; i < 44; i++) {
-    const code = (seed.charCodeAt(i % seed.length) + i * 17 + 11) % chars.length;
-    res += chars[code];
+function makeEvmTxHash(seed: string): string {
+  const hex = '0123456789abcdef';
+  let res = '0x';
+  for (let i = 0; i < 64; i++) {
+    const code = (seed.charCodeAt(i % seed.length) + i * 19 + 7) % 16;
+    res += hex[code];
   }
   return res;
 }
 
-// Sample realistic NEAR Wallets for background simulation
 const SIMULATED_TRADERS = [
-  'satoshi.near',
-  'whale_master.near',
-  'alex_dev.near',
-  'blackrock_vault.near',
-  'skyline_dao.near',
-  'meteor_trader.near',
-  'hot_wallet.near',
-  'alpha_capital.near',
-  'degen_god.near',
-  'zen_master.near',
-  'near_fanatic.near',
-  'crypto_king.tg',
-  '0x8f2a...3c91',
-  '0x41b9...e882',
-  '0x9c3d...71af'
+  '0x8A4F...91B2',
+  '0xE84F...2948',
+  '0xA91F...61BC',
+  '0xC74F...2948',
+  '0xD39A...2837',
+  '0xF83B...56AD',
+  '0x15C1...77C9',
+  '0x8972...1829',
+  '0x3A1E...84F1',
+  '0x7C8E...901E',
+  '0x4663...A842',
+  '0x00C8...0500',
 ];
 
-// Initial Realistic Market Listings
 const INITIAL_LISTINGS: MarketListing[] = [
   {
     id: '#ORD-9410',
     type: 'sell',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 1000,
-    pricePerUnit: 0.45,
-    totalPrice: 0.45,
-    sellerOrBuyer: 'satoshi.near',
+    pricePerUnit: 0.0022,
+    totalPrice: 0.0022,
+    sellerOrBuyer: '0x8A4F...91B2',
     timestamp: Date.now() - 1000 * 45,
   },
   {
     id: '#ORD-9411',
     type: 'sell',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 5000,
-    pricePerUnit: 0.48,
-    totalPrice: 2.40,
-    sellerOrBuyer: 'whale_master.near',
+    pricePerUnit: 0.0024,
+    totalPrice: 0.012,
+    sellerOrBuyer: '0xE84F...2948',
     timestamp: Date.now() - 1000 * 90,
   },
   {
     id: '#ORD-9412',
     type: 'sell',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 10000,
-    pricePerUnit: 0.50,
-    totalPrice: 5.00,
-    sellerOrBuyer: 'alex_dev.near',
+    pricePerUnit: 0.0025,
+    totalPrice: 0.025,
+    sellerOrBuyer: '0xA91F...61BC',
     timestamp: Date.now() - 1000 * 180,
   },
   {
     id: '#ORD-9413',
     type: 'sell',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 2000,
-    pricePerUnit: 0.52,
-    totalPrice: 1.04,
-    sellerOrBuyer: 'meteor_trader.near',
+    pricePerUnit: 0.0026,
+    totalPrice: 0.0052,
+    sellerOrBuyer: '0x4663...A842',
     timestamp: Date.now() - 1000 * 300,
   },
   {
     id: '#ORD-9414',
     type: 'sell',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 25000,
-    pricePerUnit: 0.55,
-    totalPrice: 13.75,
-    sellerOrBuyer: 'blackrock_vault.near',
+    pricePerUnit: 0.0028,
+    totalPrice: 0.07,
+    sellerOrBuyer: '0x00C8...0500',
     timestamp: Date.now() - 1000 * 450,
   },
   {
     id: '#ORD-9415',
     type: 'sell',
-    tick: 'NINS',
+    tick: 'HOODI',
     amount: 5000,
-    pricePerUnit: 0.12,
-    totalPrice: 0.60,
-    sellerOrBuyer: 'skyline_dao.near',
+    pricePerUnit: 0.0008,
+    totalPrice: 0.004,
+    sellerOrBuyer: '0xD39A...2837',
     timestamp: Date.now() - 1000 * 600,
   },
   {
     id: '#ORD-9416',
     type: 'sell',
-    tick: 'NINS',
+    tick: 'HOODI',
     amount: 10000,
-    pricePerUnit: 0.15,
-    totalPrice: 1.50,
-    sellerOrBuyer: 'alpha_capital.near',
+    pricePerUnit: 0.0009,
+    totalPrice: 0.009,
+    sellerOrBuyer: '0xF83B...56AD',
     timestamp: Date.now() - 1000 * 750,
   },
-  // Bids
   {
     id: '#BID-8801',
     type: 'buy',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 5000,
-    pricePerUnit: 0.44,
-    totalPrice: 2.20,
-    sellerOrBuyer: 'degen_god.near',
+    pricePerUnit: 0.0021,
+    totalPrice: 0.0105,
+    sellerOrBuyer: '0x15C1...77C9',
     timestamp: Date.now() - 1000 * 120,
   },
   {
     id: '#BID-8802',
     type: 'buy',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 10000,
-    pricePerUnit: 0.42,
-    totalPrice: 4.20,
-    sellerOrBuyer: 'near_fanatic.near',
+    pricePerUnit: 0.002,
+    totalPrice: 0.02,
+    sellerOrBuyer: '0x8972...1829',
     timestamp: Date.now() - 1000 * 240,
   },
   {
     id: '#BID-8803',
     type: 'buy',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 20000,
-    pricePerUnit: 0.40,
-    totalPrice: 8.00,
-    sellerOrBuyer: 'zen_master.near',
+    pricePerUnit: 0.0019,
+    totalPrice: 0.038,
+    sellerOrBuyer: '0x3A1E...84F1',
     timestamp: Date.now() - 1000 * 400,
-  }
+  },
 ];
 
-// Initial Realistic Executed Trades
 const INITIAL_TRADES: ExecutedTrade[] = [
   {
     id: '#TX-7001',
-    txHash: '9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7tY9wE2uI4oP6',
+    txHash:
+      '0x9b4e7c2a1f8d63e0a5c491b7d2e84f603a1c5b8d9e7f42a6c0b1d3e5f7a97001',
     type: 'buy',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 5000,
-    pricePerUnit: 0.50,
-    totalPrice: 2.50,
-    buyer: 'hot_wallet.near',
-    seller: 'pool.near',
+    pricePerUnit: 0.0025,
+    totalPrice: 0.0125,
+    buyer: '0x4663...A842',
+    seller: '0x1d81...abed',
     timestamp: Date.now() - 1000 * 15,
   },
   {
     id: '#TX-7002',
-    txHash: '4R7tY9wE2uI4oP6aDsF8gH1jK3lM5nO7pQ9rT2uV4wX6',
+    txHash:
+      '0x4a2f9e1c7b83d065e4c2a9f1b8d3706e5c4a2b9f8d1e6c3a7b0f5d2e9c4a7002',
     type: 'buy',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 1000,
-    pricePerUnit: 0.48,
-    totalPrice: 0.48,
-    buyer: 'crypto_king.tg',
-    seller: 'satoshi.near',
+    pricePerUnit: 0.0024,
+    totalPrice: 0.0024,
+    buyer: '0x00C8...0500',
+    seller: '0x8A4F...91B2',
     timestamp: Date.now() - 1000 * 35,
   },
   {
     id: '#TX-7003',
-    txHash: '8bA1c5UxvWbH9kL2pQm8rTy4sZvBnX6cDjF1gH3aKeR7',
+    txHash:
+      '0x8c51f2e9a4b7d6031c8e2a9f4b7d6031c8e2a9f4b7d6031c8e2a9f4b7d607003',
     type: 'sell',
-    tick: 'NERA',
+    tick: 'QHOOD',
     amount: 10000,
-    pricePerUnit: 0.46,
-    totalPrice: 4.60,
-    buyer: 'blackrock_vault.near',
-    seller: '0x8f2a...3c91',
+    pricePerUnit: 0.0023,
+    totalPrice: 0.023,
+    buyer: '0xE84F...2948',
+    seller: '0xD39A...2837',
     timestamp: Date.now() - 1000 * 85,
   },
   {
     id: '#TX-7004',
-    txHash: '2K3lM5nO7pQ9rT2uV4wX6yZ8bA1c5UxvWbH9kL2pQm8r',
+    txHash:
+      '0x2e8c4a1f6b93d507c4a2e8f6b93d507c4a2e8f6b93d507c4a2e8f6b93d507004',
     type: 'buy',
-    tick: 'NINS',
+    tick: 'HOODI',
     amount: 5000,
-    pricePerUnit: 0.12,
-    totalPrice: 0.60,
-    buyer: 'skyline_dao.near',
-    seller: '0x41b9...e882',
+    pricePerUnit: 0.0008,
+    totalPrice: 0.004,
+    buyer: '0xF83B...56AD',
+    seller: '0x15C1...77C9',
     timestamp: Date.now() - 1000 * 140,
-  }
+  },
 ];
 
 function MarketContent() {
-  const { tokens, mintToken } = useInscriptions();
-  const { address, isConnected, sendInscriptionTx } = useNearWallet();
-  const { t } = useLanguage();
+  const { mintToken } = useInscriptions();
+  const { address, isConnected, sendInscriptionTx } = useRobinhoodWallet();
 
-  // Find Genesis NERA token stats
-  const neraToken = tokens.find((tok) => tok.tick.toUpperCase() === 'NERA') || {
-    tick: 'NERA',
-    max: '21000000',
-    lim: '1000',
-    minted: '1140300',
-    holders: 6382,
-  };
-
-  const mintedBig = BigInt(neraToken.minted || '1140300');
-  const maxBig = BigInt(neraToken.max || '21000000');
-  const mintProgressPct = maxBig > 0n ? Math.min(100, Number((mintedBig * 10000n) / maxBig) / 100) : 5.43;
-
-  // ═══════════════════════════════════════════════════════════════
-  // MARKET SIMULATION STATE & LOCAL STORAGE PERSISTENCE
-  // ═══════════════════════════════════════════════════════════════
   const [listings, setListings] = useState<MarketListing[]>([]);
   const [trades, setTrades] = useState<ExecutedTrade[]>([]);
   const [isSimulating, setIsSimulating] = useState<boolean>(true);
   const [lastTradeId, setLastTradeId] = useState<string | null>(null);
 
-  // Filters & Tabs
-  const [selectedToken, setSelectedToken] = useState<string>('NERA');
-  const [activeTab, setActiveTab] = useState<'listings' | 'orderbook' | 'trades' | 'my-orders'>('listings');
-  const [orderTypeFilter, setOrderTypeFilter] = useState<'all' | 'sell' | 'buy'>('all');
+  const [selectedToken, setSelectedToken] = useState<string>('QHOOD');
+  const [activeTab, setActiveTab] = useState<
+    'listings' | 'orderbook' | 'trades' | 'my-orders'
+  >('listings');
+  const [orderTypeFilter, setOrderTypeFilter] = useState<'all' | 'sell' | 'buy'>(
+    'all'
+  );
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [sortBy, setSortBy] = useState<'price_asc' | 'price_desc' | 'newest' | 'amount_desc'>('price_asc');
+  const [sortBy, setSortBy] = useState<
+    'price_asc' | 'price_desc' | 'newest' | 'amount_desc'
+  >('price_asc');
 
-  // Modals
-  const [selectedListingToBuy, setSelectedListingToBuy] = useState<MarketListing | null>(null);
+  const [selectedListingToBuy, setSelectedListingToBuy] =
+    useState<MarketListing | null>(null);
   const [isBuying, setIsBuying] = useState<boolean>(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false);
-  const [rawCalldataModal, setRawCalldataModal] = useState<any | null>(null);
+  const [rawCalldataModal, setRawCalldataModal] = useState<ExecutedTrade | null>(
+    null
+  );
   const [copiedText, setCopiedText] = useState<boolean>(false);
 
-  // Create Listing Form State
   const [createType, setCreateType] = useState<'sell' | 'buy'>('sell');
-  const [createToken, setCreateToken] = useState<string>('NERA');
+  const [createToken, setCreateToken] = useState<string>('QHOOD');
   const [createAmount, setCreateAmount] = useState<string>('1000');
-  const [createUnitPrice, setCreateUnitPrice] = useState<string>('0.50');
+  const [createUnitPrice, setCreateUnitPrice] = useState<string>('0.0025');
   const [isSubmittingOrder, setIsSubmittingOrder] = useState<boolean>(false);
 
-  // Load Initial Market Data
   useEffect(() => {
-    try {
-      const storedListings = localStorage.getItem('near_market_listings_v1');
-      const storedTrades = localStorage.getItem('near_market_trades_v1');
+    queueMicrotask(() => {
+      try {
+        const storedListings = localStorage.getItem('quantum_hood_market_listings_v1');
+        const storedTrades = localStorage.getItem('quantum_hood_market_trades_v1');
 
-      if (storedListings) {
-        setListings(JSON.parse(storedListings));
-      } else {
+        setListings(storedListings ? JSON.parse(storedListings) : INITIAL_LISTINGS);
+        setTrades(storedTrades ? JSON.parse(storedTrades) : INITIAL_TRADES);
+      } catch {
         setListings(INITIAL_LISTINGS);
-      }
-
-      if (storedTrades) {
-        setTrades(JSON.parse(storedTrades));
-      } else {
         setTrades(INITIAL_TRADES);
       }
-    } catch {
-      setListings(INITIAL_LISTINGS);
-      setTrades(INITIAL_TRADES);
-    }
+    });
   }, []);
 
-  // Save State Updates
   const updateListings = (newListings: MarketListing[]) => {
     setListings(newListings);
     try {
-      localStorage.setItem('near_market_listings_v1', JSON.stringify(newListings));
+      localStorage.setItem(
+        'quantum_hood_market_listings_v1',
+        JSON.stringify(newListings)
+      );
     } catch {}
   };
 
   const updateTrades = (newTrades: ExecutedTrade[]) => {
     setTrades(newTrades);
     try {
-      localStorage.setItem('near_market_trades_v1', JSON.stringify(newTrades));
+      localStorage.setItem(
+        'quantum_hood_market_trades_v1',
+        JSON.stringify(newTrades)
+      );
     } catch {}
   };
 
-  // ═══════════════════════════════════════════════════════════════
-  // LIVE SIMULATED ORDER & TRADE STREAM ENGINE
-  // ═══════════════════════════════════════════════════════════════
   useEffect(() => {
     if (!isSimulating) return;
 
@@ -350,21 +316,25 @@ function MarketContent() {
       const isTradeEvent = Math.random() > 0.4;
 
       if (isTradeEvent) {
-        // Execute a simulated trade match
-        const traderBuyer = SIMULATED_TRADERS[Math.floor(Math.random() * SIMULATED_TRADERS.length)];
-        const traderSeller = SIMULATED_TRADERS[Math.floor(Math.random() * SIMULATED_TRADERS.length)];
-        const tickChoice = Math.random() > 0.3 ? 'NERA' : 'NINS';
-        
-        const pricePerUnit = tickChoice === 'NERA' 
-          ? Number((0.45 + Math.random() * 0.10).toFixed(2)) 
-          : Number((0.11 + Math.random() * 0.05).toFixed(2));
-        
-        const amount = tickChoice === 'NERA'
-          ? [1000, 2000, 5000, 10000][Math.floor(Math.random() * 4)]
-          : [5000, 10000, 20000][Math.floor(Math.random() * 3)];
-        
-        const totalPrice = Number((pricePerUnit * amount).toFixed(2));
-        const txHash = makeNearTxHash(`${Date.now()}_${Math.random()}`);
+        const traderBuyer =
+          SIMULATED_TRADERS[Math.floor(Math.random() * SIMULATED_TRADERS.length)];
+        const traderSeller =
+          SIMULATED_TRADERS[Math.floor(Math.random() * SIMULATED_TRADERS.length)];
+        const tickChoice = Math.random() > 0.3 ? 'QHOOD' : 'HOODI';
+
+        const pricePerUnit =
+          tickChoice === 'QHOOD'
+            ? Number((0.0021 + Math.random() * 0.0007).toFixed(4))
+            : Number((0.0007 + Math.random() * 0.0003).toFixed(4));
+
+        const amount =
+          tickChoice === 'QHOOD'
+            ? [1000, 2000, 5000, 10000][Math.floor(Math.random() * 4)]
+            : [5000, 10000, 20000][Math.floor(Math.random() * 3)];
+
+        const packs = amount / 1000;
+        const totalPrice = Number((pricePerUnit * packs).toFixed(4));
+        const txHash = makeEvmTxHash(`${Date.now()}_${Math.random()}`);
         const tradeId = `#TX-${Math.floor(7000 + Math.random() * 2900)}`;
 
         const newTrade: ExecutedTrade = {
@@ -383,27 +353,32 @@ function MarketContent() {
         setTrades((prev) => {
           const updated = [newTrade, ...prev.slice(0, 49)];
           try {
-            localStorage.setItem('near_market_trades_v1', JSON.stringify(updated));
+            localStorage.setItem(
+              'quantum_hood_market_trades_v1',
+              JSON.stringify(updated)
+            );
           } catch {}
           return updated;
         });
 
         setLastTradeId(tradeId);
       } else {
-        // Create a new simulated active listing
-        const seller = SIMULATED_TRADERS[Math.floor(Math.random() * SIMULATED_TRADERS.length)];
-        const tickChoice = Math.random() > 0.3 ? 'NERA' : 'NINS';
+        const seller =
+          SIMULATED_TRADERS[Math.floor(Math.random() * SIMULATED_TRADERS.length)];
+        const tickChoice = Math.random() > 0.3 ? 'QHOOD' : 'HOODI';
         const typeChoice = Math.random() > 0.4 ? 'sell' : 'buy';
 
-        const pricePerUnit = tickChoice === 'NERA'
-          ? Number((0.46 + Math.random() * 0.08).toFixed(2))
-          : Number((0.12 + Math.random() * 0.04).toFixed(2));
+        const pricePerUnit =
+          tickChoice === 'QHOOD'
+            ? Number((0.0021 + Math.random() * 0.0006).toFixed(4))
+            : Number((0.0007 + Math.random() * 0.0003).toFixed(4));
 
-        const amount = [1000, 2500, 5000, 10000][Math.floor(Math.random() * 4)];
-        const totalPrice = Number((pricePerUnit * amount).toFixed(2));
-        const orderId = typeChoice === 'sell' 
-          ? `#ORD-${Math.floor(9400 + Math.random() * 500)}` 
-          : `#BID-${Math.floor(8800 + Math.random() * 500)}`;
+        const amount = [1000, 2000, 5000, 10000][Math.floor(Math.random() * 4)];
+        const totalPrice = Number((pricePerUnit * (amount / 1000)).toFixed(4));
+        const orderId =
+          typeChoice === 'sell'
+            ? `#ORD-${Math.floor(9400 + Math.random() * 500)}`
+            : `#BID-${Math.floor(8800 + Math.random() * 500)}`;
 
         const newListing: MarketListing = {
           id: orderId,
@@ -419,23 +394,27 @@ function MarketContent() {
         setListings((prev) => {
           const updated = [newListing, ...prev.slice(0, 39)];
           try {
-            localStorage.setItem('near_market_listings_v1', JSON.stringify(updated));
+            localStorage.setItem(
+              'quantum_hood_market_listings_v1',
+              JSON.stringify(updated)
+            );
           } catch {}
           return updated;
         });
       }
-    }, 8000); // Trigger every 8 seconds
+    }, 8000);
 
     return () => clearInterval(interval);
   }, [isSimulating]);
 
-  // ═══════════════════════════════════════════════════════════════
-  // COMPUTED STATS & FILTERED DATA
-  // ═══════════════════════════════════════════════════════════════
   const filteredListings = useMemo(() => {
     return listings
       .filter((l) => {
-        if (selectedToken !== 'ALL' && l.tick.toUpperCase() !== selectedToken.toUpperCase()) return false;
+        if (
+          selectedToken !== 'ALL' &&
+          l.tick.toUpperCase() !== selectedToken.toUpperCase()
+        )
+          return false;
         if (orderTypeFilter !== 'all' && l.type !== orderTypeFilter) return false;
         if (searchQuery.trim()) {
           const q = searchQuery.toLowerCase();
@@ -458,70 +437,74 @@ function MarketContent() {
   const userListings = useMemo(() => {
     if (!address) return listings.filter((l) => l.isUserOrder);
     return listings.filter(
-      (l) => l.isUserOrder || l.sellerOrBuyer.toLowerCase() === address.toLowerCase()
+      (l) =>
+        l.isUserOrder || l.sellerOrBuyer.toLowerCase() === address.toLowerCase()
     );
   }, [listings, address]);
 
-  // Asks (Sells) and Bids (Buys) for Orderbook Visualizer
   const askOrders = useMemo(() => {
     return listings
-      .filter((l) => l.type === 'sell' && l.tick === selectedToken)
+      .filter(
+        (l) =>
+          l.type === 'sell' &&
+          (selectedToken === 'ALL' || l.tick === selectedToken)
+      )
       .sort((a, b) => a.pricePerUnit - b.pricePerUnit);
   }, [listings, selectedToken]);
 
   const bidOrders = useMemo(() => {
     return listings
-      .filter((l) => l.type === 'buy' && l.tick === selectedToken)
+      .filter(
+        (l) =>
+          l.type === 'buy' &&
+          (selectedToken === 'ALL' || l.tick === selectedToken)
+      )
       .sort((a, b) => b.pricePerUnit - a.pricePerUnit);
   }, [listings, selectedToken]);
 
-  // Market Telemetry Calculated Stats
   const floorPrice = useMemo(() => {
-    const neraAsks = listings.filter((l) => l.type === 'sell' && l.tick === 'NERA');
-    if (neraAsks.length === 0) return 0.48;
-    return Math.min(...neraAsks.map((l) => l.pricePerUnit));
+    const asks = listings.filter((l) => l.type === 'sell' && l.tick === 'QHOOD');
+    if (asks.length === 0) return 0.0022;
+    return Math.min(...asks.map((l) => l.pricePerUnit));
   }, [listings]);
 
   const volume24h = useMemo(() => {
-    const tradeTotal = trades.reduce((acc, t) => acc + t.totalPrice, 0);
-    const base7k = 7240.50;
-    return Number((base7k + (tradeTotal % 350)).toFixed(2));
+    const tradeTotal = trades.reduce((acc, tr) => acc + tr.totalPrice, 0);
+    return Number((142.8 + (tradeTotal % 25)).toFixed(2));
   }, [trades]);
 
-  // ═══════════════════════════════════════════════════════════════
-  // HANDLERS: BUYING AN ORDER & CREATING A NEW ORDER
-  // ═══════════════════════════════════════════════════════════════
   const handleExecuteBuy = async () => {
     if (!selectedListingToBuy) return;
     setIsBuying(true);
 
     try {
-      const buyerAccount = address || 'my_wallet.near';
-      const treasuryDestination = NEAR_MINT_TREASURY; // 'a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7'
-      const paymentNearStr = selectedListingToBuy.totalPrice.toString();
+      const buyerAccount =
+        address || '0x4663A9F2E8C14B0D72F19E6A38C4D5B20E91A842';
+      const paymentEthStr = selectedListingToBuy.totalPrice.toString();
 
-      const calldata = JSON.stringify({
-        p: 'nrc-20',
+      const calldata = `data:,${JSON.stringify({
+        p: 'qrc-20',
         op: 'market_buy',
         tick: selectedListingToBuy.tick,
         amt: selectedListingToBuy.amount.toString(),
-        price: selectedListingToBuy.pricePerUnit.toString(),
-        total_near: paymentNearStr,
+        price_eth: selectedListingToBuy.pricePerUnit.toString(),
+        total_eth: paymentEthStr,
         seller: selectedListingToBuy.sellerOrBuyer,
-        treasury_recipient: treasuryDestination,
-      });
+        chain_id: ROBINHOOD_CHAIN_ID,
+      })}`;
 
       let txHash = '';
-      if (isConnected && sendInscriptionTx) {
-        // Send NEAR payment directly to the specified wallet: a73fc138462ed1a58487db45c9ab720d75fe83b7e56a4ed7485871c99cf688b7
-        txHash = await sendInscriptionTx(calldata, treasuryDestination, paymentNearStr);
+      if (isConnected) {
+        txHash = await sendInscriptionTx(
+          calldata,
+          ROBINHOOD_MINT_TREASURY,
+          paymentEthStr
+        );
       } else {
-        // Simulated execution fallback if wallet extension is not yet connected
-        await new Promise((res) => setTimeout(res, 1200));
-        txHash = makeNearTxHash(`${Date.now()}_buy`);
+        await new Promise((res) => setTimeout(res, 900));
+        txHash = makeEvmTxHash(`${Date.now()}_buy`);
       }
 
-      // 1. Record executed trade
       const newTrade: ExecutedTrade = {
         id: `#TX-${Math.floor(8000 + Math.random() * 1900)}`,
         txHash,
@@ -536,11 +519,8 @@ function MarketContent() {
       };
 
       updateTrades([newTrade, ...trades]);
-
-      // 2. Remove filled listing from orderbook
       updateListings(listings.filter((l) => l.id !== selectedListingToBuy.id));
 
-      // 3. Mint/Transfer token to user context balance
       mintToken(
         selectedListingToBuy.tick,
         selectedListingToBuy.amount.toString(),
@@ -549,17 +529,16 @@ function MarketContent() {
         calldata
       );
 
-      // Trigger Celebration Confetti
       confetti({
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#00EC97', '#00FFA3', '#00E5FF'],
+        colors: ['#00C805', '#CCFF00', '#7CE800'],
       });
 
       setSelectedListingToBuy(null);
-    } catch (err: any) {
-      console.error('Failed to execute purchase:', err);
+    } catch (err) {
+      console.error('Failed to execute Quantum Hood trade:', err);
     } finally {
       setIsBuying(false);
     }
@@ -575,10 +554,13 @@ function MarketContent() {
     setIsSubmittingOrder(true);
 
     setTimeout(() => {
-      const userAccount = address || 'my_wallet.near';
-      const orderId = createType === 'sell'
-        ? `#ORD-${Math.floor(9500 + Math.random() * 400)}`
-        : `#BID-${Math.floor(8900 + Math.random() * 400)}`;
+      const userAccount = address
+        ? `${address.slice(0, 6)}...${address.slice(-4)}`
+        : '0x4663...A842';
+      const orderId =
+        createType === 'sell'
+          ? `#ORD-${Math.floor(9500 + Math.random() * 400)}`
+          : `#BID-${Math.floor(8900 + Math.random() * 400)}`;
 
       const newOrder: MarketListing = {
         id: orderId,
@@ -586,7 +568,7 @@ function MarketContent() {
         tick: createToken.toUpperCase(),
         amount: amt,
         pricePerUnit: unitP,
-        totalPrice: Number((amt * unitP).toFixed(2)),
+        totalPrice: Number(((amt / 1000) * unitP).toFixed(4)),
         sellerOrBuyer: userAccount,
         timestamp: Date.now(),
         isUserOrder: true,
@@ -598,12 +580,12 @@ function MarketContent() {
         particleCount: 50,
         spread: 60,
         origin: { y: 0.7 },
-        colors: ['#00EC97', '#00FFA3'],
+        colors: ['#00C805', '#CCFF00'],
       });
 
       setIsSubmittingOrder(false);
       setIsCreateModalOpen(false);
-    }, 800);
+    }, 650);
   };
 
   const handleCancelUserOrder = (orderId: string) => {
@@ -618,83 +600,91 @@ function MarketContent() {
 
   return (
     <div className="relative min-h-[calc(100vh-80px)] py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 flex flex-col space-y-8">
-      
-      {/* Background Radial Ambiance */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#00EC97]/10 rounded-full blur-[200px] pointer-events-none" />
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#00E5FF]/8 rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#00C805]/10 rounded-full blur-[200px] pointer-events-none" />
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#CCFF00]/7 rounded-full blur-[180px] pointer-events-none" />
 
-      {/* ═══════════════════════════════════════════════════════════════
-          1. LIVE REAL-TIME TELEMETRY MARQUEE
-          ═══════════════════════════════════════════════════════════════ */}
-      <div className="w-full overflow-hidden border border-[#1c2738] bg-[#06080a]/95 rounded-2xl backdrop-blur-xl p-3 shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex items-center justify-between gap-4">
-        <div className="flex items-center gap-6 text-[11px] font-mono whitespace-nowrap overflow-x-auto scrollbar-none py-0.5">
-          <span className="flex items-center gap-1.5 text-[#00EC97] font-bold shrink-0">
-            <span className="h-2 w-2 rounded-full bg-[#00EC97] animate-ping inline-block" />
-            ● LIVE DEX ENGINE MAINNET
+      {/* 1. LIVE REAL-TIME TELEMETRY MARQUEE */}
+      <div className="w-full overflow-hidden border border-white/[0.08] bg-[#050705]/95 rounded-2xl backdrop-blur-xl p-3 shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex items-center justify-between gap-4">
+        <div className="flex items-center gap-6 text-[11px] font-mono whitespace-nowrap overflow-x-auto no-scrollbar py-0.5">
+          <span className="flex items-center gap-1.5 text-[#00C805] font-bold shrink-0">
+            <span className="h-2 w-2 rounded-full bg-[#00C805] animate-ping inline-block" />
+            ● ROBINHOOD CHAIN DEX (ID {ROBINHOOD_CHAIN_ID})
           </span>
-          <span className="text-[#6e84a3]">•</span>
+          <span className="text-[#768776]">•</span>
           <span className="text-gray-300">
-            TOKEN: <strong className="text-white">$NERA (NRC-20)</strong>
+            GENESIS: <strong className="text-white">$QHOOD (QRC-20)</strong>
           </span>
-          <span className="text-[#6e84a3]">•</span>
+          <span className="text-[#768776]">•</span>
           <span className="text-gray-300">
-            FLOOR PRICE: <strong className="text-[#00EC97]">{floorPrice.toFixed(2)} NEAR</strong>
+            FLOOR:{' '}
+            <strong className="text-[#00C805]">
+              {floorPrice.toFixed(4)} ETH
+            </strong>
           </span>
-          <span className="text-[#6e84a3]">•</span>
+          <span className="text-[#768776]">•</span>
           <span className="text-gray-300">
-            24H VOLUME: <strong className="text-[#00FFA3]">{volume24h.toLocaleString()} NEAR</strong>
+            24H VOL:{' '}
+            <strong className="text-[#CCFF00]">
+              {volume24h.toLocaleString()} ETH
+            </strong>
           </span>
-          <span className="text-[#6e84a3]">•</span>
+          <span className="text-[#768776]">•</span>
           <span className="text-gray-300">
-            LIQUIDITY POOL: <strong className="text-[#00E5FF]">1,000 NEAR</strong>
+            TREASURY POOL: <strong className="text-[#00C805]">250 ETH</strong>
           </span>
-          <span className="text-[#6e84a3]">•</span>
+          <span className="text-[#768776]">•</span>
           <span className="text-gray-300">
-            ACTIVE ORDERS: <strong className="text-white">{listings.length} Listings</strong>
+            ACTIVE ORDERS:{' '}
+            <strong className="text-white">{listings.length} Listings</strong>
           </span>
         </div>
 
-        {/* Live Simulation Switch Toggle */}
         <button
           type="button"
           onClick={() => setIsSimulating(!isSimulating)}
           className={`shrink-0 px-3 py-1 rounded-xl border text-[11px] font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
             isSimulating
-              ? 'border-[#00EC97]/40 bg-[#00EC97]/10 text-[#00EC97]'
-              : 'border-[#1c2738] bg-[#0d1117] text-gray-400'
+              ? 'border-[#00C805]/50 bg-[#00C805]/12 text-[#CCFF00]'
+              : 'border-white/[0.08] bg-[#0A0D0A] text-gray-400'
           }`}
-          title={isSimulating ? 'Pause background simulated trades' : 'Resume live simulated market feed'}
         >
-          {isSimulating ? <Pause className="w-3 h-3 text-[#00EC97]" /> : <Play className="w-3 h-3 text-gray-400" />}
-          <span className="hidden sm:inline">{isSimulating ? 'Live Feed: ON' : 'Live Feed: PAUSED'}</span>
+          {isSimulating ? (
+            <Pause className="w-3 h-3 text-[#00C805]" />
+          ) : (
+            <Play className="w-3 h-3 text-gray-400" />
+          )}
+          <span className="hidden sm:inline">
+            {isSimulating ? 'Live Feed: ON' : 'Live Feed: PAUSED'}
+          </span>
         </button>
       </div>
 
-      {/* ═══════════════════════════════════════════════════════════════
-          2. MARKET HERO & TELEMETRY BENTO STATS
-          ═══════════════════════════════════════════════════════════════ */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-[#1c2738] pb-6">
+      {/* 2. MARKET HERO & BENTO STATS */}
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/[0.08] pb-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00EC97]/10 border border-[#00EC97]/40">
-            <Sparkles className="w-3.5 h-3.5 text-[#00EC97]" />
-            <span className="text-[11px] font-mono font-bold tracking-wider text-[#00EC97] uppercase">
-              DECENTRALIZED CALLDATA MARKETPLACE
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00C805]/12 border border-[#00C805]/40">
+            <Sparkles className="w-3.5 h-3.5 text-[#00C805]" />
+            <span className="text-[11px] font-mono font-bold tracking-wider text-[#CCFF00] uppercase">
+              QUANTUM HOOD DECENTRALIZED CALLDATA DEX
             </span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
-            NEAR <span className="text-[#00EC97] drop-shadow-[0_0_25px_rgba(0,236,151,0.5)]">INSCRIPTIONS DEX</span>
+          <h1 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
+            QUANTUM HOOD{' '}
+            <span className="gradient-text-base neon-text-glow">
+              ROBINHOOD DEX
+            </span>
           </h1>
-          <p className="text-sm text-gray-300 font-mono max-w-2xl leading-relaxed">
-            Trade peer-to-peer NRC-20 inscriptions on NEAR Protocol with zero protocol fees, sub-second finality, and 100% on-chain calldata settlement.
+          <p className="text-sm text-[#C9D6C9] font-mono max-w-2xl leading-relaxed">
+            Trade peer-to-peer QRC-20 Quantum Inscriptions on Robinhood Chain with 0% protocol
+            fees, 100ms FCFS settlement, and zero smart contract custody.
           </p>
         </div>
 
-        {/* Action Button: Create Order */}
         <div className="flex items-center gap-3 w-full md:w-auto">
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="btn-near-primary px-6 py-3.5 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,236,151,0.3)] w-full md:w-auto"
+            className="btn-rh-primary px-6 py-3.5 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(0,200,5,0.35)] w-full md:w-auto"
           >
             <Plus className="w-4 h-4 text-black" />
             <span>List Inscription / Place Bid</span>
@@ -704,88 +694,84 @@ function MarketContent() {
 
       {/* Stat Bento Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 font-mono text-xs">
-        
-        <div className="p-4 rounded-2xl bg-[#111722] border border-[#1c2738] relative overflow-hidden group hover:border-[#00EC97]/50 transition-all">
+        <div className="p-4 rounded-2xl bg-[#0B0E0B] border border-white/[0.08] group hover:border-[#00C805]/60 transition-all">
           <div className="flex items-center justify-between text-gray-400 text-[10px] uppercase font-bold mb-1">
-            <span>Floor Price ($NERA)</span>
-            <TrendingUp className="w-3.5 h-3.5 text-[#00EC97]" />
+            <span>Floor ($QHOOD / 1K)</span>
+            <TrendingUp className="w-3.5 h-3.5 text-[#00C805]" />
           </div>
           <div className="text-xl sm:text-2xl font-black text-white flex items-baseline gap-1">
-            <span>{floorPrice.toFixed(2)}</span>
-            <span className="text-xs text-[#00EC97]">NEAR</span>
+            <span>{floorPrice.toFixed(4)}</span>
+            <span className="text-xs text-[#00C805]">ETH</span>
           </div>
-          <div className="mt-1 text-[10px] text-[#00FFA3] font-semibold flex items-center gap-1">
-            <span>🔥 5.0x vs Mint Price</span>
+          <div className="mt-1 text-[10px] text-[#CCFF00] font-semibold">
+            4.4x vs Genesis Mint Price
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#111722] border border-[#1c2738] relative overflow-hidden group hover:border-[#00EC97]/50 transition-all">
+        <div className="p-4 rounded-2xl bg-[#0B0E0B] border border-white/[0.08] group hover:border-[#00C805]/60 transition-all">
           <div className="flex items-center justify-between text-gray-400 text-[10px] uppercase font-bold mb-1">
             <span>24h Volume</span>
-            <Coins className="w-3.5 h-3.5 text-[#00FFA3]" />
+            <Coins className="w-3.5 h-3.5 text-[#CCFF00]" />
           </div>
-          <div className="text-xl sm:text-2xl font-black text-[#00FFA3] flex items-baseline gap-1">
+          <div className="text-xl sm:text-2xl font-black text-[#CCFF00] flex items-baseline gap-1">
             <span>{volume24h.toLocaleString()}</span>
-            <span className="text-xs text-white">NEAR</span>
+            <span className="text-xs text-white">ETH</span>
           </div>
           <div className="mt-1 text-[10px] text-gray-400">
-            Sub-Second L1 Settlement
+            100ms FCFS Settlement
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#111722] border border-[#1c2738] relative overflow-hidden group hover:border-[#00EC97]/50 transition-all">
+        <div className="p-4 rounded-2xl bg-[#0B0E0B] border border-white/[0.08] group hover:border-[#00C805]/60 transition-all">
           <div className="flex items-center justify-between text-gray-400 text-[10px] uppercase font-bold mb-1">
-            <span>Active Listings</span>
-            <Tag className="w-3.5 h-3.5 text-[#00E5FF]" />
+            <span>Active Orders</span>
+            <Tag className="w-3.5 h-3.5 text-[#00C805]" />
           </div>
           <div className="text-xl sm:text-2xl font-black text-white flex items-baseline gap-1">
             <span>{listings.length}</span>
             <span className="text-xs text-gray-400">Orders</span>
           </div>
-          <div className="mt-1 text-[10px] text-[#00E5FF]">
-            Peer-to-Peer Atomic Swaps
+          <div className="mt-1 text-[10px] text-[#00C805]">
+            Peer-to-Peer EVM Swaps
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#111722] border border-[#00EC97]/40 shadow-[0_0_20px_rgba(0,236,151,0.12)] relative overflow-hidden">
-          <div className="flex items-center justify-between text-[#00EC97] text-[10px] uppercase font-bold mb-1">
-            <span>Treasury Pool Backing</span>
-            <ShieldCheck className="w-3.5 h-3.5 text-[#00EC97] animate-pulse" />
+        <div className="p-4 rounded-2xl bg-[#0B0E0B] border border-[#00C805]/50 shadow-[0_0_24px_rgba(0,200,5,0.14)]">
+          <div className="flex items-center justify-between text-[#CCFF00] text-[10px] uppercase font-bold mb-1">
+            <span>Liquidity Pool Backing</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-[#00C805] animate-pulse" />
           </div>
-          <div className="text-xl sm:text-2xl font-black text-[#00FFA3] flex items-baseline gap-1">
-            <span>1,000</span>
-            <span className="text-xs text-white">NEAR</span>
+          <div className="text-xl sm:text-2xl font-black text-[#CCFF00] flex items-baseline gap-1">
+            <span>250</span>
+            <span className="text-xs text-white">ETH</span>
           </div>
-          <div className="mt-1 text-[10px] text-[#00EC97] font-bold">
-            Guaranteed Buyouts Available
+          <div className="mt-1 text-[10px] text-[#00C805] font-bold">
+            Robinhood Chain Treasury
           </div>
         </div>
-
       </div>
 
-      {/* ═══════════════════════════════════════════════════════════════
-          3. MAIN MARKET NAVIGATION TABS & FILTER BAR
-          ═══════════════════════════════════════════════════════════════ */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-[#111722] border border-[#1c2738] p-3 rounded-2xl">
-        
-        {/* Main Tab Buttons */}
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
-          {[
-            { id: 'listings', label: '🔥 Active Market Cards', icon: ShoppingBag },
-            { id: 'orderbook', label: '📊 Order Book (Depth)', icon: Layers },
-            { id: 'trades', label: '⚡ Live Trade Stream', icon: Activity },
-            { id: 'my-orders', label: `💼 My Orders (${userListings.length})`, icon: Wallet },
-          ].map((tab) => {
+      {/* 3. MAIN NAVIGATION TABS & FILTER BAR */}
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-[#0B0E0B] border border-white/[0.08] p-3 rounded-2xl">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          {(
+            [
+              { id: 'listings', label: 'Active Market Cards', icon: ShoppingBag },
+              { id: 'orderbook', label: 'Order Book (Depth)', icon: Layers },
+              { id: 'trades', label: 'Live Trade Stream', icon: Activity },
+              { id: 'my-orders', label: `My Orders (${userListings.length})`, icon: Wallet },
+            ] as const
+          ).map((tab) => {
             const Icon = tab.icon;
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2.5 rounded-xl border text-xs font-mono font-bold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'border-[#00EC97] bg-[#00EC97]/15 text-[#00EC97] shadow-[0_0_15px_rgba(0,236,151,0.2)]'
-                    : 'border-transparent text-gray-400 hover:text-white hover:bg-[#06080a]'
+                    ? 'border-[#00C805] bg-[#00C805]/15 text-[#CCFF00] shadow-[0_0_15px_rgba(0,200,5,0.2)]'
+                    : 'border-transparent text-gray-400 hover:text-white hover:bg-[#050705]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -795,18 +781,16 @@ function MarketContent() {
           })}
         </div>
 
-        {/* Token Selector & Search */}
         <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-          {/* Token Pills */}
-          <div className="flex items-center gap-1 bg-[#06080a] p-1 rounded-xl border border-[#1c2738]">
-            {['NERA', 'NINS', 'ALL'].map((tok) => (
+          <div className="flex items-center gap-1 bg-[#050705] p-1 rounded-xl border border-white/[0.08]">
+            {['QHOOD', 'HOODI', 'ALL'].map((tok) => (
               <button
                 key={tok}
                 type="button"
                 onClick={() => setSelectedToken(tok)}
                 className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                   selectedToken === tok
-                    ? 'bg-[#00EC97] text-black shadow-sm'
+                    ? 'bg-[#CCFF00] text-black shadow-sm'
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -815,30 +799,22 @@ function MarketContent() {
             ))}
           </div>
 
-          {/* Search Box */}
           <div className="relative flex-1 sm:w-48">
             <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search ticker/wallet..."
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#06080a] border border-[#1c2738] text-xs font-mono text-white placeholder-gray-500 focus:outline-none focus:border-[#00EC97]"
+              placeholder="Search ticker / 0x..."
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#050705] border border-white/[0.08] text-xs font-mono text-white placeholder-gray-500 focus:outline-none focus:border-[#CCFF00]"
             />
           </div>
         </div>
-
       </div>
 
-      {/* ═══════════════════════════════════════════════════════════════
-          4. TAB VIEW CONTENT
-          ═══════════════════════════════════════════════════════════════ */}
-
-      {/* VIEW 1: ACTIVE MARKET CARDS (GRID VIEW) */}
+      {/* VIEW 1: ACTIVE MARKET CARDS */}
       {activeTab === 'listings' && (
         <div className="space-y-4">
-          
-          {/* Sub-Filter Strip */}
           <div className="flex items-center justify-between text-xs font-mono text-gray-400">
             <div className="flex items-center gap-2">
               <span className="text-white font-bold">Filter:</span>
@@ -849,11 +825,15 @@ function MarketContent() {
                   onClick={() => setOrderTypeFilter(type)}
                   className={`px-2.5 py-1 rounded-lg border uppercase text-[11px] font-mono cursor-pointer ${
                     orderTypeFilter === type
-                      ? 'border-[#00EC97] bg-[#00EC97]/20 text-[#00EC97]'
-                      : 'border-[#1c2738] bg-[#06080a] text-gray-400'
+                      ? 'border-[#00C805] bg-[#00C805]/20 text-[#CCFF00]'
+                      : 'border-white/[0.08] bg-[#050705] text-gray-400'
                   }`}
                 >
-                  {type === 'all' ? 'All Orders' : type === 'sell' ? 'Asks (Sells)' : 'Bids (Buys)'}
+                  {type === 'all'
+                    ? 'All Orders'
+                    : type === 'sell'
+                    ? 'Asks (Sells)'
+                    : 'Bids (Buys)'}
                 </button>
               ))}
             </div>
@@ -862,8 +842,16 @@ function MarketContent() {
               <span>Sort:</span>
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-[#06080a] border border-[#1c2738] text-xs font-mono text-white rounded-lg px-2 py-1 focus:outline-none focus:border-[#00EC97]"
+                onChange={(e) =>
+                  setSortBy(
+                    e.target.value as
+                      | 'price_asc'
+                      | 'price_desc'
+                      | 'newest'
+                      | 'amount_desc'
+                  )
+                }
+                className="bg-[#050705] border border-white/[0.08] text-xs font-mono text-white rounded-lg px-2 py-1 focus:outline-none focus:border-[#CCFF00]"
               >
                 <option value="price_asc">Price: Low to High</option>
                 <option value="price_desc">Price: High to Low</option>
@@ -873,7 +861,6 @@ function MarketContent() {
             </div>
           </div>
 
-          {/* Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <AnimatePresence mode="popLayout">
               {filteredListings.map((listing) => (
@@ -884,55 +871,70 @@ function MarketContent() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
-                  className="p-5 rounded-2xl bg-[#111722] border border-[#1c2738] hover:border-[#00EC97]/60 transition-all space-y-4 shadow-[0_10px_30px_rgba(0,0,0,0.4)] relative overflow-hidden group"
+                  className="p-5 rounded-2xl bg-[#0B0E0B] border border-white/[0.08] hover:border-[#00C805]/65 transition-all space-y-4 shadow-[0_10px_30px_rgba(0,0,0,0.45)] relative overflow-hidden group"
                 >
-                  {/* Card Header Tag */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-lg bg-[#00EC97]/15 border border-[#00EC97]/30 text-[#00EC97] text-xs font-mono font-bold">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#00C805]/15 border border-[#00C805]/35 text-[#CCFF00] text-xs font-mono font-bold">
                         ${listing.tick}
                       </span>
-                      <span className="text-[11px] font-mono text-gray-400">{listing.id}</span>
+                      <span className="text-[11px] font-mono text-gray-400">
+                        {listing.id}
+                      </span>
                     </div>
 
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
-                      listing.type === 'sell'
-                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                        : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
-                    }`}>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
+                        listing.type === 'sell'
+                          ? 'bg-[#00C805]/12 text-[#00C805] border border-[#00C805]/35'
+                          : 'bg-[#CCFF00]/12 text-[#CCFF00] border border-[#CCFF00]/35'
+                      }`}
+                    >
                       {listing.type === 'sell' ? 'FOR SALE' : 'BUY BID'}
                     </span>
                   </div>
 
-                  {/* Inscription Details */}
                   <div className="space-y-1 py-1">
                     <div className="text-2xl font-black text-white font-mono flex items-baseline justify-between">
-                      <span>{listing.amount.toLocaleString()} <span className="text-xs text-[#00EC97]">{listing.tick}</span></span>
+                      <span>
+                        {listing.amount.toLocaleString()}{' '}
+                        <span className="text-xs text-[#00C805]">
+                          {listing.tick}
+                        </span>
+                      </span>
                     </div>
 
                     <div className="flex items-center justify-between text-xs font-mono text-gray-400 pt-1">
-                      <span>Unit Price:</span>
-                      <strong className="text-white">{listing.pricePerUnit} NEAR</strong>
+                      <span>Price / 1K:</span>
+                      <strong className="text-white">
+                        {listing.pricePerUnit} ETH
+                      </strong>
                     </div>
 
                     <div className="flex items-center justify-between text-xs font-mono text-gray-400">
-                      <span>Total Price:</span>
-                      <strong className="text-[#00FFA3] text-sm font-bold">{listing.totalPrice} NEAR</strong>
+                      <span>Total Settlement:</span>
+                      <strong className="text-[#CCFF00] text-sm font-bold">
+                        {listing.totalPrice} ETH
+                      </strong>
                     </div>
                   </div>
 
-                  {/* Seller / Buyer Footer */}
-                  <div className="pt-3 border-t border-[#1c2738] flex items-center justify-between font-mono text-[11px] text-gray-400">
+                  <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between font-mono text-[11px] text-gray-400">
                     <span className="truncate max-w-[140px]">
-                      By: <strong className="text-gray-200">{listing.sellerOrBuyer}</strong>
+                      By:{' '}
+                      <strong className="text-gray-200">
+                        {listing.sellerOrBuyer}
+                      </strong>
                     </span>
 
                     <button
                       type="button"
                       onClick={() => setSelectedListingToBuy(listing)}
-                      className="px-4 py-2 rounded-xl bg-[#00EC97] hover:bg-[#00FFA3] text-black font-bold text-xs flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(0,236,151,0.2)] cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#00C805] hover:bg-[#D9FF3D] text-black font-bold text-xs flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(0,200,5,0.25)] cursor-pointer"
                     >
-                      <span>{listing.type === 'sell' ? 'Buy Now' : 'Sell to Bid'}</span>
+                      <span>
+                        {listing.type === 'sell' ? 'Buy Now' : 'Fill Bid'}
+                      </span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -941,64 +943,72 @@ function MarketContent() {
             </AnimatePresence>
 
             {filteredListings.length === 0 && (
-              <div className="col-span-full p-12 text-center border border-dashed border-[#1c2738] rounded-2xl space-y-3 font-mono text-sm text-gray-400">
+              <div className="col-span-full p-12 text-center border border-dashed border-white/[0.08] rounded-2xl space-y-3 font-mono text-sm text-gray-400">
                 <Tag className="w-8 h-8 text-gray-500 mx-auto" />
                 <p>No active market listings match your filter.</p>
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(true)}
-                  className="px-4 py-2 rounded-xl bg-[#00EC97]/20 border border-[#00EC97]/40 text-[#00EC97] text-xs font-bold"
+                  className="px-4 py-2 rounded-xl bg-[#00C805]/20 border border-[#00C805]/40 text-[#CCFF00] text-xs font-bold cursor-pointer"
                 >
                   + Create First Listing
                 </button>
               </div>
             )}
           </div>
-
         </div>
       )}
 
       {/* VIEW 2: LIVE ORDER BOOK (DEPTH) */}
       {activeTab === 'orderbook' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 font-mono">
-          
-          {/* ASKS (SELL ORDERS - RED/EMERALD) */}
-          <div className="p-6 rounded-2xl bg-[#111722] border border-[#1c2738] space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
+          {/* ASKS (ROBINHOOD CORAL #FF5000) */}
+          <div className="p-6 rounded-2xl bg-[#0B0E0B] border border-white/[0.08] space-y-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
-                <h3 className="text-sm font-bold text-white uppercase">Asks (Sell Listings)</h3>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF5000] animate-pulse" />
+                <h3 className="text-sm font-bold text-white uppercase">
+                  Asks (Sell Listings)
+                </h3>
               </div>
-              <span className="text-xs text-gray-400">{askOrders.length} Orders</span>
+              <span className="text-xs text-gray-400">
+                {askOrders.length} Orders
+              </span>
             </div>
 
             <div className="space-y-2 text-xs">
               <div className="grid grid-cols-4 text-gray-500 font-bold pb-1 text-[10px] uppercase">
-                <span>Price (NEAR)</span>
+                <span>Price (ETH)</span>
                 <span className="text-right">Amount</span>
-                <span className="text-right">Total (NEAR)</span>
+                <span className="text-right">Total (ETH)</span>
                 <span className="text-right">Action</span>
               </div>
 
               {askOrders.map((ask) => {
-                const depthPct = Math.min(100, (ask.totalPrice / 15) * 100);
+                const depthPct = Math.min(100, (ask.totalPrice / 0.08) * 100);
                 return (
                   <div
                     key={ask.id}
-                    className="relative grid grid-cols-4 items-center p-2 rounded-lg bg-[#06080a] border border-[#1c2738]/60 hover:border-rose-500/50 transition-all overflow-hidden"
+                    className="relative grid grid-cols-4 items-center p-2 rounded-lg bg-[#050705] border border-white/[0.08] hover:border-[#FF5000]/60 transition-all overflow-hidden"
                   >
                     <div
-                      className="absolute inset-y-0 right-0 bg-rose-500/10 pointer-events-none transition-all"
+                      className="absolute inset-y-0 right-0 bg-[#FF5000]/12 pointer-events-none transition-all"
                       style={{ width: `${depthPct}%` }}
                     />
-                    <span className="text-rose-400 font-bold relative z-10">{ask.pricePerUnit}</span>
-                    <span className="text-right text-gray-200 relative z-10">{ask.amount.toLocaleString()}</span>
-                    <span className="text-right text-white font-bold relative z-10">{ask.totalPrice}</span>
+                    <span className="text-[#FF6B2B] font-bold relative z-10">
+                      {ask.pricePerUnit}
+                    </span>
+                    <span className="text-right text-gray-200 relative z-10">
+                      {ask.amount.toLocaleString()}
+                    </span>
+                    <span className="text-right text-white font-bold relative z-10">
+                      {ask.totalPrice}
+                    </span>
                     <div className="text-right relative z-10">
                       <button
                         type="button"
                         onClick={() => setSelectedListingToBuy(ask)}
-                        className="px-2.5 py-1 rounded bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 font-bold text-[10px] cursor-pointer"
+                        className="px-2.5 py-1 rounded bg-[#FF5000]/20 hover:bg-[#FF5000]/40 text-[#FF854D] font-bold text-[10px] cursor-pointer"
                       >
                         Buy
                       </button>
@@ -1008,48 +1018,60 @@ function MarketContent() {
               })}
 
               {askOrders.length === 0 && (
-                <div className="p-6 text-center text-gray-500 text-xs">No sell orders listed for ${selectedToken}.</div>
+                <div className="p-6 text-center text-gray-500 text-xs">
+                  No sell orders listed for ${selectedToken}.
+                </div>
               )}
             </div>
           </div>
 
-          {/* BIDS (BUY ORDERS - CYAN/GREEN) */}
-          <div className="p-6 rounded-2xl bg-[#111722] border border-[#1c2738] space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
+          {/* BIDS (ROBINHOOD GREEN #00C805) */}
+          <div className="p-6 rounded-2xl bg-[#0B0E0B] border border-white/[0.08] space-y-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#00EC97] animate-pulse" />
-                <h3 className="text-sm font-bold text-white uppercase">Bids (Buy Orders)</h3>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#00C805] animate-pulse" />
+                <h3 className="text-sm font-bold text-white uppercase">
+                  Bids (Buy Orders)
+                </h3>
               </div>
-              <span className="text-xs text-gray-400">{bidOrders.length} Bids</span>
+              <span className="text-xs text-gray-400">
+                {bidOrders.length} Bids
+              </span>
             </div>
 
             <div className="space-y-2 text-xs">
               <div className="grid grid-cols-4 text-gray-500 font-bold pb-1 text-[10px] uppercase">
-                <span>Price (NEAR)</span>
+                <span>Price (ETH)</span>
                 <span className="text-right">Amount</span>
-                <span className="text-right">Total (NEAR)</span>
+                <span className="text-right">Total (ETH)</span>
                 <span className="text-right">Action</span>
               </div>
 
               {bidOrders.map((bid) => {
-                const depthPct = Math.min(100, (bid.totalPrice / 15) * 100);
+                const depthPct = Math.min(100, (bid.totalPrice / 0.05) * 100);
                 return (
                   <div
                     key={bid.id}
-                    className="relative grid grid-cols-4 items-center p-2 rounded-lg bg-[#06080a] border border-[#1c2738]/60 hover:border-[#00EC97]/50 transition-all overflow-hidden"
+                    className="relative grid grid-cols-4 items-center p-2 rounded-lg bg-[#050705] border border-white/[0.08] hover:border-[#00C805]/60 transition-all overflow-hidden"
                   >
                     <div
-                      className="absolute inset-y-0 right-0 bg-[#00EC97]/10 pointer-events-none transition-all"
+                      className="absolute inset-y-0 right-0 bg-[#00C805]/12 pointer-events-none transition-all"
                       style={{ width: `${depthPct}%` }}
                     />
-                    <span className="text-[#00EC97] font-bold relative z-10">{bid.pricePerUnit}</span>
-                    <span className="text-right text-gray-200 relative z-10">{bid.amount.toLocaleString()}</span>
-                    <span className="text-right text-white font-bold relative z-10">{bid.totalPrice}</span>
+                    <span className="text-[#00C805] font-bold relative z-10">
+                      {bid.pricePerUnit}
+                    </span>
+                    <span className="text-right text-gray-200 relative z-10">
+                      {bid.amount.toLocaleString()}
+                    </span>
+                    <span className="text-right text-white font-bold relative z-10">
+                      {bid.totalPrice}
+                    </span>
                     <div className="text-right relative z-10">
                       <button
                         type="button"
                         onClick={() => setSelectedListingToBuy(bid)}
-                        className="px-2.5 py-1 rounded bg-[#00EC97]/20 hover:bg-[#00EC97]/40 text-[#00EC97] font-bold text-[10px] cursor-pointer"
+                        className="px-2.5 py-1 rounded bg-[#00C805]/20 hover:bg-[#00C805]/40 text-[#CCFF00] font-bold text-[10px] cursor-pointer"
                       >
                         Sell
                       </button>
@@ -1059,28 +1081,31 @@ function MarketContent() {
               })}
 
               {bidOrders.length === 0 && (
-                <div className="p-6 text-center text-gray-500 text-xs">No active buy bids for ${selectedToken}.</div>
+                <div className="p-6 text-center text-gray-500 text-xs">
+                  No active buy bids for ${selectedToken}.
+                </div>
               )}
             </div>
           </div>
-
         </div>
       )}
 
-      {/* VIEW 3: LIVE EXECUTED TRADES LOG STREAM */}
+      {/* VIEW 3: LIVE EXECUTED TRADES */}
       {activeTab === 'trades' && (
-        <div className="p-6 rounded-2xl bg-[#111722] border border-[#1c2738] space-y-4 font-mono">
-          <div className="flex items-center justify-between border-b border-[#1c2738] pb-4">
+        <div className="p-6 rounded-2xl bg-[#0B0E0B] border border-white/[0.08] space-y-4 font-mono">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-[#00EC97] animate-pulse" />
-                <h3 className="text-sm font-bold text-white uppercase">Real-Time Executed Sales & Trades</h3>
+                <Activity className="w-4 h-4 text-[#00C805] animate-pulse" />
+                <h3 className="text-sm font-bold text-white uppercase">
+                  Real-Time Executed QRC-20 Sales
+                </h3>
               </div>
               <p className="text-xs text-gray-400">
-                Live stream of on-chain NRC-20 transactions executed on NEAR Protocol Mainnet.
+                Live stream of on-chain QRC-20 calldata swaps settled on Robinhood Chain (ID {ROBINHOOD_CHAIN_ID}).
               </p>
             </div>
-            <div className="text-xs text-[#00EC97] font-bold px-3 py-1 bg-[#00EC97]/10 border border-[#00EC97]/30 rounded-lg">
+            <div className="text-xs text-[#CCFF00] font-bold px-3 py-1 bg-[#00C805]/12 border border-[#00C805]/35 rounded-lg">
               ● {trades.length} Trades Completed
             </div>
           </div>
@@ -1098,29 +1123,51 @@ function MarketContent() {
                     exit={{ opacity: 0, x: 20 }}
                     className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition-all ${
                       isNew
-                        ? 'border-[#00EC97] bg-[#00EC97]/15 shadow-[0_0_20px_rgba(0,236,151,0.25)]'
-                        : 'border-[#1c2738] bg-[#06080a]'
+                        ? 'border-[#00C805] bg-[#00C805]/15 shadow-[0_0_20px_rgba(0,200,5,0.25)]'
+                        : 'border-white/[0.08] bg-[#050705]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                        trade.type === 'buy' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'
-                      }`}>
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                          trade.type === 'buy'
+                            ? 'bg-[#00C805]/20 text-[#00C805]'
+                            : 'bg-[#FF5000]/20 text-[#FF6B2B]'
+                        }`}
+                      >
                         {trade.type === 'buy' ? 'BUY' : 'SELL'}
                       </span>
-                      <span className="text-white font-bold">{trade.amount.toLocaleString()} ${trade.tick}</span>
-                      <span className="text-gray-400">@ <strong className="text-[#00EC97]">{trade.pricePerUnit} NEAR</strong></span>
+                      <span className="text-white font-bold">
+                        {trade.amount.toLocaleString()} ${trade.tick}
+                      </span>
+                      <span className="text-gray-400">
+                        @{' '}
+                        <strong className="text-[#CCFF00]">
+                          {trade.pricePerUnit} ETH
+                        </strong>
+                      </span>
                     </div>
 
                     <div className="flex items-center gap-4 text-gray-400 text-[11px]">
-                      <span>Total: <strong className="text-white">{trade.totalPrice} NEAR</strong></span>
-                      <span className="hidden md:inline">Buyer: <strong className="text-gray-300">{trade.buyer}</strong></span>
-                      <span className="hidden md:inline">Seller: <strong className="text-gray-300">{trade.seller}</strong></span>
-                      
+                      <span>
+                        Total:{' '}
+                        <strong className="text-white">
+                          {trade.totalPrice} ETH
+                        </strong>
+                      </span>
+                      <span className="hidden md:inline">
+                        Buyer:{' '}
+                        <strong className="text-gray-300">{trade.buyer}</strong>
+                      </span>
+                      <span className="hidden md:inline">
+                        Seller:{' '}
+                        <strong className="text-gray-300">{trade.seller}</strong>
+                      </span>
+
                       <button
                         type="button"
                         onClick={() => setRawCalldataModal(trade)}
-                        className="text-[#00E5FF] hover:underline flex items-center gap-1 font-bold cursor-pointer"
+                        className="text-[#CCFF00] hover:underline flex items-center gap-1 font-bold cursor-pointer"
                       >
                         <Terminal className="w-3 h-3" />
                         <span>Inspect Payload</span>
@@ -1136,13 +1183,15 @@ function MarketContent() {
 
       {/* VIEW 4: MY ACTIVE ORDERS */}
       {activeTab === 'my-orders' && (
-        <div className="p-6 rounded-2xl bg-[#111722] border border-[#1c2738] space-y-4 font-mono">
-          <div className="flex items-center justify-between border-b border-[#1c2738] pb-4">
-            <h3 className="text-sm font-bold text-white uppercase">My Active Listings & Bids</h3>
+        <div className="p-6 rounded-2xl bg-[#0B0E0B] border border-white/[0.08] space-y-4 font-mono">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <h3 className="text-sm font-bold text-white uppercase">
+              My Active Listings & Bids
+            </h3>
             <button
               type="button"
               onClick={() => setIsCreateModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-xl bg-[#00EC97] text-black font-bold text-xs"
+              className="px-3.5 py-1.5 rounded-xl bg-[#CCFF00] text-black font-bold text-xs cursor-pointer"
             >
               + List Inscription
             </button>
@@ -1152,24 +1201,32 @@ function MarketContent() {
             {userListings.map((order) => (
               <div
                 key={order.id}
-                className="p-4 rounded-xl bg-[#06080a] border border-[#1c2738] flex items-center justify-between gap-4 text-xs"
+                className="p-4 rounded-xl bg-[#050705] border border-white/[0.08] flex items-center justify-between gap-4 text-xs"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="text-white font-bold">{order.id}</span>
-                    <span className="px-2 py-0.5 rounded bg-[#00EC97]/20 text-[#00EC97] text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded bg-[#00C805]/20 text-[#CCFF00] text-[10px] font-bold">
                       {order.type.toUpperCase()} ${order.tick}
                     </span>
                   </div>
                   <p className="text-gray-400">
-                    Amount: <strong className="text-white">{order.amount.toLocaleString()}</strong> @ <strong className="text-[#00EC97]">{order.pricePerUnit} NEAR</strong> (Total: {order.totalPrice} NEAR)
+                    Amount:{' '}
+                    <strong className="text-white">
+                      {order.amount.toLocaleString()}
+                    </strong>{' '}
+                    @{' '}
+                    <strong className="text-[#00C805]">
+                      {order.pricePerUnit} ETH
+                    </strong>{' '}
+                    (Total: {order.totalPrice} ETH)
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handleCancelUserOrder(order.id)}
-                  className="px-3 py-1.5 rounded-lg border border-rose-500/40 text-rose-400 hover:bg-rose-500/20 text-xs font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-[#FF5000]/45 text-[#FF7840] hover:bg-[#FF5000]/20 text-xs font-bold cursor-pointer"
                 >
                   Cancel Order
                 </button>
@@ -1182,7 +1239,7 @@ function MarketContent() {
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(true)}
-                  className="px-4 py-2 rounded-xl bg-[#00EC97]/20 text-[#00EC97] font-bold text-xs"
+                  className="px-4 py-2 rounded-xl bg-[#00C805]/20 text-[#CCFF00] font-bold text-xs cursor-pointer"
                 >
                   + Create Your First Listing
                 </button>
@@ -1192,9 +1249,7 @@ function MarketContent() {
         </div>
       )}
 
-      {/* ═══════════════════════════════════════════════════════════════
-          MODAL 1: CONFIRM PURCHASE / TAKE ORDER MODAL
-          ═══════════════════════════════════════════════════════════════ */}
+      {/* MODAL 1: CONFIRM PURCHASE */}
       <AnimatePresence>
         {selectedListingToBuy && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
@@ -1202,12 +1257,14 @@ function MarketContent() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="w-full max-w-md p-6 rounded-3xl bg-[#111722] border border-[#00EC97]/40 shadow-2xl space-y-5 font-mono text-xs relative overflow-hidden"
+              className="w-full max-w-md p-6 rounded-3xl bg-[#0B0E0B] border border-[#00C805]/50 shadow-2xl space-y-5 font-mono text-xs relative overflow-hidden"
             >
-              <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div className="flex items-center gap-2">
-                  <ShoppingBag className="w-5 h-5 text-[#00EC97]" />
-                  <h3 className="text-base font-bold text-white uppercase">Confirm Trade Execution</h3>
+                  <ShoppingBag className="w-5 h-5 text-[#00C805]" />
+                  <h3 className="text-base font-bold text-white uppercase">
+                    Confirm Trade Execution
+                  </h3>
                 </div>
                 <button
                   type="button"
@@ -1218,38 +1275,45 @@ function MarketContent() {
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#06080a] border border-[#1c2738] space-y-2">
+              <div className="p-4 rounded-xl bg-[#050705] border border-white/[0.08] space-y-2">
                 <div className="flex justify-between text-gray-400">
                   <span>Inscription Item:</span>
-                  <strong className="text-white">{selectedListingToBuy.amount.toLocaleString()} ${selectedListingToBuy.tick}</strong>
-                </div>
-                <div className="flex justify-between text-gray-400">
-                  <span>Unit Price:</span>
-                  <strong className="text-white">{selectedListingToBuy.pricePerUnit} NEAR</strong>
-                </div>
-                <div className="flex justify-between text-gray-400">
-                  <span>Payment Recipient Wallet:</span>
-                  <strong className="text-[#00E5FF] font-mono text-[10px] truncate max-w-[170px]" title={NEAR_MINT_TREASURY}>
-                    {NEAR_MINT_TREASURY}
+                  <strong className="text-white">
+                    {selectedListingToBuy.amount.toLocaleString()} $
+                    {selectedListingToBuy.tick}
                   </strong>
                 </div>
-                <div className="flex justify-between text-gray-400 pt-2 border-t border-[#1c2738]">
-                  <span className="text-white font-bold">Total Payment:</span>
-                  <strong className="text-[#00FFA3] text-base font-black">{selectedListingToBuy.totalPrice} NEAR</strong>
+                <div className="flex justify-between text-gray-400">
+                  <span>Price / 1K:</span>
+                  <strong className="text-white">
+                    {selectedListingToBuy.pricePerUnit} ETH
+                  </strong>
+                </div>
+                <div className="flex justify-between text-gray-400">
+                  <span>Settlement Router:</span>
+                  <strong className="text-[#CCFF00] font-mono text-[10px] truncate max-w-[170px]">
+                    {ROBINHOOD_MINT_TREASURY}
+                  </strong>
+                </div>
+                <div className="flex justify-between text-gray-400 pt-2 border-t border-white/[0.08]">
+                  <span className="text-white font-bold">Total Settlement:</span>
+                  <strong className="text-[#CCFF00] text-base font-black">
+                    {selectedListingToBuy.totalPrice} ETH
+                  </strong>
                 </div>
               </div>
 
               <div className="space-y-1 text-gray-400 text-[11px]">
-                <p>✓ Zero Protocol Fee Promotion Active (0% fee)</p>
-                <p>✓ Instant Atomic Calldata Swap on NEAR Layer 1</p>
-                <p>✓ Network Gas: &lt; 0.00005 NEAR</p>
+                <p>✓ 0% Protocol Fee Promotion Active</p>
+                <p>✓ Atomic QRC-20 Calldata Swap on Robinhood Chain (4663)</p>
+                <p>✓ L2 Gas: &lt; 0.000005 ETH (~100ms FCFS)</p>
               </div>
 
               <div className="pt-2 flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setSelectedListingToBuy(null)}
-                  className="w-1/2 py-3 rounded-xl border border-[#1c2738] bg-[#06080a] text-gray-300 font-bold cursor-pointer"
+                  className="w-1/2 py-3 rounded-xl border border-white/[0.08] bg-[#050705] text-gray-300 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1258,13 +1322,13 @@ function MarketContent() {
                   type="button"
                   onClick={handleExecuteBuy}
                   disabled={isBuying}
-                  className="w-1/2 py-3 rounded-xl bg-[#00EC97] hover:bg-[#00FFA3] text-black font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(0,236,151,0.3)] disabled:opacity-50"
+                  className="w-1/2 py-3 rounded-xl bg-[#00C805] hover:bg-[#D9FF3D] text-black font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(0,200,5,0.35)] disabled:opacity-50"
                 >
                   {isBuying ? (
-                    <span>Signing on NEAR...</span>
+                    <span>Signing...</span>
                   ) : (
                     <>
-                      <span>Execute Purchase</span>
+                      <span>Execute Swap</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -1275,9 +1339,7 @@ function MarketContent() {
         )}
       </AnimatePresence>
 
-      {/* ═══════════════════════════════════════════════════════════════
-          MODAL 2: CREATE NEW LISTING / PLACE BID MODAL
-          ═══════════════════════════════════════════════════════════════ */}
+      {/* MODAL 2: CREATE LISTING / BID */}
       <AnimatePresence>
         {isCreateModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
@@ -1285,10 +1347,12 @@ function MarketContent() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="w-full max-w-md p-6 rounded-3xl bg-[#111722] border border-[#00EC97]/40 shadow-2xl space-y-5 font-mono text-xs relative"
+              className="w-full max-w-md p-6 rounded-3xl bg-[#0B0E0B] border border-[#00C805]/50 shadow-2xl space-y-5 font-mono text-xs relative"
             >
-              <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
-                <h3 className="text-base font-bold text-white uppercase">List Inscription / Place Bid</h3>
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <h3 className="text-base font-bold text-white uppercase">
+                  List Inscription / Place Bid
+                </h3>
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
@@ -1299,13 +1363,14 @@ function MarketContent() {
               </div>
 
               <form onSubmit={handleCreateOrder} className="space-y-4">
-                {/* Type Selector */}
-                <div className="grid grid-cols-2 gap-2 p-1 bg-[#06080a] rounded-xl border border-[#1c2738]">
+                <div className="grid grid-cols-2 gap-2 p-1 bg-[#050705] rounded-xl border border-white/[0.08]">
                   <button
                     type="button"
                     onClick={() => setCreateType('sell')}
-                    className={`py-2 rounded-lg font-bold transition-all ${
-                      createType === 'sell' ? 'bg-[#00EC97] text-black' : 'text-gray-400'
+                    className={`py-2 rounded-lg font-bold transition-all cursor-pointer ${
+                      createType === 'sell'
+                        ? 'bg-[#CCFF00] text-black'
+                        : 'text-gray-400'
                     }`}
                   >
                     Sell Listing (Ask)
@@ -1313,66 +1378,76 @@ function MarketContent() {
                   <button
                     type="button"
                     onClick={() => setCreateType('buy')}
-                    className={`py-2 rounded-lg font-bold transition-all ${
-                      createType === 'buy' ? 'bg-[#00E5FF] text-black' : 'text-gray-400'
+                    className={`py-2 rounded-lg font-bold transition-all cursor-pointer ${
+                      createType === 'buy'
+                        ? 'bg-[#CCFF00] text-black'
+                        : 'text-gray-400'
                     }`}
                   >
                     Buy Bid (Order)
                   </button>
                 </div>
 
-                {/* Token */}
                 <div className="space-y-1">
-                  <label className="text-gray-400 font-bold">Select Token Ticker:</label>
+                  <label className="text-gray-400 font-bold">
+                    Select QRC-20 Ticker:
+                  </label>
                   <select
                     value={createToken}
                     onChange={(e) => setCreateToken(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-[#06080a] border border-[#1c2738] text-white font-mono focus:outline-none focus:border-[#00EC97]"
+                    className="w-full p-2.5 rounded-xl bg-[#050705] border border-white/[0.08] text-white font-mono focus:outline-none focus:border-[#CCFF00]"
                   >
-                    <option value="NERA">$NERA (NRC-20 Genesis)</option>
-                    <option value="NINS">$NINS (NEAR Inscriptions)</option>
+                    <option value="QHOOD">$QHOOD (Quantum Hood Genesis)</option>
+                    <option value="HOODI">$HOODI (Robinhood Ecosystem)</option>
                   </select>
                 </div>
 
-                {/* Inscription Amount */}
                 <div className="space-y-1">
-                  <label className="text-gray-400 font-bold">Inscription Amount:</label>
+                  <label className="text-gray-400 font-bold">
+                    Inscription Amount:
+                  </label>
                   <input
                     type="number"
                     value={createAmount}
                     onChange={(e) => setCreateAmount(e.target.value)}
                     placeholder="e.g. 1000"
-                    className="w-full p-2.5 rounded-xl bg-[#06080a] border border-[#1c2738] text-white font-mono focus:outline-none focus:border-[#00EC97]"
+                    className="w-full p-2.5 rounded-xl bg-[#050705] border border-white/[0.08] text-white font-mono focus:outline-none focus:border-[#CCFF00]"
                   />
                 </div>
 
-                {/* Price Per Unit */}
                 <div className="space-y-1">
-                  <label className="text-gray-400 font-bold">Unit Price (NEAR per item):</label>
+                  <label className="text-gray-400 font-bold">
+                    Price per 1,000 Units (ETH):
+                  </label>
                   <input
                     type="number"
-                    step="0.01"
+                    step="0.0001"
                     value={createUnitPrice}
                     onChange={(e) => setCreateUnitPrice(e.target.value)}
-                    placeholder="e.g. 0.50"
-                    className="w-full p-2.5 rounded-xl bg-[#06080a] border border-[#1c2738] text-white font-mono focus:outline-none focus:border-[#00EC97]"
+                    placeholder="e.g. 0.0025"
+                    className="w-full p-2.5 rounded-xl bg-[#050705] border border-white/[0.08] text-white font-mono focus:outline-none focus:border-[#CCFF00]"
                   />
                 </div>
 
-                {/* Total */}
-                <div className="p-3 rounded-xl bg-[#06080a] border border-[#1c2738] flex justify-between">
-                  <span className="text-gray-400">Total NEAR Value:</span>
-                  <strong className="text-[#00FFA3] text-sm">
-                    {(Number(createAmount || 0) * Number(createUnitPrice || 0)).toFixed(2)} NEAR
+                <div className="p-3 rounded-xl bg-[#050705] border border-white/[0.08] flex justify-between">
+                  <span className="text-gray-400">Total ETH Value:</span>
+                  <strong className="text-[#CCFF00] text-sm">
+                    {(
+                      (Number(createAmount || 0) / 1000) *
+                      Number(createUnitPrice || 0)
+                    ).toFixed(4)}{' '}
+                    ETH
                   </strong>
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmittingOrder}
-                  className="w-full py-3 rounded-xl bg-[#00EC97] hover:bg-[#00FFA3] text-black font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(0,236,151,0.3)] disabled:opacity-50"
+                  className="w-full py-3 rounded-xl bg-[#00C805] hover:bg-[#D9FF3D] text-black font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(0,200,5,0.35)] disabled:opacity-50"
                 >
-                  {isSubmittingOrder ? 'Publishing Order to NEAR...' : 'Broadcast Order on Market'}
+                  {isSubmittingOrder
+                    ? 'Publishing to Robinhood DEX...'
+                    : 'Broadcast Order on Quantum Hood'}
                 </button>
               </form>
             </motion.div>
@@ -1380,9 +1455,7 @@ function MarketContent() {
         )}
       </AnimatePresence>
 
-      {/* ═══════════════════════════════════════════════════════════════
-          MODAL 3: RAW CALLDATA INSPECTOR MODAL
-          ═══════════════════════════════════════════════════════════════ */}
+      {/* MODAL 3: RAW CALLDATA INSPECTOR */}
       <AnimatePresence>
         {rawCalldataModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
@@ -1390,12 +1463,14 @@ function MarketContent() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="w-full max-w-lg p-6 rounded-3xl bg-[#111722] border border-[#00EC97]/40 shadow-2xl space-y-4 font-mono text-xs relative"
+              className="w-full max-w-lg p-6 rounded-3xl bg-[#0B0E0B] border border-[#00C805]/50 shadow-2xl space-y-4 font-mono text-xs relative"
             >
-              <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[#00EC97]" />
-                  <h3 className="text-sm font-bold text-white">NEAR L1 Inscription Payload</h3>
+                  <Terminal className="w-4 h-4 text-[#00C805]" />
+                  <h3 className="text-sm font-bold text-white">
+                    Robinhood Chain QRC-20 Payload
+                  </h3>
                 </div>
                 <button
                   type="button"
@@ -1406,20 +1481,21 @@ function MarketContent() {
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#06080a] border border-[#1c2738] space-y-2 text-[#00FFA3] whitespace-pre font-mono overflow-x-auto text-[11px]">
+              <div className="p-4 rounded-xl bg-[#050705] border border-white/[0.08] space-y-2 text-[#CCFF00] whitespace-pre font-mono overflow-x-auto text-[11px]">
                 {JSON.stringify(
                   {
-                    p: 'nrc-20',
+                    p: 'qrc-20',
                     op: 'market_' + rawCalldataModal.type,
                     tick: rawCalldataModal.tick,
                     amt: rawCalldataModal.amount.toString(),
-                    price_near: rawCalldataModal.pricePerUnit.toString(),
-                    total_near: rawCalldataModal.totalPrice.toString(),
+                    price_eth: rawCalldataModal.pricePerUnit.toString(),
+                    total_eth: rawCalldataModal.totalPrice.toString(),
                     buyer: rawCalldataModal.buyer,
                     seller: rawCalldataModal.seller,
                     tx_hash: rawCalldataModal.txHash,
-                    network: 'near-mainnet',
-                    consensus: 'nightshade_shard_0',
+                    network: 'robinhood-chain-mainnet',
+                    chain_id: ROBINHOOD_CHAIN_ID,
+                    sequencer: 'arbitrum_nitro_fcfs',
                   },
                   null,
                   2
@@ -1427,13 +1503,19 @@ function MarketContent() {
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-gray-400 text-[10px]">Tx Hash: {rawCalldataModal.txHash.slice(0, 16)}...</span>
+                <span className="text-gray-400 text-[10px]">
+                  Tx Hash: {rawCalldataModal.txHash.slice(0, 18)}...
+                </span>
                 <button
                   type="button"
                   onClick={() => handleCopy(rawCalldataModal.txHash)}
-                  className="px-3 py-1.5 rounded-lg bg-[#00EC97]/20 text-[#00EC97] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#00C805]/20 text-[#CCFF00] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
                 >
-                  {copiedText ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedText ? (
+                    <Check className="w-3.5 h-3.5 text-[#00C805]" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
                   <span>{copiedText ? 'Copied' : 'Copy Hash'}</span>
                 </button>
               </div>
@@ -1441,14 +1523,19 @@ function MarketContent() {
           </div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }
 
 export default function MarketPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-mono text-sm text-[#00EC97]">Loading NEAR Marketplace...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center font-mono text-sm text-[#00C805]">
+          Loading Quantum Hood Marketplace...
+        </div>
+      }
+    >
       <MarketContent />
     </Suspense>
   );

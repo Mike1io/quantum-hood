@@ -4,22 +4,27 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Flame, 
-  Wallet, 
-  Menu, 
-  X, 
-  LogOut, 
-  ChevronDown, 
-  ExternalLink, 
-  Copy, 
-  Check 
+import {
+  Wallet,
+  Menu,
+  X,
+  LogOut,
+  ChevronDown,
+  ExternalLink,
+  Copy,
+  Check,
+  Radio,
+  ArrowRight,
 } from 'lucide-react';
 import { useLanguage } from './language-context';
 import { LanguageSwitcher } from './language-switcher';
-import { useNearWallet } from './near-wallet-context';
+import {
+  useRobinhoodWallet,
+  ROBINHOOD_EXPLORER_URL,
+  ROBINHOOD_CHAIN_ID,
+} from './robinhood-wallet-context';
 
-export const NERA_CA = 'nera.near';
+export const QHOOD_CONTRACT_REF = '0x1d81...abed';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -27,21 +32,27 @@ export function Navbar() {
   const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const { t } = useLanguage();
-  const { isConnected, isConnecting, displayAddress, address, balanceNear, disconnect, openInstallModal } = useNearWallet();
-  
-  const NEAR_ORG_URL = 'https://near.org/';
-  const EXPLORER_URL = 'https://nearblocks.io';
+  const {
+    isConnected,
+    isConnecting,
+    isSimulated,
+    isCorrectNetwork,
+    displayAddress,
+    address,
+    balanceEth,
+    switchToRobinhoodChain,
+    disconnect,
+    openInstallModal,
+  } = useRobinhoodWallet();
 
   const navLinks = [
-    { name: t('nav_home'), href: '/' },
-    { name: t('nav_mint'), href: '/mint' },
-    { name: t('nav_deploy'), href: '/deploy' },
-    { name: t('nav_market'), href: '/market' },
-    { name: t('nav_transfer'), href: '/transfer' },
-    { name: t('nav_airdrop'), href: '/airdrop' },
+    { name: t('nav_home'), href: '/', badge: null },
+    { name: t('nav_mint'), href: '/mint', badge: 'LIVE' as const },
+    { name: t('nav_deploy'), href: '/deploy', badge: null },
+    { name: t('nav_market'), href: '/market', badge: null },
+    { name: t('nav_docs'), href: '/docs', badge: null },
+    { name: t('nav_airdrop'), href: '/airdrop', badge: '20K' as const },
   ];
-
-  const toggleMenu = () => setIsOpen(!isOpen);
 
   const copyAddress = () => {
     if (address) {
@@ -52,174 +63,236 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#06080a]/90 backdrop-blur-xl border-b border-[#1c2738]">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-        
-        {/* Brand */}
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center bg-black border border-[#00EC97]/40 group-hover:border-[#00EC97] shadow-[0_0_20px_rgba(0,236,151,0.35)] transition-all">
-              <img
-                src="/near-inscriptions-logo.png"
-                alt="Near Inscriptions"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-mono font-bold tracking-wider text-[14px] text-[#f3f7fa] group-hover:text-[#00EC97] transition-colors flex items-center gap-1.5">
-                Near Inscriptions
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97] animate-pulse" />
-              </span>
-              <span className="text-[9px] font-mono text-[#00EC97] tracking-widest uppercase">
-                NRC-20 PROTOCOL TERMINAL
-              </span>
-            </div>
-          </Link>
-
-          <a
-            href={NEAR_ORG_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[rgba(0,236,151,0.08)] border border-[rgba(0,236,151,0.25)] text-[#00EC97] text-[10px] font-mono font-medium hover:bg-[rgba(0,236,151,0.15)] transition-all"
+    <header className="sticky top-0 z-50 w-full bg-[#040604]/85 backdrop-blur-xl border-b border-white/[0.06]">
+      {/* Top Signature Announcement Strip */}
+      <div className="w-full bg-[#020402] border-b border-white/[0.06] py-2 px-4">
+        <div className="max-w-[1400px] mx-auto flex items-center justify-center gap-2.5 text-[11px] font-mono flex-wrap text-center">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00C805] animate-pulse" />
+            <span className="px-2 py-0.5 rounded-full bg-[#CCFF00] text-black font-black text-[9px] tracking-wider uppercase">
+              PHASE 1 LIVE
+            </span>
+          </span>
+          <span className="text-gray-300">
+            Quantum Hood — The First Quantum Inscription on Robinhood Chain
+          </span>
+          <span className="text-gray-600 hidden sm:inline">•</span>
+          <span className="text-gray-400 hidden sm:inline">
+            Chain ID {ROBINHOOD_CHAIN_ID} · QRC-20
+          </span>
+          <Link
+            href="/mint"
+            className="text-[#CCFF00] hover:underline font-bold inline-flex items-center gap-1"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97] animate-pulse" />
-            <span>{t('nav_powered_by_near')}</span>
-            <ExternalLink className="w-2.5 h-2.5 opacity-60" />
-          </a>
+            <span>Mint $QHOOD</span>
+            <ArrowRight className="w-3 h-3" />
+          </Link>
         </div>
+      </div>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-7">
+      {/* Main Navigation Row */}
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+        {/* Brand */}
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
+          <div className="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center bg-black shadow-[0_0_24px_rgba(204,255,0,0.28)] group-hover:shadow-[0_0_32px_rgba(204,255,0,0.45)] transition-all">
+            <img
+              src="/quantum-hood-logo.png"
+              alt="Quantum Hood"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-display font-black tracking-tight text-[16px] leading-tight flex items-center gap-1">
+              <span className="text-white">QUANTUM</span>
+              <span className="text-[#CCFF00]">HOOD</span>
+            </span>
+            <span className="text-[8.5px] font-mono text-[#7c887c] tracking-[0.14em] uppercase mt-0.5">
+              FIRST QUANTUM INSCRIPTION · ROBINHOOD
+            </span>
+          </div>
+        </Link>
+
+        {/* Center Floating Pill Nav (Signature quantumhood.site motif) */}
+        <nav className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#0B0E0B]/95 border border-white/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.6)]">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`font-mono text-[13px] tracking-wide transition-all relative py-1 ${
+                className={`px-4 py-1.5 rounded-full text-[13px] font-sans font-semibold transition-all flex items-center gap-1.5 ${
                   isActive
-                    ? 'text-[#00EC97] font-semibold'
-                    : 'text-[#b5c4d6] hover:text-white'
+                    ? 'bg-[#CCFF00] text-black font-bold shadow-[0_0_18px_rgba(204,255,0,0.35)]'
+                    : 'text-[#a3ada3] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                {link.name}
-                {isActive && (
-                  <motion.div
-                    layoutId="navbar-indicator"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#00EC97] via-[#00FFA3] to-[#00E5FF] rounded-full"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
+                <span>{link.name}</span>
+                {link.badge && (
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[9px] font-mono font-black tracking-wider ${
+                      isActive
+                        ? 'bg-black/15 text-black'
+                        : link.badge === 'LIVE'
+                        ? 'bg-[#00C805]/15 text-[#00C805] border border-[#00C805]/40'
+                        : 'bg-[#CCFF00]/12 text-[#CCFF00] border border-[#CCFF00]/30'
+                    }`}
+                  >
+                    {link.badge}
+                  </span>
                 )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Section: Language switcher, Twitter & Wallet Connection */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Controls */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <a
-            href="https://x.com/NearIscriptions"
+            href="https://x.com/Quantum_hood"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-8 h-8 rounded-xl bg-[#111722] border border-[#1c2738] text-gray-300 hover:text-[#00EC97] hover:border-[#00EC97]/50 transition-all shadow-[0_0_10px_rgba(0,236,151,0.1)]"
-            title="Follow @NearIscriptions on X"
+            className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0E0B] border border-white/[0.1] text-gray-300 hover:text-[#CCFF00] hover:border-[#CCFF00]/50 transition-all"
+            title="Follow @Quantum_hood on X"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 fill-current" fill="currentColor">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="w-3.5 h-3.5 fill-current"
+              fill="currentColor"
+            >
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
           </a>
 
           <LanguageSwitcher />
 
-          {/* Wallet Connection */}
+          {/* Wallet Pill CTA */}
           <div className="relative">
             {!isConnected ? (
               <button
                 type="button"
                 onClick={() => openInstallModal()}
                 disabled={isConnecting}
-                title="Choose NEAR Wallet (Meteor, MyNearWallet, etc.)"
-                className="btn-near-primary text-xs font-mono !py-2 !px-3.5 cursor-pointer shadow-[0_0_20px_rgba(0,236,151,0.25)]"
+                className="btn-rh-primary text-xs !py-2.5 !px-4.5 cursor-pointer"
               >
-                <img src="/meteor-logo.svg" alt="NEAR Wallet" className="w-4 h-4 rounded-md object-contain" />
-                <span>{isConnecting ? t('nav_connecting') : t('nav_connect_wallet')}</span>
+                <Wallet className="w-3.5 h-3.5 text-black" />
+                <span>
+                  {isConnecting ? t('nav_connecting') : t('nav_connect_wallet')}
+                </span>
+                <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded-full bg-black text-[#CCFF00] font-mono text-[9px] font-black">
+                  L2
+                </span>
               </button>
             ) : (
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setIsAccountDropdownOpen(!isAccountDropdownOpen)}
-                  className="btn-near-secondary flex items-center gap-2 !py-2 !px-3.5 text-xs font-mono cursor-pointer border-[#00EC97]/40"
+                  className="btn-rh-secondary flex items-center gap-2 !py-2 !px-4 text-xs font-mono cursor-pointer border-[#CCFF00]/40"
                 >
-                  <div className="w-2 h-2 rounded-full bg-[#00EC97] animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-[#00C805] animate-pulse shadow-[0_0_8px_#00C805]" />
                   <span className="font-bold text-white">{displayAddress}</span>
-                  <span className="text-[#00EC97] font-bold">({balanceNear} NEAR)</span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-gray-400 transition-transform ${isAccountDropdownOpen ? 'rotate-180' : ''}`} />
+                  <span className="text-[#CCFF00] font-bold hidden sm:inline">
+                    {balanceEth} ETH
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-gray-400 transition-transform ${
+                      isAccountDropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
 
-                {/* Account Dropdown */}
                 <AnimatePresence>
                   {isAccountDropdownOpen && (
                     <>
-                      <div 
-                        className="fixed inset-0 z-40" 
-                        onClick={() => setIsAccountDropdownOpen(false)} 
+                      <div
+                        className="fixed inset-0 z-40"
+                        onClick={() => setIsAccountDropdownOpen(false)}
                       />
                       <motion.div
-                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        initial={{ opacity: 0, y: 8, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.96 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#0d1117] border border-[#00EC97]/30 shadow-[0_15px_50px_rgba(0,0,0,0.8)] p-4 z-50 space-y-3 font-mono text-xs backdrop-blur-xl"
+                        className="absolute right-0 mt-2.5 w-76 rounded-2xl bg-[#0B0E0B] border border-white/[0.12] shadow-[0_24px_60px_rgba(0,0,0,0.95)] p-4 z-50 space-y-3 font-mono text-xs backdrop-blur-xl"
                       >
-                        <div className="flex items-center justify-between border-b border-[#1c2738] pb-3">
-                          <span className="text-gray-400 text-[10px] uppercase tracking-wider">{t('nav_shielded_address')}</span>
-                          <span className="inline-flex items-center gap-1 text-[#00EC97] text-[10px] font-bold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#00EC97]" />
-                            MAINNET
+                        <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                          <span className="text-gray-400 text-[10px] uppercase tracking-wider">
+                            {t('nav_wallet_address')}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 text-[#CCFF00] text-[10px] font-bold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#00C805]" />
+                            {isSimulated
+                              ? `SANDBOX · ${ROBINHOOD_CHAIN_ID}`
+                              : `CHAIN ${ROBINHOOD_CHAIN_ID}`}
                           </span>
                         </div>
 
-                        {/* Full NEAR Account ID */}
-                        <div className="p-2.5 rounded-xl bg-[#06080A] border border-[#1c2738] flex items-center justify-between gap-2">
-                          <span className="text-[11px] text-gray-300 font-mono truncate select-all">{address}</span>
+                        <div className="p-2.5 rounded-xl bg-[#040604] border border-white/[0.08] flex items-center justify-between gap-2">
+                          <span className="text-[11px] text-gray-300 font-mono truncate select-all">
+                            {address}
+                          </span>
                           <button
                             type="button"
                             onClick={copyAddress}
-                            className="p-1 rounded bg-[#111722] hover:bg-[#1c2738] text-gray-400 hover:text-white transition-colors shrink-0 cursor-pointer"
-                            title="Copy NEAR Account"
+                            className="p-1 rounded bg-[#121712] hover:bg-white/10 text-gray-400 hover:text-white transition-colors shrink-0 cursor-pointer"
+                            title="Copy EVM Address"
                           >
-                            {copied ? <Check className="w-3.5 h-3.5 text-[#00EC97]" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copied ? (
+                              <Check className="w-3.5 h-3.5 text-[#CCFF00]" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" />
+                            )}
                           </button>
                         </div>
 
-                        {/* Balance */}
                         <div className="flex items-center justify-between px-1 text-xs">
-                          <span className="text-gray-400">Balance:</span>
-                          <span className="font-bold text-[#00EC97]">{balanceNear} NEAR</span>
+                          <span className="text-gray-400">Robinhood ETH:</span>
+                          <span className="font-bold text-[#CCFF00]">
+                            {balanceEth} ETH
+                          </span>
                         </div>
 
-                        {/* Links */}
-                        <div className="space-y-1 pt-1 border-t border-[#1c2738]">
+                        {!isCorrectNetwork && (
+                          <button
+                            type="button"
+                            onClick={() => switchToRobinhoodChain()}
+                            className="w-full py-2 px-3 rounded-xl bg-[#FF5000]/15 border border-[#FF5000]/40 text-[#FF7840] hover:bg-[#FF5000]/25 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                          >
+                            <Radio className="w-3.5 h-3.5" />
+                            <span>Switch to Robinhood Chain (4663)</span>
+                          </button>
+                        )}
+
+                        <div className="space-y-1 pt-1 border-t border-white/[0.08]">
                           <Link
                             href="/my-inscriptions"
                             onClick={() => setIsAccountDropdownOpen(false)}
-                            className="flex items-center gap-2 p-2 rounded-lg text-gray-300 hover:text-[#00EC97] hover:bg-[#111722] transition-colors"
+                            className="flex items-center gap-2 p-2 rounded-lg text-gray-300 hover:text-[#CCFF00] hover:bg-white/[0.04] transition-colors"
                           >
-                            <Wallet className="w-3.5 h-3.5" />
+                            <Wallet className="w-3.5 h-3.5 text-[#CCFF00]" />
                             <span>{t('nav_portfolio_link')}</span>
+                          </Link>
+
+                          <Link
+                            href="/transfer"
+                            onClick={() => setIsAccountDropdownOpen(false)}
+                            className="flex items-center gap-2 p-2 rounded-lg text-gray-300 hover:text-[#CCFF00] hover:bg-white/[0.04] transition-colors"
+                          >
+                            <ArrowRight className="w-3.5 h-3.5 text-[#00C805]" />
+                            <span>{t('nav_transfer')} QRC-20</span>
                           </Link>
 
                           {address && (
                             <a
-                              href={`${EXPLORER_URL}/address/${address}`}
+                              href={`${ROBINHOOD_EXPLORER_URL}/address/${address}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center justify-between p-2 rounded-lg text-gray-300 hover:text-[#00EC97] hover:bg-[#111722] transition-colors"
+                              className="flex items-center justify-between p-2 rounded-lg text-gray-300 hover:text-[#CCFF00] hover:bg-white/[0.04] transition-colors"
                             >
                               <div className="flex items-center gap-2">
-                                <ExternalLink className="w-3.5 h-3.5" />
-                                <span>View on NearBlocks</span>
+                                <ExternalLink className="w-3.5 h-3.5 text-[#00C805]" />
+                                <span>Robinhood Explorer</span>
                               </div>
                               <ExternalLink className="w-3 h-3 opacity-60" />
                             </a>
@@ -231,7 +304,7 @@ export function Navbar() {
                               disconnect();
                               setIsAccountDropdownOpen(false);
                             }}
-                            className="w-full flex items-center gap-2 p-2 rounded-lg text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2 p-2 rounded-lg text-[#FF6B2B] hover:text-[#FF5000] hover:bg-[#FF5000]/10 transition-colors cursor-pointer"
                           >
                             <LogOut className="w-3.5 h-3.5" />
                             <span>{t('nav_disconnect')}</span>
@@ -247,8 +320,8 @@ export function Navbar() {
 
           {/* Mobile menu button */}
           <button
-            onClick={toggleMenu}
-            className="md:hidden p-2 rounded-lg bg-[#111722] border border-[#1c2738] text-gray-300 hover:text-white"
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden p-2 rounded-full bg-[#0B0E0B] border border-white/[0.1] text-gray-300 hover:text-white"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -263,34 +336,34 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-[#1c2738] bg-[#06080A]/95 px-4 py-4 space-y-3 font-mono backdrop-blur-xl"
+            className="lg:hidden border-t border-white/[0.08] bg-[#040604]/98 px-4 py-4 space-y-2 font-sans backdrop-blur-xl"
           >
-            {navLinks.map((link) => {
+            {[
+              ...navLinks,
+              { name: t('nav_transfer'), href: '/transfer', badge: null },
+              { name: t('nav_portfolio_link'), href: '/my-inscriptions', badge: null },
+            ].map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`block py-2 text-sm tracking-wide ${
-                    isActive ? 'text-[#00EC97] font-bold' : 'text-gray-300 hover:text-white'
+                  className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold ${
+                    isActive
+                      ? 'bg-[#CCFF00] text-black font-bold'
+                      : 'text-gray-300 hover:bg-white/[0.05] hover:text-white'
                   }`}
                 >
-                  {link.name}
+                  <span>{link.name}</span>
+                  {link.badge && (
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-black/20">
+                      {link.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
-
-            <div className="pt-3 border-t border-[#1c2738] flex flex-col gap-2">
-              <Link
-                href="/my-inscriptions"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 py-2 text-xs text-[#00EC97]"
-              >
-                <Wallet className="w-4 h-4" />
-                <span>{t('nav_portfolio_link')}</span>
-              </Link>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
