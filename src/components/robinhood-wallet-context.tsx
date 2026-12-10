@@ -13,7 +13,7 @@ export const ROBINHOOD_RPC_ENDPOINT = 'https://rpc.mainnet.chain.robinhood.com';
 export const ROBINHOOD_MINT_TREASURY =
   process.env.NEXT_PUBLIC_ROBINHOOD_TREASURY ||
   '0x1d817f91881979375f206bcbf8e739c35a40abed';
-export const ROBINHOOD_MINT_PRICE_PER_UNIT = '0.0005'; // 0.0005 ETH per mint unit on Robinhood Chain
+export const ROBINHOOD_MINT_PRICE_PER_UNIT = '0.0004'; // 0.0004 ETH per mint unit on Robinhood Chain
 
 export const ROBINHOOD_RPC_FALLBACKS = [
   '/api/robinhood-rpc',

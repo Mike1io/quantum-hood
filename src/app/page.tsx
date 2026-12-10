@@ -1286,8 +1286,8 @@ export default function HomePage() {
             </Link>
 
             <Link href="/airdrop" className="btn-rh-secondary text-sm !py-4 !px-7">
-              <Sparkles className="w-4 h-4 text-[#CCFF00]" />
-              <span>20,000 Whitelist Airdrop</span>
+              <Sparkles className="w-4 h-4 text-[#FF5000]" />
+              <span>Airdrop Sold Out (Post-Mint Claim)</span>
             </Link>
           </div>
         </div>

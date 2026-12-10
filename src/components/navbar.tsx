@@ -51,7 +51,7 @@ export function Navbar() {
     { name: t('nav_deploy'), href: '/deploy', badge: null },
     { name: t('nav_market'), href: '/market', badge: null },
     { name: t('nav_docs'), href: '/docs', badge: null },
-    { name: t('nav_airdrop'), href: '/airdrop', badge: '20K' as const },
+    { name: t('nav_airdrop'), href: '/airdrop', badge: 'SOLD OUT' as const },
   ];
 
   const copyAddress = () => {
@@ -74,7 +74,7 @@ export function Navbar() {
             </span>
           </span>
           <span className="text-gray-300">
-            Quantum Hood — The First Quantum Inscription on Robinhood Chain
+            Quantum Hood — 20,000 Airdrop Sold Out • Claim Opens After Genesis Mint Ends
           </span>
           <span className="text-gray-600 hidden sm:inline">•</span>
           <span className="text-gray-400 hidden sm:inline">
@@ -134,7 +134,7 @@ export function Navbar() {
                         ? 'bg-black/15 text-black'
                         : link.badge === 'LIVE'
                         ? 'bg-[#00C805]/15 text-[#00C805] border border-[#00C805]/40'
-                        : 'bg-[#CCFF00]/12 text-[#CCFF00] border border-[#CCFF00]/30'
+                        : 'bg-[#FF5000]/15 text-[#FF7840] border border-[#FF5000]/40'
                     }`}
                   >
                     {link.badge}

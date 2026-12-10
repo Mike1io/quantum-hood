@@ -704,7 +704,7 @@ function MarketContent() {
             <span className="text-xs text-[#00C805]">ETH</span>
           </div>
           <div className="mt-1 text-[10px] text-[#CCFF00] font-semibold">
-            4.4x vs Genesis Mint Price
+            5.5x vs Genesis Mint Price
           </div>
         </div>
 
