@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -95,8 +93,6 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <Analytics />
-          <SpeedInsights />
         </Providers>
       </body>
     </html>
