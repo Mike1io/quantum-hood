@@ -98,7 +98,7 @@ export default function HomePage() {
         tick: 'QHOOD',
         max: '21000000',
         lim: '1000',
-        minted: '13916700',
+        minted: '15596700',
         holders: 6382,
         creator: '0x1d81...abed',
         txHash:
@@ -126,7 +126,7 @@ export default function HomePage() {
     );
   }, [displayTokens, heroTokenTick]);
 
-  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 13916700;
+  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 15596700;
   const heroMax = currentHeroToken ? Number(currentHeroToken.max) : 21000000;
   const heroPct = ((heroMinted / heroMax) * 100).toFixed(2);
   const activeChart = CHART_SERIES[chartRange];
