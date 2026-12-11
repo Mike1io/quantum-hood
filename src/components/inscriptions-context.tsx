@@ -77,7 +77,7 @@ const INITIAL_TOKENS: QRC20Token[] = [
     tick: 'QHOOD',
     max: '21000000',
     lim: '1000',
-    minted: '18958800',
+    minted: '19185600',
     holders: 6382,
     creator: '0x1d817f91881979375f206bcbf8e739c35a40abed',
     txHash:
@@ -258,7 +258,7 @@ export function InscriptionsProvider({
   const [rawTransactions, setRawTransactions] = useState<InscriptionTx[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const STORAGE_KEY_TOKENS = 'quantum_hood_tokens_v16';
+  const STORAGE_KEY_TOKENS = 'quantum_hood_tokens_v17';
   const STORAGE_KEY_TXS = 'quantum_hood_transactions_v1';
   const STORAGE_KEY_USER_PERMANENT = 'quantum_hood_user_permanent_v1';
 
@@ -292,14 +292,14 @@ export function InscriptionsProvider({
     setRawTokens(updatedTokens);
     try {
       localStorage.setItem(STORAGE_KEY_TOKENS, JSON.stringify(updatedTokens));
-    } catch {}
+    } catch { }
   }
 
   function saveTransactions(updatedTxs: InscriptionTx[]) {
     setRawTransactions(updatedTxs);
     try {
       localStorage.setItem(STORAGE_KEY_TXS, JSON.stringify(updatedTxs));
-    } catch {}
+    } catch { }
   }
 
   useEffect(() => {
@@ -316,8 +316,8 @@ export function InscriptionsProvider({
               return {
                 ...t,
                 minted:
-                  currentMinted < 18958800 || currentMinted > 21000000
-                    ? '18958800'
+                  currentMinted < 19185600 || currentMinted > 21000000
+                    ? '19185600'
                     : t.minted,
                 holders: Math.max(t.holders || 0, 6382),
               };
@@ -352,7 +352,7 @@ export function InscriptionsProvider({
                 combined.push(tx);
               }
             }
-          } catch {}
+          } catch { }
         }
 
         for (const tx of INITIAL_TRANSACTIONS) {
@@ -382,7 +382,7 @@ export function InscriptionsProvider({
     const interval = setInterval(() => {
       const randomWallet =
         SIMULATED_EVM_WALLETS[
-          Math.floor(Math.random() * SIMULATED_EVM_WALLETS.length)
+        Math.floor(Math.random() * SIMULATED_EVM_WALLETS.length)
         ];
       const randomAmt =
         SIMULATED_AMOUNTS[Math.floor(Math.random() * SIMULATED_AMOUNTS.length)];

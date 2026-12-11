@@ -80,7 +80,7 @@ function MintPageContent() {
         tick: 'QHOOD',
         max: '21000000',
         lim: '1000',
-        minted: '18958800',
+        minted: '19185600',
         holders: 6382,
         creator: ROBINHOOD_MINT_TREASURY,
         txHash:
