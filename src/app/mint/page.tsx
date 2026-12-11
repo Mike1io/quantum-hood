@@ -94,7 +94,7 @@ function MintPageContent() {
         tick: 'HOODI',
         max: '100000000',
         lim: '5000',
-        minted: '23770000',
+        minted: '190000',
         holders: 1428,
         creator: '0x4663F0E9B8A12C457D910E3A8B2C5D6F1A4B8810',
         txHash:

@@ -109,7 +109,7 @@ export default function HomePage() {
         tick: 'HOODI',
         max: '100000000',
         lim: '5000',
-        minted: '23770000',
+        minted: '190000',
         holders: 1428,
         creator: '0x4663...8810',
         txHash:
