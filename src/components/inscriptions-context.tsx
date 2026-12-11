@@ -77,7 +77,7 @@ const INITIAL_TOKENS: QRC20Token[] = [
     tick: 'QHOOD',
     max: '21000000',
     lim: '1000',
-    minted: '1140300',
+    minted: '1518300',
     holders: 6382,
     creator: '0x1d817f91881979375f206bcbf8e739c35a40abed',
     txHash:
@@ -258,7 +258,7 @@ export function InscriptionsProvider({
   const [rawTransactions, setRawTransactions] = useState<InscriptionTx[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const STORAGE_KEY_TOKENS = 'quantum_hood_tokens_v2';
+  const STORAGE_KEY_TOKENS = 'quantum_hood_tokens_v3';
   const STORAGE_KEY_TXS = 'quantum_hood_transactions_v1';
   const STORAGE_KEY_USER_PERMANENT = 'quantum_hood_user_permanent_v1';
 
@@ -316,8 +316,8 @@ export function InscriptionsProvider({
               return {
                 ...t,
                 minted:
-                  currentMinted < 1140300 || currentMinted > 18000000
-                    ? '1140300'
+                  currentMinted < 1518300 || currentMinted > 18000000
+                    ? '1518300'
                     : t.minted,
                 holders: Math.max(t.holders || 0, 6382),
               };
