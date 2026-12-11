@@ -36,13 +36,13 @@ export default function AirdropPage() {
         tick: 'QHOOD',
         max: '21000000',
         lim: '1000',
-        minted: '19185600',
+        minted: '19313700',
         holders: 6382,
       }
     );
   }, [tokens]);
 
-  const mintedNum = Number(qhoodToken.minted || 19185600);
+  const mintedNum = Number(qhoodToken.minted || 19313700);
   const maxNum = Number(qhoodToken.max || 21000000);
   const mintPct = Math.min(100, (mintedNum / maxNum) * 100).toFixed(2);
 
