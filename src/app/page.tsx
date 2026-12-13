@@ -98,7 +98,7 @@ export default function HomePage() {
         tick: 'QHOOD',
         max: '21000000',
         lim: '1000',
-        minted: '19313700',
+        minted: '19643400',
         holders: 6382,
         creator: '0x1d81...abed',
         txHash:
@@ -126,7 +126,7 @@ export default function HomePage() {
     );
   }, [displayTokens, heroTokenTick]);
 
-  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 19313700;
+  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 19643400;
   const heroMax = currentHeroToken ? Number(currentHeroToken.max) : 21000000;
   const heroPct = ((heroMinted / heroMax) * 100).toFixed(2);
   const activeChart = CHART_SERIES[chartRange];
@@ -308,11 +308,10 @@ export default function HomePage() {
                           key={tk}
                           type="button"
                           onClick={() => setHeroTokenTick(tk)}
-                          className={`px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer ${
-                            heroTokenTick === tk
+                          className={`px-2.5 py-1 rounded-full font-bold transition-all cursor-pointer ${heroTokenTick === tk
                               ? 'bg-[#CCFF00] text-black'
                               : 'text-gray-400 hover:text-white'
-                          }`}
+                            }`}
                         >
                           ${tk}
                         </button>
@@ -393,11 +392,10 @@ export default function HomePage() {
                           key={tf}
                           type="button"
                           onClick={() => setChartRange(tf)}
-                          className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                            chartRange === tf
+                          className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${chartRange === tf
                               ? 'bg-[#CCFF00] text-black shadow-[0_0_14px_rgba(204,255,0,0.35)]'
                               : 'text-[#7c887c] hover:text-white hover:bg-white/[0.05]'
-                          }`}
+                            }`}
                         >
                           {tf}
                         </button>
@@ -680,11 +678,10 @@ export default function HomePage() {
                       key={tab.id}
                       type="button"
                       onClick={() => setStudioTab(tab.id)}
-                      className={`py-2 text-xs font-sans font-bold rounded-full transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                        studioTab === tab.id
+                      className={`py-2 text-xs font-sans font-bold rounded-full transition-all cursor-pointer flex items-center justify-center gap-1.5 ${studioTab === tab.id
                           ? 'bg-[#CCFF00] text-black shadow-md'
                           : 'text-[#889488] hover:text-white'
-                      }`}
+                        }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                       <span>{tab.label}</span>
@@ -705,11 +702,10 @@ export default function HomePage() {
                           key={tk}
                           type="button"
                           onClick={() => setMintSimTick(tk)}
-                          className={`flex-1 py-2.5 px-4 rounded-xl border font-mono text-xs font-bold transition-all cursor-pointer flex items-center justify-between ${
-                            mintSimTick === tk
+                          className={`flex-1 py-2.5 px-4 rounded-xl border font-mono text-xs font-bold transition-all cursor-pointer flex items-center justify-between ${mintSimTick === tk
                               ? 'bg-[#CCFF00]/12 border-[#CCFF00] text-[#CCFF00]'
                               : 'bg-[#050705] border-white/[0.08] text-gray-400 hover:text-white'
-                          }`}
+                            }`}
                         >
                           <span>${tk}</span>
                           <span className="text-[10px] font-normal text-gray-400">
@@ -736,11 +732,10 @@ export default function HomePage() {
                           key={val}
                           type="button"
                           onClick={() => setMintSimRepeat(val)}
-                          className={`flex-1 py-1.5 rounded-lg border text-[11px] font-mono font-bold transition-all cursor-pointer ${
-                            mintSimRepeat === val
+                          className={`flex-1 py-1.5 rounded-lg border text-[11px] font-mono font-bold transition-all cursor-pointer ${mintSimRepeat === val
                               ? 'bg-[#CCFF00] text-black border-[#CCFF00]'
                               : 'bg-[#050705] border-white/[0.08] text-gray-400 hover:text-white'
-                          }`}
+                            }`}
                         >
                           {val}x
                         </button>
@@ -901,8 +896,8 @@ export default function HomePage() {
                         studioTab === 'deploy'
                           ? deployPayload
                           : studioTab === 'mint'
-                          ? mintPayload
-                          : transferPayload,
+                            ? mintPayload
+                            : transferPayload,
                         'studio'
                       )
                     }
@@ -922,8 +917,8 @@ export default function HomePage() {
                     {studioTab === 'deploy'
                       ? deployPayload
                       : studioTab === 'mint'
-                      ? mintPayload
-                      : transferPayload}
+                        ? mintPayload
+                        : transferPayload}
                   </pre>
                 </div>
               </div>
@@ -982,11 +977,10 @@ export default function HomePage() {
                   key={f.id}
                   type="button"
                   onClick={() => setTokenFilter(f.id)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-sans font-bold transition-all cursor-pointer ${
-                    tokenFilter === f.id
+                  className={`px-4 py-1.5 rounded-full text-xs font-sans font-bold transition-all cursor-pointer ${tokenFilter === f.id
                       ? 'bg-[#CCFF00] text-black'
                       : 'text-[#889488] hover:text-white'
-                  }`}
+                    }`}
                 >
                   {f.label}
                 </button>
@@ -1004,9 +998,8 @@ export default function HomePage() {
               return (
                 <div
                   key={tok.tick}
-                  className={`${
-                    isGenesis ? 'cyber-bento-highlight' : 'cyber-bento'
-                  } p-7 space-y-6 flex flex-col justify-between rounded-[24px]`}
+                  className={`${isGenesis ? 'cyber-bento-highlight' : 'cyber-bento'
+                    } p-7 space-y-6 flex flex-col justify-between rounded-[24px]`}
                 >
                   <div className="space-y-5">
                     <div className="flex items-center justify-between">
@@ -1024,11 +1017,10 @@ export default function HomePage() {
                               ${tok.tick}
                             </span>
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold ${
-                                isGenesis
+                              className={`px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold ${isGenesis
                                   ? 'bg-[#CCFF00] text-black'
                                   : 'bg-[#00C805]/15 text-[#00C805] border border-[#00C805]/35'
-                              }`}
+                                }`}
                             >
                               {isGenesis ? 'GENESIS #1' : 'ACTIVE'}
                             </span>
@@ -1189,11 +1181,10 @@ export default function HomePage() {
                 href={w.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`p-4 rounded-2xl flex flex-col items-center gap-2.5 transition-all text-center group ${
-                  w.featured
+                className={`p-4 rounded-2xl flex flex-col items-center gap-2.5 transition-all text-center group ${w.featured
                     ? 'bg-[#0E130E] border border-[#CCFF00]/60 shadow-[0_0_24px_rgba(204,255,0,0.14)]'
                     : 'bg-[#0B0E0B] border border-white/[0.08] hover:border-[#CCFF00]/40'
-                }`}
+                  }`}
               >
                 <img
                   src={w.icon}
@@ -1204,9 +1195,8 @@ export default function HomePage() {
                   {w.name}
                 </span>
                 <span
-                  className={`text-[9.5px] font-mono ${
-                    w.featured ? 'text-[#CCFF00] font-bold' : 'text-[#7c887c]'
-                  }`}
+                  className={`text-[9.5px] font-mono ${w.featured ? 'text-[#CCFF00] font-bold' : 'text-[#7c887c]'
+                    }`}
                 >
                   {w.sub}
                 </span>
