@@ -49,9 +49,8 @@ export function Navbar() {
     { name: t('nav_home'), href: '/', badge: null },
     { name: t('nav_mint'), href: '/mint', badge: 'LIVE' as const },
     { name: t('nav_deploy'), href: '/deploy', badge: null },
-    { name: t('nav_market'), href: '/market', badge: null },
-    { name: t('nav_docs'), href: '/docs', badge: null },
-    { name: t('nav_airdrop'), href: '/airdrop', badge: 'SOLD OUT' as const },
+    { name: t('nav_market'), href: '/market', badge: 'SOON' as const },
+    { name: 'Explorer', href: '/explorer', badge: null },
   ];
 
   const copyAddress = () => {
@@ -104,7 +103,7 @@ export function Navbar() {
           <div className="flex flex-col">
             <span className="font-display font-black tracking-tight text-[16px] leading-tight flex items-center gap-1">
               <span className="text-white">QUANTUM</span>
-              <span className="text-[#CCFF00]">HOOD</span>
+              <span className="text-[#CCFF00]">HOOD-20</span>
             </span>
             <span className="text-[8.5px] font-mono text-[#7c887c] tracking-[0.14em] uppercase mt-0.5">
               FIRST QUANTUM INSCRIPTION · ROBINHOOD

@@ -29,6 +29,12 @@ export default function DocsPage() {
             </span>
           </h1>
           <p className="text-gray-400 text-sm font-mono">{t('docs_subtitle')}</p>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00C805]/10 border border-[#00C805]/30 text-xs font-mono text-[#CCFF00]">
+            <Cpu className="h-4 w-4 text-[#00C805]" />
+            <span>
+              The First AI-Powered QRC-20 Inscription Protocol on Robinhood Chain • Powered by AI
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">

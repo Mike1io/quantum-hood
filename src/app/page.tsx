@@ -98,7 +98,7 @@ export default function HomePage() {
         tick: 'QHOOD',
         max: '21000000',
         lim: '1000',
-        minted: '19643400',
+        minted: '277200',
         holders: 6382,
         creator: '0x1d81...abed',
         txHash:
@@ -126,7 +126,7 @@ export default function HomePage() {
     );
   }, [displayTokens, heroTokenTick]);
 
-  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 19643400;
+  const heroMinted = currentHeroToken ? Number(currentHeroToken.minted) : 277200;
   const heroMax = currentHeroToken ? Number(currentHeroToken.max) : 21000000;
   const heroPct = ((heroMinted / heroMax) * 100).toFixed(2);
   const activeChart = CHART_SERIES[chartRange];
@@ -200,27 +200,28 @@ export default function HomePage() {
               {/* Split Pill Badge */}
               <div className="inline-flex items-center gap-2.5 p-1 pr-4 rounded-full bg-[#0B0F0B] border border-[#CCFF00]/30">
                 <span className="px-3 py-1 rounded-full bg-[#CCFF00] text-black font-mono text-[10px] font-black tracking-wider uppercase">
-                  FIRST ON ROBINHOOD
+                  FIRST AI ON ROBINHOOD
                 </span>
                 <span className="font-mono text-[10.5px] font-semibold tracking-wider text-[#b9c6b9] uppercase">
-                  POST-QUANTUM INSCRIPTION PROTOCOL
+                  POWERED BY AI · QUANTUM INSCRIPTION PROTOCOL
                 </span>
               </div>
 
               <h1 className="font-display text-5xl sm:text-6xl xl:text-[70px] font-bold tracking-[-0.03em] leading-[1.03] text-white">
-                The First Quantum <br />
+                The First AI Quantum <br />
                 Inscription on <br />
                 <span className="text-[#CCFF00] neon-text-glow">Robinhood.</span>
               </h1>
 
               <p className="text-[#96a296] text-base sm:text-[17px] font-sans max-w-xl leading-relaxed">
-                <strong className="text-white font-semibold">Quantum Hood</strong> pioneers the{' '}
+                <strong className="text-white font-semibold">Quantum Hood</strong> is the first{' '}
+                <strong className="text-[#CCFF00] font-semibold">AI-powered</strong>{' '}
                 <strong className="text-white font-semibold">QRC-20</strong> quantum-resistant
                 inscription standard natively on{' '}
                 <strong className="text-white font-semibold">Robinhood Chain (Layer 2)</strong>.
                 Inscribe fair-launch{' '}
-                <strong className="text-white font-semibold">$QHOOD</strong> tokens, immutable
-                digital artifacts, and lattice-verified proofs with ~100ms FCFS finality and
+                <strong className="text-white font-semibold">$QHOOD</strong> tokens, autonomous
+                AI-indexed artifacts, and lattice-verified proofs with ~100ms FCFS finality and
                 sub-cent gas fees.
               </p>
 
@@ -229,7 +230,7 @@ export default function HomePage() {
                 <span className="uppercase tracking-wider text-[10px]">ENGINEERED FOR</span>
                 <span className="inline-flex items-center gap-1.5 text-white font-sans font-semibold">
                   <Feather className="w-3.5 h-3.5 text-[#CCFF00]" />
-                  <span>Robinhood Chain · Arbitrum Orbit L2</span>
+                  <span>Robinhood Chain · Arbitrum Orbit L2 · Powered by AI</span>
                 </span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#CCFF00]" />
               </div>
