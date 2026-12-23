@@ -49,7 +49,7 @@ export function Navbar() {
     { name: t('nav_home'), href: '/', badge: null },
     { name: t('nav_mint'), href: '/mint', badge: 'LIVE' as const },
     { name: t('nav_deploy'), href: '/deploy', badge: null },
-    { name: t('nav_market'), href: '/market', badge: 'SOON' as const },
+    { name: t('nav_market'), href: '/market', badge: null },
     { name: 'Explorer', href: '/explorer', badge: null },
   ];
 
