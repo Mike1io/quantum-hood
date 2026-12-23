@@ -85,7 +85,7 @@ export default function MarketPage() {
   const [trades, setTrades] = useState<MarketTrade[]>(INITIAL_TRADES);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
   const [boughtId, setBoughtId] = useState<string | null>(null);
-  const [volumeEth, setVolumeEth] = useState(48.62);
+  const [volumeEth, setVolumeEth] = useState(2.15);
 
   // Live fake buy/sell activity stream
   useEffect(() => {
