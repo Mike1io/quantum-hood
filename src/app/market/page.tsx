@@ -8,9 +8,9 @@ import { useInscriptions } from '@/components/inscriptions-context';
 export default function MarketPage() {
   const { tokens } = useInscriptions();
   const qhood = tokens.find((t) => t.tick.toUpperCase() === 'QHOOD');
-  const minted = Number(qhood?.minted || '17969700');
+  const minted = Number(qhood?.minted || '18398100');
   const max = Number(qhood?.max || '21000000');
-  const progress = max > 0 ? ((minted / max) * 100).toFixed(2) : '85.57';
+  const progress = max > 0 ? ((minted / max) * 100).toFixed(2) : '87.61';
 
   return (
     <div className="min-h-screen bg-[#050806] text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
